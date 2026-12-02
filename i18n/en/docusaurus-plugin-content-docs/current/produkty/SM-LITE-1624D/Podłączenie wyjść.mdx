@@ -1,0 +1,58 @@
+---
+sidebar_position: 4
+sidebar_label: Connecting outputs
+title: Connecting outputs
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Introduction
+How to connect DC loads – LED strips, fans, solenoid valves – to the transistor outputs of the controller.
+
+---
+## MOSFET outputs
+The SMARTBOB 1624D controller has 24 N-MOSFET transistor outputs with smooth PWM dimming, on green 4-pin plug-in connectors (OUT 1–4, 5–8, …).
+Between the output groups there are black **GND** terminals (2 terminals each) – the common minus of the output group.
+
+| Parameter | Value |
+|----------|----------|
+| Output type | N-MOSFET (low-side switch) |
+| Load voltage | 5–50 V DC |
+| Maximum current | up to 7 A per output |
+| Control | on / off and PWM (dimming) |
+
+A MOSFET output switches the **minus** of the load: connect the load plus directly to the power supply and the load minus to the OUT output.
+
+---
+## Connecting LED strips – 12 / 24 / 48 V examples
+Choose the LED power supply to match the strip voltage (12, 24 or 48 V DC). The controller supply (24 V DC) and the LED supply have separate breakers (e.g. B6). The minus of both supplies is joined on a GND terminal block and wired from there to both GND terminals of the output group – common ground.
+
+### Single-colour strip 12 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- strip **+12 V** – from the 12 V LED supply,
+- strip channel **W** – to output OUT 1.
+
+### RGBW strip 24 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- strip **+24 V** – from the 24 V LED supply,
+- channels **R, G, B, W** – to outputs OUT 1–4 (order chosen so the wires do not cross).
+
+### CCT strip 48 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- strip **+48 V** – from the 48 V LED supply,
+- channels **CW** (cold white) and **WW** (warm white) – to outputs OUT 1–2.
+
+A single-colour strip uses one output, CCT – two, RGB – three, RGBW – four.
+
+:::tip
+Size the LED power supply to the total strip power plus about 20 %. For longer runs feed the strip from both ends to avoid voltage drop.
+:::
+:::warning
+MOSFET outputs are for DC circuits only (5–50 V DC). Connect 230 V AC loads through an external interface relay with a 24 V DC coil driven by a MOSFET output.
+:::

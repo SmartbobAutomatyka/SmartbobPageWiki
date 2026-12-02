@@ -1,0 +1,58 @@
+---
+sidebar_position: 4
+sidebar_label: Zapojení výstupů
+title: Zapojení výstupů
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Úvod
+Návod k připojení stejnosměrných spotřebičů – LED pásků, ventilátorů, elektromagnetických ventilů – k tranzistorovým výstupům řídicí jednotky.
+
+---
+## Výstupy MOSFET
+Řídicí jednotka SMARTBOB 1624D má 24 tranzistorových výstupů N-MOSFET s plynulým stmíváním PWM, vyvedených na zelených 4pinových konektorech (OUT 1–4, 5–8, …).
+Mezi skupinami výstupů jsou černé svorky **GND** (vždy 2 svorky) – společný mínus skupiny výstupů.
+
+| Parametr | Hodnota |
+|----------|----------|
+| Typ výstupu | N-MOSFET (spínání mínusu) |
+| Napětí spotřebičů | 5–50 V DC |
+| Maximální proud | až 7 A na výstup |
+| Ovládání | zap. / vyp. a PWM (stmívání) |
+
+Výstup MOSFET spíná **mínus** spotřebiče: plus spotřebiče připojte přímo ke zdroji, mínus spotřebiče na výstup OUT.
+
+---
+## Připojení LED pásků – příklady 12 / 24 / 48 V
+Zdroj LED zvolte podle napětí pásku (12, 24 nebo 48 V DC). Zdroj řídicí jednotky (24 V DC) a zdroj LED mají samostatné jističe (např. B6). Mínusy obou zdrojů spojíme na svorce GND a z ní vodiči na obě svorky GND skupiny výstupů – společná zem.
+
+### Jednobarevný pásek 12 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-cs.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-cs.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- **+12 V** pásku – ze zdroje LED 12 V,
+- kanál **W** – na výstup OUT 1.
+
+### Pásek RGBW 24 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-cs.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-cs.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- **+24 V** pásku – ze zdroje LED 24 V,
+- kanály **R, G, B, W** – na výstupy OUT 1–4 (pořadí bez křížení vodičů).
+
+### Pásek CCT 48 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-cs.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-cs.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- **+48 V** pásku – ze zdroje LED 48 V,
+- kanály **CW** (studená bílá) a **WW** (teplá bílá) – na výstupy OUT 1–2.
+
+Jednobarevný pásek zabírá jeden výstup, CCT – dva, RGB – tři, RGBW – čtyři.
+
+:::tip
+Zdroj LED dimenzujte na součet výkonu pásků s rezervou asi 20 %. U delších úseků napájejte pásek z obou stran, aby nedocházelo k úbytku napětí.
+:::
+:::warning
+Výstupy MOSFET jsou určeny pouze pro stejnosměrné obvody (5–50 V DC). Spotřebiče 230 V AC připojujte přes externí pomocné relé s cívkou 24 V DC ovládanou z výstupu MOSFET.
+:::

@@ -1,0 +1,56 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Wstęp
+Instrukcja podłączenia odbiorników DC – taśm LED, wentylatorów, elektrozaworów – do wyjść tranzystorowych sterownika.
+
+---
+## Wyjścia MOSFET
+Sterownik SMARTBOB 1624D posiada 24 wyjścia tranzystorowe N-MOSFET z płynnym ściemnianiem PWM, wyprowadzone na zielonych szybkozłączach 4-pinowych (OUT 1–4, 5–8, …).
+Pomiędzy grupami wyjść znajdują się czarne zaciski **GND** (po 2 zaciski) – wspólny minus grupy wyjść.
+
+| Parametr | Wartość |
+|----------|----------|
+| Typ wyjścia | N-MOSFET (klucz po stronie minusa) |
+| Napięcie odbiorników | 5–50 V DC |
+| Maksymalny prąd | do 7 A na wyjście |
+| Sterowanie | włącz / wyłącz oraz PWM (ściemnianie) |
+
+Wyjście MOSFET załącza **minus** odbiornika: plus odbiornika podłączamy bezpośrednio do zasilacza, minus odbiornika do wyjścia OUT.
+
+---
+## Podłączenie taśm LED – przykłady 12 / 24 / 48 V
+Zasilacz LED dobierz do napięcia taśmy (12, 24 lub 48 V DC). Zasilacz sterownika (24 V DC) i zasilacz LED mają osobne zabezpieczenia (np. B6). Minusy obu zasilaczy łączymy na złączce GND, a z niej przewodami do obu zacisków GND grupy wyjść – wspólna masa.
+
+### Taśma jednokolorowa 12 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- **+12 V** taśmy – z zasilacza LED 12 V,
+- kanał **W** taśmy – na wyjście OUT 1.
+
+### Taśma RGBW 24 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- **+24 V** taśmy – z zasilacza LED 24 V,
+- kanały **R, G, B, W** – na wyjścia OUT 1–4 (kolejność bez krzyżowania przewodów).
+
+### Taśma CCT 48 V
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+- **+48 V** taśmy – z zasilacza LED 48 V,
+- kanały **CW** (zimna biel) i **WW** (ciepła biel) – na wyjścia OUT 1–2.
+
+Taśma jednokolorowa zajmuje jedno wyjście, CCT – dwa, RGB – trzy, RGBW – cztery.
+
+:::tip
+Zasilacz LED dobierz do sumy mocy taśm z zapasem ok. 20 %. Przy dłuższych odcinkach zasilaj taśmę z dwóch stron, aby uniknąć spadków napięcia.
+:::
+:::warning
+Wyjścia MOSFET służą wyłącznie do obwodów prądu stałego (5–50 V DC). Odbiorniki 230 V AC podłączaj przez zewnętrzny przekaźnik interfejsowy z cewką 24 V DC sterowaną z wyjścia MOSFET.
+:::
