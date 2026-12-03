@@ -6,53 +6,81 @@ title: Connecting outputs
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## Introduction
-How to connect DC loads – LED strips, fans, solenoid valves – to the transistor outputs of the controller.
+## Output connection
+
+Instructions for connecting LED strips, fans, solenoid valves and other DC loads using the transistor outputs
+of the controller.
 
 ---
-## MOSFET outputs
-The SMARTBOB 1624D controller has 24 N-MOSFET transistor outputs with smooth PWM dimming, on green 4-pin plug-in connectors (OUT 1–4, 5–8, …).
-Between the output groups there are black **GND** terminals (2 terminals each) – the common minus of the output group.
+## Transistor outputs (MOSFET)
+
+The SMARTBOB 1624D controller has 24 N-MOSFET transistor outputs on 6 green 4-pin plug-in terminals (OUT 1–4, 5–8, …).
+Between the output terminals there are black **GND** terminals – return wires (common minus) to the load power supply.
+
+Parameters of a single output:
 
 | Parameter | Value |
-|----------|----------|
-| Output type | N-MOSFET (low-side switch) |
-| Load voltage | 5–50 V DC |
-| Maximum current | up to 7 A per output |
-| Control | on / off and PWM (dimming) |
+|---|---|
+| Output type | N-MOSFET – low-side switch (GND) |
+| Load voltage | 5–50V DC |
+| Control | 0/1 or PWM (dimming) |
+| Maximum current – PWM | 5A |
+| Maximum current – 0/1 | 7A |
+| Maximum total current | 50A (sum of all outputs) |
 
-A MOSFET output switches the **minus** of the load: connect the load plus directly to the power supply and the load minus to the OUT output.
+The output switches the **minus** of the load: connect the plus of the load directly to the power supply and the minus to the OUT terminal.
+Thanks to PWM, loads can be switched on and off as well as smoothly dimmed and colour-mixed
+(RGB, RGBW, CCT) without additional dimmers.
 
 ---
-## Connecting LED strips – 12 / 24 / 48 V examples
-Choose the LED power supply to match the strip voltage (12, 24 or 48 V DC). The controller supply (24 V DC) and the LED supply have separate breakers (e.g. B6). The minus of both supplies is joined on a GND terminal block and wired from there to both GND terminals of the output group – common ground.
+## Connecting circuits:
 
-### Single-colour strip 12 V
+Choose the LED power supply according to the strip voltage (12, 24 or 48V DC). The controller power supply (24V DC) and the LED power supply have separate protection (e.g. B6).
+The minus terminals of both power supplies are joined on a GND terminal block and wired from there to both GND terminals of the output group – common ground.
+
+### Single-colour 12V strip control configuration
+Example configuration of a single-colour strip:
 <a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} target="_blank">
 <img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
 
-- strip **+12 V** – from the 12 V LED supply,
-- strip channel **W** – to output OUT 1.
-
-### RGBW strip 24 V
+### RGBW 24V strip control configuration
+Example configuration of an RGBW strip:
 <a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} target="_blank">
 <img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
 
-- strip **+24 V** – from the 24 V LED supply,
-- channels **R, G, B, W** – to outputs OUT 1–4 (order chosen so the wires do not cross).
+:::tip
+Connect the strip channels to consecutive outputs in an order that avoids crossing wires (R, G, B, W → OUT 1–4).
+A single-colour strip uses one output, CCT – two, RGB – three, RGBW – four.
+:::
 
-### CCT strip 48 V
+### CCT 48V strip control configuration
+Example configuration of a CCT strip (cold white CW and warm white WW):
 <a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} target="_blank">
 <img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
 
-- strip **+48 V** – from the 48 V LED supply,
-- channels **CW** (cold white) and **WW** (warm white) – to outputs OUT 1–2.
+:::tip
+Each output can work completely independently and control a load supplied with a different voltage.
+Example configuration:
+- Outputs 1–4 → RGBW strip 24V
+- Outputs 5–7 → RGB strip 24V
+- Outputs 8–9 → CCT strip 48V
+- Output 10 → Single-colour strip 12V
+- Output 11 → Fan 24V DC
+- Output 12 → Solenoid valve 24V DC
+- Output 13 → Relay coil 24V DC (230V AC load)
 
-A single-colour strip uses one output, CCT – two, RGB – three, RGBW – four.
+Thanks to the common ground (GND), the controller can simultaneously control:
+- 5/12/24/48V DC loads,
+- single- and multi-colour LED strips (PWM),
+- DC relay and contactor coils,
+- fans, solenoid valves and DC drives.
+:::
 
 :::tip
-Size the LED power supply to the total strip power plus about 20 %. For longer runs feed the strip from both ends to avoid voltage drop.
+Size the LED power supply to the total strip power with a margin of about 20%. For longer runs, feed the strip from both ends to avoid voltage drops.
+Provide at least one GND return wire for every 6A of load current.
 :::
+
 :::warning
-MOSFET outputs are for DC circuits only (5–50 V DC). Connect 230 V AC loads through an external interface relay with a 24 V DC coil driven by a MOSFET output.
+MOSFET outputs are intended for DC circuits only (5–50V DC). Connect 230V AC loads through an external interface relay with a 24V DC coil driven by a MOSFET output.
 :::

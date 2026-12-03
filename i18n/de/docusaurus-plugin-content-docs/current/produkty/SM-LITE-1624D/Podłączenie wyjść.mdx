@@ -6,53 +6,81 @@ title: Anschluss der Ausgänge
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## Einführung
-Anschluss von DC-Verbrauchern – LED-Streifen, Lüfter, Magnetventile – an die Transistorausgänge der Steuerung.
+## Anschluss der Ausgänge
+
+Anleitung zum Anschluss von LED-Streifen, Lüftern, Magnetventilen und anderen DC-Verbrauchern über die Transistorausgänge
+der Steuerung.
 
 ---
-## MOSFET-Ausgänge
-Die Steuerung SMARTBOB 1624D hat 24 N-MOSFET-Transistorausgänge mit stufenloser PWM-Dimmung auf grünen 4-poligen Steckklemmen (OUT 1–4, 5–8, …).
-Zwischen den Ausgangsgruppen befinden sich schwarze **GND**-Klemmen (je 2 Klemmen) – das gemeinsame Minus der Ausgangsgruppe.
+## Transistorausgänge (MOSFET)
+
+Die Steuerung SMARTBOB 1624D hat 24 N-MOSFET-Transistorausgänge auf 6 grünen 4-poligen Steckklemmen (OUT 1–4, 5–8, …).
+Zwischen den Ausgangsklemmen befinden sich schwarze **GND**-Klemmen – Rückleiter (gemeinsamer Minus) zum Netzteil der Verbraucher.
+
+Parameter eines einzelnen Ausgangs:
 
 | Parameter | Wert |
-|----------|----------|
-| Ausgangsart | N-MOSFET (Schalter auf der Minusseite) |
-| Verbraucherspannung | 5–50 V DC |
-| Maximaler Strom | bis 7 A je Ausgang |
-| Ansteuerung | ein / aus und PWM (Dimmen) |
+|---|---|
+| Ausgangstyp | N-MOSFET – Low-Side-Schalter (GND) |
+| Verbraucherspannung | 5–50V DC |
+| Ansteuerung | 0/1 oder PWM (Dimmen) |
+| Maximaler Strom – PWM | 5A |
+| Maximaler Strom – 0/1 | 7A |
+| Maximaler Gesamtstrom | 50A (Summe aller Ausgänge) |
 
-Ein MOSFET-Ausgang schaltet das **Minus** des Verbrauchers: Plus des Verbrauchers direkt an das Netzteil, Minus des Verbrauchers an den Ausgang OUT.
+Der Ausgang schaltet den **Minus** des Verbrauchers: Plus des Verbrauchers direkt an das Netzteil, Minus an den Ausgang OUT.
+Dank PWM lassen sich Verbraucher sowohl schalten als auch stufenlos dimmen und Farben mischen
+(RGB, RGBW, CCT) – ohne zusätzliche Dimmer.
 
 ---
-## Anschluss von LED-Streifen – Beispiele 12 / 24 / 48 V
-Das LED-Netzteil passend zur Streifenspannung wählen (12, 24 oder 48 V DC). Das Steuerungsnetzteil (24 V DC) und das LED-Netzteil haben getrennte Sicherungen (z. B. B6). Die Minuspole beider Netzteile werden auf einer GND-Klemme verbunden und von dort an beide GND-Klemmen der Ausgangsgruppe geführt – gemeinsame Masse.
+## Anschluss der Stromkreise:
 
-### Einfarbiger Streifen 12 V
+Das LED-Netzteil passend zur Streifenspannung wählen (12, 24 oder 48V DC). Netzteil der Steuerung (24V DC) und LED-Netzteil haben getrennte Absicherungen (z. B. B6).
+Die Minuspole beider Netzteile werden auf einer GND-Klemme verbunden und von dort mit beiden GND-Klemmen der Ausgangsgruppe – gemeinsame Masse.
+
+### Konfiguration: einfarbiger LED-Streifen 12V
+Beispielkonfiguration eines einfarbigen Streifens:
 <a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-de.webp?v=tpeykg')} target="_blank">
 <img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-de.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
 
-- **+12 V** des Streifens – vom 12-V-LED-Netzteil,
-- Kanal **W** – an Ausgang OUT 1.
-
-### RGBW-Streifen 24 V
+### Konfiguration: RGBW-LED-Streifen 24V
+Beispielkonfiguration eines RGBW-Streifens:
 <a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-de.webp?v=tpeykg')} target="_blank">
 <img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-de.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
 
-- **+24 V** des Streifens – vom 24-V-LED-Netzteil,
-- Kanäle **R, G, B, W** – an die Ausgänge OUT 1–4 (Reihenfolge ohne Kreuzung der Leitungen).
+:::tip
+Die Kanäle des Streifens auf aufeinanderfolgende Ausgänge legen, ohne Leitungen zu kreuzen (R, G, B, W → OUT 1–4).
+Ein einfarbiger Streifen belegt einen Ausgang, CCT zwei, RGB drei, RGBW vier.
+:::
 
-### CCT-Streifen 48 V
+### Konfiguration: CCT-LED-Streifen 48V
+Beispielkonfiguration eines CCT-Streifens (Kaltweiß CW und Warmweiß WW):
 <a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-de.webp?v=tpeykg')} target="_blank">
 <img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-de.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
 
-- **+48 V** des Streifens – vom 48-V-LED-Netzteil,
-- Kanäle **CW** (Kaltweiß) und **WW** (Warmweiß) – an die Ausgänge OUT 1–2.
+:::tip
+Jeder Ausgang kann völlig unabhängig arbeiten und einen Verbraucher mit anderer Spannung steuern.
+Beispielkonfiguration:
+- Ausgänge 1–4 → RGBW-Streifen 24V
+- Ausgänge 5–7 → RGB-Streifen 24V
+- Ausgänge 8–9 → CCT-Streifen 48V
+- Ausgang 10 → Einfarbiger Streifen 12V
+- Ausgang 11 → Lüfter 24V DC
+- Ausgang 12 → Magnetventil 24V DC
+- Ausgang 13 → Relaisspule 24V DC (230V-AC-Verbraucher)
 
-Ein einfarbiger Streifen belegt einen Ausgang, CCT – zwei, RGB – drei, RGBW – vier.
+Dank gemeinsamer Masse (GND) lassen sich gleichzeitig steuern:
+- Verbraucher mit 5/12/24/48V DC,
+- ein- und mehrfarbige LED-Streifen (PWM),
+- Spulen von DC-Relais und -Schützen,
+- Lüfter, Magnetventile und DC-Antriebe.
+:::
 
 :::tip
-Das LED-Netzteil auf die Summe der Streifenleistung plus ca. 20 % auslegen. Bei längeren Strecken den Streifen von beiden Seiten einspeisen, um Spannungsabfall zu vermeiden.
+Das LED-Netzteil auf die Gesamtleistung der Streifen mit ca. 20 % Reserve auslegen. Längere Abschnitte von beiden Seiten einspeisen, um Spannungsabfälle zu vermeiden.
+Je 6A Laststrom mindestens einen GND-Rückleiter vorsehen.
 :::
+
 :::warning
-MOSFET-Ausgänge sind nur für Gleichstromkreise (5–50 V DC). 230-V-AC-Verbraucher über ein externes Koppelrelais mit 24-V-DC-Spule anschließen, das vom MOSFET-Ausgang angesteuert wird.
+MOSFET-Ausgänge sind ausschließlich für Gleichstromkreise (5–50V DC) bestimmt. 230-V-AC-Verbraucher über ein externes Koppelrelais mit 24-V-DC-Spule anschließen, das vom MOSFET-Ausgang angesteuert wird.
 :::
