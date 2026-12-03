@@ -1,0 +1,99 @@
+---
+sidebar_position: 3
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Wstęp
+Instrukcja podłączenia przycisków, klawiszy, czujników i innych elementów do wejść sterujących sterownika
+
+---
+## Podłączenie przycisku i tryb działania
+Sterownik SMARTBOB posiada podstawowe 16x wejść sterowania wyprowadzone na zielonych dwóch szybkozłączach 8-pinowych.
+
+W każdym sterowniku SMARTBOB istnieje możliwość wyzwolenia wejścia sterowania poprzez podanie na nie potencjału:
+- GND/MASA
+- VCC/24V DC
+
+W zależności od wersji urządzenia konfiguracja realizowana jest:
+- za pomocą zworki na PCB
+- lub programowo z poziomu oprogramowania (nowsze modele)
+
+:::tip
+Technicznie możliwa jest również reakcja na oba zbocza, jednak tryb ten nie jest zalecany w standardowych instalacjach
+ze względu na 2x większą wrażliwość na zakłócenia.
+:::
+
+### Tryb sterowania GND/MASA
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-minus-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-minus-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Tryb sterowania VCC/24V DC
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-plus-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-plus-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+Najczęściej stosowanym sposobem podłączenia jest sterowanie wejścia poprzez zwarcie do GND (lub druga opcja plus 24V).
+- Jeden przewód przycisku należy podłączyć do szyny GND (lub druga opcja plus 24V),
+- Drugi przewód do wybranego wejścia sterownika (np. IN01).
+
+Naciśnięcie przycisku powoduje zwarcie wejścia do masy (lub druga opcja plus 24V), co zostaje wykryte jako aktywacja wejścia.
+W momencie aktywacji zapali się na sterowniku wskaźnik LED od danego wejścia
+
+# Wejścia te służą do podłączania:
+- przycisków,
+- przełączników,
+- kontaktronów,
+- czujników (np. ruchu, alarmu),
+- przekaźników,
+- oraz innych urządzeń generujących sygnał sterujący.
+
+# Rodzaj elementu zwieranego:
+- styk mechaniczny,
+- tranzystorowe/przekaźnikowe wyjście sygnałowe np. wyjście OTWARTY KOLEKTOR, OTWARTY EMITER,
+- lub układ elektroniczny zwierający sygnał do **GND** albo **VCC**.
+
+Dzięki temu możliwe jest podłączenie wielu różnych typów urządzeń sterujących oraz czujników.
+
+:::tip
+Sterownik posiada również dodatkowe piny i interfejsy, które w zależności od konfiguracji mogą pełnić funkcję wejść.
+Niniejszy rozdział opisuje podstawowe wejścia sterowania dostępne na zielonych konektorach 8-pinowych.
+:::
+
+---
+
+## Podłączanie czujników ruchu / pożaru itp.
+
+Do wejść można podłączać również czujniki wyposażone w wyjście przekaźnikowe lub tranzystorowe.
+# Konfiguracja sterowania do **GND** (podstawowa konfiguracja)
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-czujki-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-czujki-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+### Informacje o czujnikach
+- Czujnik wymaga zewnętrznego zasilania
+- Zasilanie czujnika może mieć inne napięcie niż sterownik, np. czujnik zasilany 12V a sterownik 24V.
+Jeśli czujnik posiada wyjście inne niż przekaźnik lub styk mechaniczny, np. wyjście cyfrowe, wymagane jest spięcie
+GND zasilacza sterownika z GND zasilacza czujnika
+- Wejścia SMARTBOB służą wyłącznie do wykrywania sygnału sterującego
+- Sposób zasilania czujników zależy od ich modelu oraz producenta
+
+W przypadku typowych czujników alarmowych najczęściej wykorzystywany jest:
+- tryb pracy **NO** (Normal Open),
+- lub **NC** (Normal Close).
+
+Sterownik SMARTBOB standardowo współpracuje z czujnikami:
+- bez rezystorów parametryzujących,
+- bez konfiguracji EOL / 2EOL.
+
+Najczęściej wykorzystywane jest wyjście czujnika oznaczone jako:
+- **ALARM**,
+- **OUT**,
+- lub styk przekaźnika alarmowego.
+
+Aby sprawdzić kompatybilność czujnika, należy upewnić się, że jego styk roboczy lub wyjście:
+- Może pracować z napięciem 24V DC (znaczna część czujników dopuszcza 30-60V DC)
+- Umożliwia przepływ prądu minimum 3 mA (znaczna część czujników dopuszcza 10-30mA).
+
+:::tip
+W przypadku wyjść tranzystorowych należy dodatkowo sprawdzić zgodność typu wyjścia (PNP/NPN/OC) z konfiguracją wejścia sterownika.
+:::

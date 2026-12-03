@@ -13,14 +13,14 @@ SM-LITE-1624D to sterownik dla oświetlenia LED i odbiorników DC: 24 wyjścia t
 ---
 ## Wygląd sterownika
 
-<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mwwgzec3')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mx7rosho')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 Bliźniak SM-LITE-1616R – ta sama obudowa, ESP32, LAN i Wi-Fi, ale zamiast przekaźników ma szybkie wyjścia N-MOSFET do 7 A. Sceny świetlne i płynne ściemnianie bez dodatkowych ściemniaczy.
 
 Współpracuje z Home Assistant, SUPLA, LOXONE, AMPIO i HOMEY.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-pl.svg?v=mwwgzec3')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-pl.svg?v=mx7rosho')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -51,7 +51,7 @@ Sterownik do montażu w rozdzielnicy – centralne sterowanie instalacją opart�
 ## Peryferia
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-pl.svg?v=mwwgzec3')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-pl.svg?v=mx7rosho')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Wyjścia tranzystorowe (MOSFET)** – Wyjścia N-MOSFET 5–50 V DC z PWM – taśmy LED, wentylatory, elektrozawory; minus odbiornika na OUT.
@@ -72,25 +72,62 @@ Sterownik do montażu w rozdzielnicy – centralne sterowanie instalacją opart�
 
 | Parametr | Wartość |
 |---|---|
-| Wejścia | 16 |
-| Wyjścia | 24 × N-MOSFET |
-| Rodzaj wyjść | DC 5–50 V, PWM |
-| Wejścia analogowe | 2 (do 24 V) |
-| Komunikacja | LAN, Wi-Fi, RS485, 1-Wire, I2C ×2 |
+| Moduł | ESP32 |
+| Wejścia cyfrowe | 16 + 2 specjalne |
+| Napięcie wejść | 24V DC, 3 mA na kanał |
+| Wyjścia tranzystorowe | 24 × N-MOSFET |
+| Napięcie wyjść | 5–50V DC |
+| Maks. prąd wyjść | 5A (PWM) / 7A (0/1) |
+| Wejścia analogowe | 2x ADC do 24V |
+| Interfejsy zewnętrzne | RS485, I2C, 1-Wire |
+| Komunikacja | Ethernet 10/100Mbit, Wi-Fi, USB-C |
+| Szerokość montażowa | 12 modułów DIN |
 | Obudowa | 212 × 90 × 59 mm (z konektorami: 212 × 115 × 59 mm) |
+| Stopień ochrony | IP20 |
+| Materiał obudowy | ABS UL-94-HB klasa V0 |
+| Montaż | Szyna DIN 35 mm lub uchwyty na ścianę |
+| Temperatura pracy | -10°C – 55°C |
+| Wilgotność pracy | 5% – 95% bez kondensacji |
+| Waga | 400 g |
 
 ---
 ## Parametry zasilania
 
 | Parametr | Wartość |
 |---|---|
-| Napięcie zasilania | 24 V DC |
-| Pobór prądu (maks.) | 0,1 A (2,4 W) |
-| Przewód zasilający | LgY 1 mm² |
+| Znamionowe napięcie zasilania | 24V DC |
+| Zakres napięcia zasilania | 22V – 26V DC |
+| Pobór mocy (maks.) | 2,4 W (0,1 A) |
 
 :::tip
 Kilka sterowników SMARTBOB w jednej instalacji może korzystać z jednego zasilacza o odpowiedniej wydajności prądowej, ale zalecany jest osobny zasilacz.
 :::
+
+:::tip
+Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza dobranego do ich napięcia i mocy – nie z zasilacza sterownika.
+:::
+
+---
+## Parametry wyjść tranzystorowych
+
+| Parametr | Wartość |
+|---|---|
+| Typ wyjścia | N-MOSFET – klucz po stronie minusa (GND) |
+| Napięcie odbiorników | 5–50V DC |
+| Sterowanie | Włącz / wyłącz (0/1) lub PWM (ściemnianie) |
+| Maks. prąd wyjścia – PWM | 5A |
+| Maks. prąd wyjścia – 0/1 | 7A |
+| Maks. prąd całkowity | 50A (suma wszystkich wyjść) |
+| Przewody powrotne GND | co najmniej 1 przewód na każde 6A prądu odbiorników |
+
+---
+## Komunikacja
+
+| Interfejs | Opis |
+|---|---|
+| LAN | IEEE 802.3 10BASE-T / 100BASE-TX |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
+| USB-C | Programowanie i serwis |
 
 ---
 ## Oprogramowanie

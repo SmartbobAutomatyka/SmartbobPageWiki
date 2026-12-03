@@ -1,0 +1,84 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Podłączenie wyjść
+
+Instrukcja podłączenia taśm LED, wentylatorów, elektrozaworów oraz innych odbiorników prądu stałego za pomocą
+wyjść tranzystorowych sterownika.
+
+---
+## Wyjścia tranzystorowe (MOSFET)
+
+Sterownik SMARTBOB 1624D posiada 24 wyjścia tranzystorowe N-MOSFET wyprowadzone na 6 zielonych szybkozłączach 4-pinowych (OUT 1–4, 5–8, …).
+Pomiędzy złączami wyjść znajdują się czarne zaciski **GND** – przewody powrotne (wspólny minus) do zasilacza odbiorników.
+
+Parametry pojedynczego wyjścia:
+
+| Parametr | Wartość |
+|---|---|
+| Typ wyjścia | N-MOSFET – klucz po stronie minusa (GND) |
+| Napięcie odbiorników | 5–50V DC |
+| Sterowanie | 0/1 lub PWM (ściemnianie) |
+| Maksymalny prąd – PWM | 5A |
+| Maksymalny prąd – 0/1 | 7A |
+| Maksymalny prąd całkowity | 50A (suma wszystkich wyjść) |
+
+Wyjście załącza **minus** odbiornika: plus odbiornika podłączamy bezpośrednio do zasilacza, minus – do wyjścia OUT.
+Dzięki PWM możliwe jest zarówno zwykłe załączanie odbiorników, jak i płynne ściemnianie oświetlenia oraz mieszanie barw
+(RGB, RGBW, CCT) bez dodatkowych ściemniaczy.
+
+---
+## Podłączanie obwodów:
+
+Zasilacz LED dobierz do napięcia taśmy (12, 24 lub 48V DC). Zasilacz sterownika (24V DC) i zasilacz LED mają osobne zabezpieczenia (np. B6).
+Minusy obu zasilaczy łączymy na złączce GND, a z niej przewodami do obu zacisków GND grupy wyjść – wspólna masa.
+
+### Konfiguracja sterowania taśmy jednokolorowej 12V
+Przykładowa konfiguracja taśmy jednokolorowej:
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Konfiguracja sterowania taśmy RGBW 24V
+Przykładowa konfiguracja taśmy RGBW:
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Kanały taśmy podłącz na kolejne wyjścia w kolejności bez krzyżowania przewodów (R, G, B, W → OUT 1–4).
+Taśma jednokolorowa zajmuje jedno wyjście, CCT – dwa, RGB – trzy, RGBW – cztery.
+:::
+
+### Konfiguracja sterowania taśmy CCT 48V
+Przykładowa konfiguracja taśmy CCT (biel zimna CW i ciepła WW):
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-pl.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-pl.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Każde wyjście może pracować całkowicie niezależnie i sterować odbiornikiem zasilanym innym napięciem.
+Przykład konfiguracji:
+- Wyjścia 1–4 → Taśma RGBW 24V
+- Wyjścia 5–7 → Taśma RGB 24V
+- Wyjścia 8–9 → Taśma CCT 48V
+- Wyjście 10 → Taśma jednokolorowa 12V
+- Wyjście 11 → Wentylator 24V DC
+- Wyjście 12 → Elektrozawór 24V DC
+- Wyjście 13 → Cewka przekaźnika 24V DC (odbiornik 230V AC)
+
+Dzięki wspólnej masie (GND) możliwe jest jednoczesne sterowanie odbiornikami:
+- 5/12/24/48V DC,
+- taśmami LED jedno- i wielokolorowymi (PWM),
+- cewkami przekaźników i styczników DC,
+- wentylatorami, elektrozaworami i napędami DC.
+:::
+
+:::tip
+Zasilacz LED dobierz do sumy mocy taśm z zapasem ok. 20 %. Przy dłuższych odcinkach zasilaj taśmę z dwóch stron, aby uniknąć spadków napięcia.
+Na każde 6A prądu odbiorników przewidź co najmniej jeden przewód powrotny GND.
+:::
+
+:::warning
+Wyjścia MOSFET służą wyłącznie do obwodów prądu stałego (5–50V DC). Odbiorniki 230V AC podłączaj przez zewnętrzny przekaźnik interfejsowy z cewką 24V DC sterowaną z wyjścia MOSFET.
+:::

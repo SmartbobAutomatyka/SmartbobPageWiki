@@ -1,0 +1,86 @@
+---
+sidebar_position: 4
+sidebar_label: Zapojenie výstupov
+title: Zapojenie výstupov
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Pripojenie výstupov
+
+Návod na pripojenie LED pásov, ventilátorov, elektromagnetických ventilov a ďalších jednosmerných spotrebičov pomocou
+tranzistorových výstupov riadiacej jednotky.
+
+---
+## Tranzistorové výstupy (MOSFET)
+
+Riadiaca jednotka SMARTBOB 1624D má 24 tranzistorových výstupov N-MOSFET vyvedených na 6 zelených 4-pinových konektoroch (OUT 1–4, 5–8, …).
+Medzi konektormi výstupov sú čierne svorky **GND** – spätné vodiče (spoločný mínus) k zdroju spotrebičov.
+
+Parametre jedného výstupu:
+
+| Parameter | Hodnota |
+|---|---|
+| Typ výstupu | N-MOSFET – spínanie na strane mínusu (GND) |
+| Napätie spotrebičov | 5–50V DC |
+| Ovládanie | 0/1 alebo PWM (stmievanie) |
+| Maximálny prúd – PWM | 5A |
+| Maximálny prúd – 0/1 | 7A |
+| Maximálny celkový prúd | 50A (súčet všetkých výstupov) |
+
+Výstup spína **mínus** spotrebiča: plus spotrebiča pripojte priamo k zdroju, mínus k výstupu OUT.
+Vďaka PWM je možné spotrebiče zapínať aj plynulo stmievať a miešať farby
+(RGB, RGBW, CCT) bez ďalších stmievačov.
+
+---
+## Pripojenie obvodov:
+
+Zdroj LED zvoľte podľa napätia pásu (12, 24 alebo 48V DC). Zdroj riadiacej jednotky (24V DC) a zdroj LED majú samostatné istenie (napr. B6).
+Mínusy oboch zdrojov spojte na svorke GND a z nej vodičmi k obom svorkám GND skupiny výstupov – spoločná zem.
+
+### Konfigurácia ovládania jednofarebného pásu 12V
+Príklad konfigurácie jednofarebného pásu:
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-sk.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-sk.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Konfigurácia ovládania pásu RGBW 24V
+Príklad konfigurácie pásu RGBW:
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-sk.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-sk.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Kanály pásu pripojte na po sebe idúce výstupy v poradí bez kríženia vodičov (R, G, B, W → OUT 1–4).
+Jednofarebný pás zaberá jeden výstup, CCT dva, RGB tri, RGBW štyri.
+:::
+
+### Konfigurácia ovládania pásu CCT 48V
+Príklad konfigurácie pásu CCT (studená biela CW a teplá biela WW):
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-sk.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-sk.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Každý výstup môže pracovať úplne nezávisle a ovládať spotrebič napájaný iným napätím.
+Príklad konfigurácie:
+- Výstupy 1–4 → Pás RGBW 24V
+- Výstupy 5–7 → Pás RGB 24V
+- Výstupy 8–9 → Pás CCT 48V
+- Výstup 10 → Jednofarebný pás 12V
+- Výstup 11 → Ventilátor 24V DC
+- Výstup 12 → Elektromagnetický ventil 24V DC
+- Výstup 13 → Cievka relé 24V DC (spotrebič 230V AC)
+
+Vďaka spoločnej zemi (GND) je možné súčasne ovládať:
+- spotrebiče 5/12/24/48V DC,
+- jedno- aj viacfarebné LED pásy (PWM),
+- cievky jednosmerných relé a stýkačov,
+- ventilátory, elektromagnetické ventily a DC pohony.
+:::
+
+:::tip
+Zdroj LED dimenzujte na celkový výkon pásov s rezervou cca 20 %. Dlhšie úseky napájajte z oboch strán, aby ste predišli úbytkom napätia.
+Na každých 6A prúdu spotrebičov počítajte aspoň s jedným spätným vodičom GND.
+:::
+
+:::warning
+Výstupy MOSFET slúžia výhradne na jednosmerné obvody (5–50V DC). Spotrebiče 230V AC pripájajte cez externé oddeľovacie relé s cievkou 24V DC ovládanou z výstupu MOSFET.
+:::
