@@ -4,6 +4,17 @@ sidebar_position: 1
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+:::tip[Najszybciej poznasz SUPLA w samouczku 3D]
+Zanim zaczniesz czytać – uruchom **cyfrowy samouczek SUPLA w Asystencie 3D**. Na wirtualnym stole masz sterownik, zasilacz 24 V, router, laptop z SUPLA Cloud i telefon z aplikacją SUPLA – i przechodzisz krok po kroku całe pierwsze uruchomienie.
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla" target="_blank">**Uruchom samouczek SUPLA (SM-LITE-1624D)**</a>
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="Samouczek SUPLA w Asystencie 3D – sterowanie kanałem LED z aplikacji" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*Samouczek SUPLA w Asystencie 3D – sterowanie kanałem LED z aplikacji*
+
+---
 
 ## Platforma SUPLA
 
@@ -13,6 +24,61 @@ energetyki, HVAC oraz systemów bezpieczeństwa w jednym ekosystemie.
 
 SMARTBOB współpracuje z platformą SUPLA jako niezależny sterownik wykonawczy oraz system wejść/wyjść,
 umożliwiając budowę rozbudowanych instalacji automatyki budynkowej opartych o otwarte standardy.
+
+---
+
+## Z czego składa się SUPLA
+
+| Element | Do czego służy |
+|---|---|
+| **Urządzenie** (np. sterownik SMARTBOB) | Łączy się z siecią przez Wi-Fi albo LAN i wykonuje polecenia – włącza światło, steruje roletą, odczytuje przyciski i czujniki. |
+| **SUPLA Cloud** (cloud.supla.org) | Serwer w chmurze i panel w przeglądarce: konto, rejestracja urządzeń, nazwy i funkcje kanałów, lokalizacje, grupy, sceny, harmonogramy. |
+| **Aplikacja SUPLA** (Android / iOS) | Codzienne sterowanie z telefonu – kanały, grupy i sceny, także spoza domu. |
+| **Konfigurator WWW sterownika** | Strona w samym urządzeniu (w trybie konfiguracji pod adresem 192.168.4.1): Wi-Fi / LAN, adres serwera, e-mail konta i ustawienia wyjść. |
+
+:::info
+Zamiast publicznej chmury można postawić **własny serwer SUPLA** (projekt jest otwarty) – urządzenia i aplikacja łączą się wtedy z Twoim serwerem.
+:::
+
+### Najważniejsze pojęcia
+- **Kanał** – jedna funkcja urządzenia, np. „Roleta 01”, „Przekaźnik 05”, „LED 09”. Każdy kanał ma własny kafelek w aplikacji i w Cloud.
+- **Lokalizacja** – grupuje urządzenia i kanały (np. „Parter”, „Garaż”); można ją udostępnić innemu telefonowi.
+- **Grupa kanałów** – kilka kanałów sterowanych jednym przyciskiem, np. wszystkie rolety na piętrze.
+- **Scena** – kilka akcji naraz, np. „Wyjście z domu”: zgaś światła, zamknij rolety.
+- **Harmonogram** – akcja o zadanej godzinie lub cyklicznie, np. podnieś rolety o 7:00.
+- **Rejestracja urządzeń** – w SUPLA Cloud włączasz ją na chwilę („I/O devices registration”), żeby nowe urządzenie mogło dopisać się do konta.
+
+### Jak wygląda pierwsze uruchomienie
+1. Zasilasz sterownik z zasilacza **24 V DC** – przy pierwszym uruchomieniu sam wchodzi w tryb konfiguracji.
+2. Zakładasz konto w aplikacji SUPLA albo na cloud.supla.org.
+3. Dodajesz sterownik: **z aplikacji** (kreator „Dodaj urządzenie”) albo **przez konfigurator WWW** – łączysz się z siecią Wi-Fi sterownika `SUPLA-…` i otwierasz 192.168.4.1.
+4. W SUPLA Cloud nadajesz kanałom nazwy, funkcje i lokalizacje.
+5. Sterujesz z aplikacji – kanały, grupy i sceny.
+
+Wszystkie te kroki pokazuje samouczek 3D – wraz z ekranami telefonu i laptopa.
+
+### Tak to wygląda w samouczku
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', margin: '16px 0', alignItems: 'flex-start'}}>
+  <a href={useBaseUrl('/img/asystent-3d/supla/telefon-konto-pl.webp')} target="_blank" style={{flex: '1 1 180px', maxWidth: '240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/telefon-konto-pl.webp')} alt="Aplikacja SUPLA – konto gotowe, brak urządzeń" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Aplikacja SUPLA – konto gotowe, pora dodać sterownik</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/telefon-kanaly-pl.webp')} target="_blank" style={{flex: '1 1 180px', maxWidth: '240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/telefon-kanaly-pl.webp')} alt="Aplikacja SUPLA – lista kanałów LED sterownika" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Aplikacja SUPLA – kanały LED sterownika</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/laptop-konfigurator-pl.webp')} target="_blank" style={{flex: '1 1 260px', maxWidth: '360px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/laptop-konfigurator-pl.webp')} alt="Konfigurator WWW sterownika – 192.168.4.1" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Konfigurator WWW sterownika (192.168.4.1)</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/laptop-cloud-pl.webp')} target="_blank" style={{flex: '1 1 260px', maxWidth: '360px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/laptop-cloud-pl.webp')} alt="SUPLA Cloud – sterownik zarejestrowany na koncie" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>SUPLA Cloud – sterownik na koncie</div>
+  </a>
+</div>
+
+*Dane na zrzutach (e-mail, GUID, MAC) są przykładowe.*
 
 ---
 
@@ -87,10 +153,6 @@ dlatego marka nie znajduje się jeszcze w oficjalnym katalogu urządzeń SUPLA.
 Sterowniki SMARTBOB mają bardzo dużo ustawień – rolety, przekaźniki, kanały LED (W, CCT, RGB, RGBW, RGB+CCT), lokalizacje, grupy – i trudno opisać je wszystkie słowami w instrukcji. Dlatego przygotowaliśmy **interaktywny samouczek 3D**: wirtualny stół ze sterownikiem, zasilaczem 24 V, routerem, laptopem z SUPLA Cloud i telefonem z aplikacją SUPLA. Krok po kroku: zasilanie, konto, konfiguracja przez aplikację albo przez web serwer (192.168.4.1), rejestracja w SUPLA Cloud, sterowanie kanałami i test na stole z paskami LED i przyciskami.
 
 Zaczynamy od najbardziej rozbudowanego modelu – **SM-LITE-1624D**. Samouczki dla pozostałych sterowników są w przygotowaniu.
-
-<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="Samouczek SUPLA w Asystencie 3D – sterowanie kanałem LED z aplikacji" style={{ width: '100%', borderRadius: '8px' }} /></a>
-
-*Samouczek SUPLA w Asystencie 3D – sterowanie kanałem LED z aplikacji*
 
 👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla" target="_blank">Uruchom samouczek SUPLA dla SM-LITE-1624D</a>
 

@@ -6,23 +6,23 @@ sidebar_label: Descrizione tecnica e specifiche
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## Controller SM-MINI-0808R
+## Controllore SM-MINI-0808R
 
-SM-MINI-0808R è un controller compatto in 7 moduli DIN: 8 ingressi e 8 relè da 10 A – ideale per un appartamento, un garage o come estensione di un impianto SMARTBOB più ampio.
+SM-MINI-0808R è un controller compatto in 7 moduli DIN: 8 ingressi e 8 relè da 10 A – ideale per un appartamento, un garage o come estensione di un impianto SMARTBOB più grande.
 
-👉 <a href="https://smartbob.pl/produkt/sm-mini-0808r/" target="_blank">Acquista il controller qui</a>
+👉 <a href="https://smartbob.pl/produkt/sm-mini-0808r/" target="_blank">Acquista il controllore qui</a>
 
 ---
-## Aspetto del controller
+## Aspetto del controllore
 
-<img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp?v=mwwgzeut')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp?v=mxawpyno')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 Ha tutto ciò che serve a un impianto più piccolo: ESP32, LAN o Wi-Fi, display OLED, I2C e 1-Wire – illuminazione, tapparelle, valvole e segnali di allarme da un unico modulo.
 
-Disponibile nella versione OPEN (software a scelta) o SUPLA CORE con MQTT – pronto a funzionare subito dopo il collegamento.
+Disponibile nella versione OPEN (qualsiasi software) o SUPLA CORE con MQTT – pronto a funzionare subito dopo il collegamento.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wymiary-en.svg?v=mwwgzeut')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wymiary-it.svg?v=mxawpyno')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -33,19 +33,19 @@ Disponibile nella versione OPEN (software a scelta) o SUPLA CORE con MQTT – pr
 - 8 relè indipendenti da 10 A, contatti puliti
 - Comunicazione LAN o Wi-Fi
 - Due bus I2C (esterno e interno) e 1-Wire
-- Display OLED da 0,96"
+- Display OLED 0,96"
 - Sensore di temperatura TMP102 – protezione termica
 - Alimentazione 24 V DC
 
-Progettato per il quadro elettrico – comando di un impianto più piccolo: dall'illuminazione e dalle tapparelle al riscaldamento, fino ai cancelli.
+Progettato per il quadro elettrico – controllo di un impianto più piccolo: dall'illuminazione e dalle tapparelle al riscaldamento, fino ai cancelli.
 
 ---
 ## Applicazioni
 
-- Appartamenti e case più piccoli e singoli locali
-- Illuminazione, tapparelle e carichi da un unico controller compatto
-- Integrazione con l'allarme tramite sensori
-- Scenari e programmazioni orarie
+- Appartamenti più piccoli, case e singoli locali
+- Illuminazione, tapparelle e carichi da un solo controller compatto
+- Integrazione con l’allarme tramite sensori
+- Scenari e programmazioni
 - Ampliamento di un impianto SMARTBOB più grande con punti di comando aggiuntivi
 - Integrazione smart home (SUPLA, Home Assistant, LOXONE, AMPIO, HOMEY)
 
@@ -53,49 +53,87 @@ Progettato per il quadro elettrico – comando di un impianto più piccolo: dall
 ## Periferiche
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/peryferia-en.svg?v=mwwgzeut')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/peryferia-it.svg?v=mxawpyno')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
-1. **Uscite a relè** – Uscite a relè per il comando di illuminazione, tapparelle, apparecchi e circuiti AC/DC.
+1. **Uscite relè** – Uscite relè per comandare illuminazione, tapparelle, dispositivi e circuiti AC/DC.
 2. **Ingressi di comando** – Ingressi digitali 24 V – pulsanti, interruttori, sensori.
-3. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controller.
-4. **Canali ADC** – Ingressi analogici – misura della tensione e sensori analogici (ad es. 0–10 V).
-5. **Porta Ethernet (RJ45)** – Collegamento LAN.
-6. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e di altri bus.
+3. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controllore.
+4. **Canali ADC** – Ingressi analogici – misura di tensione e sensori analogici (ad es. 0–10 V).
+5. **Porta Ethernet (RJ45)** – Connessione alla rete LAN.
+6. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e altri bus.
 7. **Connettore USB-C** – Programmazione, configurazione e assistenza.
 8. **Pulsante di configurazione** – Pulsante di servizio per configurazione e reset.
-9. **Display OLED** – Visualizzazione dello stato, visibile attraverso l'involucro.
-10. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso l'involucro.
+9. **Display OLED** – Display di stato, visibile attraverso il contenitore.
+10. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso il contenitore.
 
 ---
 ## Specifiche tecniche
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
-| Ingressi | 8 |
-| Uscite | 8 × relè 10 A |
-| Tipo di uscita | AC / DC (contatto pulito) |
-| Ingressi analogici | 2 (fino a 24 V) |
-| Comunicazione | LAN, Wi-Fi, 1-Wire, I2C ×2 |
+| Modulo | ESP32 |
+| Ingressi digitali | 8 + 2 speciali |
+| Tensione degli ingressi | 24V DC, 3 mA per canale |
+| Uscite relè | 8 (4× NO + 4× NO/NC) |
+| Tensione max. delle uscite | 230V AC / 30V DC |
+| Corrente max. delle uscite | 10A |
+| Ingressi analogici | 2x ADC fino a 24V |
+| Interfacce esterne | I2C, 1-Wire |
+| Comunicazione | Ethernet 10/100Mbit, Wi-Fi, USB-C |
+| Larghezza di montaggio | 7 moduli DIN |
 | Involucro | 126 × 91 × 58 mm (con connettori: 126 × 117 × 58 mm) |
+| Grado di protezione | IP20 |
+| Materiale del contenitore | ABS UL-94-HB |
+| Montaggio | Guida DIN 35 mm o staffe a parete |
+| Temperatura di esercizio | -10°C – 55°C |
+| Umidità di esercizio | 5% – 95% senza condensa |
+| Peso | 300 g |
 
 ---
 ## Parametri di alimentazione
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
-| Tensione di alimentazione | 24 V DC |
+| Tensione di alimentazione nominale | 24V DC |
+| Intervallo della tensione di alimentazione | 22V – 26V DC |
 | Assorbimento di corrente (max.) | 0,25 A (6 W) |
-| Cavo di alimentazione | LgY 1 mm² |
+| Protezione | Fusibile polimerico (Polyfuse) |
 
 :::tip
-Più controller SMARTBOB di uno stesso impianto possono condividere un alimentatore di corrente sufficiente, ma si consiglia un alimentatore separato.
+Più controllori SMARTBOB nello stesso impianto possono condividere un alimentatore di corrente adeguata, ma è consigliato un alimentatore separato.
 :::
+
+:::tip
+Con alimentazione solo da USB ingressi e uscite non funzionano – il controllore si avvia e si collega alla rete.
+:::
+
+---
+## Parametri delle uscite relè
+
+| Parametro | Importo |
+|---|---|
+| Tensione di comando | 0–250V AC / 0–30V DC |
+| Contatti | 4× NO + 4× NO/NC (in scambio) |
+| Portata del contatto | AC1 10A, AC3 6A |
+| Carico continuo di una singola uscita | 8A |
+| Carico di breve durata (fino a 30 min) | 10A |
+| Potenza totale massima | 2500W |
+| Temperatura di esercizio massima | 80°C (spegnimento automatico delle uscite) |
+
+---
+## Comunicazione
+
+| Interfaccia | Descrizione |
+|---|---|
+| LAN | IEEE 802.3 10BASE-T / 100BASE-TX (senza PoE) |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
+| USB-C | Programmazione e assistenza |
 
 ---
 ## Software
 
-Il controller SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sull'involucro o nell'ordine.
+Il controllore SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sul contenitore o nell’ordine.
 
 - [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
 - [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
@@ -109,16 +147,16 @@ La configurazione dipende dalla piattaforma scelta.
 Prima messa in funzione e configurazione sulla piattaforma scelta (SUPLA, Home Assistant, LOXONE, AMPIO): [Prima messa in funzione](/produkty/SM-MINI-0808R/Pierwsze%20uruchomienie)
 
 ---
-## Uso sicuro
+## Sicurezza d’uso
 
-Prima dell'installazione assicurarsi che i conduttori non siano in tensione. L'installazione deve essere eseguita esclusivamente da personale qualificato, nel rispetto delle norme vigenti. Non utilizzare il controller senza involucro o con l'involucro danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
+Prima del montaggio assicurati che i cavi non siano in tensione. Il montaggio deve essere eseguito solo da una persona qualificata, secondo le norme vigenti. Non usare il controllore senza contenitore o con il contenitore danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
 
 ---
 ## Dichiarazione di conformità UE (CE)
 
-Il controller soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
+Il controllore soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
 
 ---
 ## E poi?
 
-I dettagli su collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).
+I dettagli di collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).

@@ -6,12 +6,78 @@ title: SUPLA kennenlernen
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+:::tip[Am schnellsten lernen Sie SUPLA im 3D-Tutorial kennen]
+Bevor Sie weiterlesen, starten Sie das **digitale SUPLA-Tutorial im 3D-Assistenten**. Auf einem virtuellen Tisch stehen die Steuerung, ein 24-V-Netzteil, ein Router, ein Laptop mit SUPLA Cloud und ein Handy mit der SUPLA-App – und Sie gehen die gesamte Erstinbetriebnahme Schritt für Schritt durch.
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=de" target="_blank">**SUPLA-Tutorial starten (SM-LITE-1624D)**</a>
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=de" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="SUPLA-Tutorial im 3D-Assistenten – Steuerung eines LED-Kanals aus der App" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*SUPLA-Tutorial im 3D-Assistenten – Steuerung eines LED-Kanals aus der App*
+
+---
 
 ## Die Plattform SUPLA
 
 SUPLA ist eine quelloffene POLNISCHE Smart-Home-Plattform zum Steuern, Überwachen und Automatisieren von Geräten im Gebäude über das lokale Netz und das Internet. Sie vereint Geräte der Gebäudeautomation, Energietechnik, HLK und Sicherheitstechnik in einem Ökosystem.
 
 SMARTBOB arbeitet mit SUPLA als unabhängige Steuerung und Ein-/Ausgabesystem zusammen und ermöglicht umfangreiche Gebäudeautomations-Installationen auf Basis offener Standards.
+
+---
+
+## Woraus SUPLA besteht
+
+| Element | Wofür es dient |
+|---|---|
+| **Gerät** (z. B. eine SMARTBOB-Steuerung) | Verbindet sich per WLAN oder LAN mit dem Netzwerk und führt Befehle aus – schaltet das Licht, steuert Rollläden, liest Taster und Sensoren aus. |
+| **SUPLA Cloud** (cloud.supla.org) | Cloud-Server und Browser-Oberfläche: Konto, Registrierung der Geräte, Namen und Funktionen der Kanäle, Standorte, Gruppen, Szenen, Zeitpläne. |
+| **SUPLA-App** (Android / iOS) | Tägliche Bedienung per Handy – Kanäle, Gruppen und Szenen, auch von unterwegs. |
+| **Web-Konfigurator der Steuerung** | Eine Seite direkt im Gerät (im Konfigurationsmodus unter 192.168.4.1): WLAN / LAN, Serveradresse, E-Mail des Kontos und Einstellungen der Ausgänge. |
+
+:::info
+Statt der öffentlichen Cloud können Sie einen **eigenen SUPLA-Server** betreiben (das Projekt ist offen) – Geräte und App verbinden sich dann mit Ihrem Server.
+:::
+
+### Die wichtigsten Begriffe
+- **Kanal** – eine einzelne Funktion des Geräts, z. B. „Rollladen 01“, „Relais 05“, „LED 09“. Jeder Kanal hat eine eigene Kachel in der App und in der Cloud.
+- **Standort** – fasst Geräte und Kanäle zusammen (z. B. „Erdgeschoss“, „Garage“); er kann für ein anderes Handy freigegeben werden.
+- **Kanalgruppe** – mehrere Kanäle, die mit einer Taste gesteuert werden, z. B. alle Rollläden im Obergeschoss.
+- **Szene** – mehrere Aktionen auf einmal, z. B. „Haus verlassen“: Licht aus, Rollläden zu.
+- **Zeitplan** – eine Aktion zu einer bestimmten Uhrzeit oder regelmäßig wiederkehrend, z. B. Rollläden um 7:00 Uhr hochfahren.
+- **Geräteregistrierung** – in der SUPLA Cloud schalten Sie sie kurzzeitig ein („I/O devices registration“), damit sich ein neues Gerät dem Konto hinzufügen kann.
+
+### So läuft die Erstinbetriebnahme ab
+1. Sie versorgen die Steuerung über ein **24 V DC**-Netzteil – beim ersten Start wechselt sie selbstständig in den Konfigurationsmodus.
+2. Sie legen ein Konto in der SUPLA-App oder auf cloud.supla.org an.
+3. Sie fügen die Steuerung hinzu: **über die App** (Assistent „Gerät hinzufügen“) oder **über den Web-Konfigurator** – verbinden Sie sich mit dem WLAN der Steuerung `SUPLA-…` und öffnen Sie 192.168.4.1.
+4. In der SUPLA Cloud vergeben Sie Namen, Funktionen und Standorte für die Kanäle.
+5. Sie steuern alles über die App – Kanäle, Gruppen und Szenen.
+
+Alle diese Schritte zeigt das 3D-Tutorial – samt den Bildschirmen von Handy und Laptop.
+
+### So sieht es im Tutorial aus
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', margin: '16px 0', alignItems: 'flex-start'}}>
+  <a href={useBaseUrl('/img/asystent-3d/supla/telefon-konto-de.webp')} target="_blank" style={{flex: '1 1 180px', maxWidth: '240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/telefon-konto-de.webp')} alt="SUPLA-App – Konto bereit, keine Geräte" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>SUPLA-App – Konto bereit, jetzt die Steuerung hinzufügen</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/telefon-kanaly-de.webp')} target="_blank" style={{flex: '1 1 180px', maxWidth: '240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/telefon-kanaly-de.webp')} alt="SUPLA-App – Liste der LED-Kanäle der Steuerung" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>SUPLA-App – LED-Kanäle der Steuerung</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/laptop-konfigurator-de.webp')} target="_blank" style={{flex: '1 1 260px', maxWidth: '360px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/laptop-konfigurator-de.webp')} alt="Web-Konfigurator der Steuerung – 192.168.4.1" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Web-Konfigurator der Steuerung (192.168.4.1)</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/laptop-cloud-de.webp')} target="_blank" style={{flex: '1 1 260px', maxWidth: '360px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/laptop-cloud-de.webp')} alt="SUPLA Cloud – Steuerung im Konto registriert" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>SUPLA Cloud – Steuerung im Konto</div>
+  </a>
+</div>
+
+*Die Daten in den Screenshots (E-Mail, GUID, MAC) sind Beispielwerte.*
 
 ---
 
@@ -82,10 +148,6 @@ Ein Teil davon nutzt universelle Firmware-Projekte wie:
 SMARTBOB-Steuerungen haben sehr viele Einstellungen – Rollläden, Relais, LED-Kanäle (W, CCT, RGB, RGBW, RGB+CCT), Standorte, Gruppen – und es ist schwer, sie alle in einer Anleitung mit Worten zu beschreiben. Deshalb haben wir ein **interaktives 3D-Tutorial** vorbereitet: ein virtueller Tisch mit der Steuerung, 24-V-Netzteil, Router, Laptop mit SUPLA Cloud und Handy mit der SUPLA-App. Schritt für Schritt: Stromversorgung, Konto, Konfiguration über die App oder über den Webserver (192.168.4.1), Registrierung in der SUPLA Cloud, Steuerung der Kanäle und Test auf dem Tisch mit LED-Streifen und Tastern.
 
 Wir beginnen mit dem umfangreichsten Modell – **SM-LITE-1624D**. Tutorials für die weiteren Steuerungen folgen in Kürze.
-
-<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=de" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="SUPLA-Tutorial im 3D-Assistenten – Steuerung eines LED-Kanals aus der App" style={{ width: '100%', borderRadius: '8px' }} /></a>
-
-*SUPLA-Tutorial im 3D-Assistenten – Steuerung eines LED-Kanals aus der App*
 
 👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=de" target="_blank">SUPLA-Tutorial für SM-LITE-1624D starten</a>
 

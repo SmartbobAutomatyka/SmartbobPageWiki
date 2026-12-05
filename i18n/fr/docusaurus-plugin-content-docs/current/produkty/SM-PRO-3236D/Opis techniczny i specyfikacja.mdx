@@ -8,21 +8,21 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 ## Contrôleur SM-PRO-3236D
 
-Le SM-PRO-3236D est le modèle phare de SMARTBOB : 32 entrées et 36 sorties à transistor avec PWM dans un seul module de 12 DIN – pour les grandes maisons, les bureaux et les bâtiments comportant beaucoup d'éclairage LED et de charges DC.
+Le SM-PRO-3236D est le fleuron SMARTBOB : 32 entrées et 36 sorties à transistors avec PWM dans un seul module de 12 DIN – pour les grandes maisons, bureaux et bâtiments comptant beaucoup d'éclairage LED et de récepteurs DC.
 
 👉 <a href="https://smartbob.pl/produkt/sm-pro-3236d/" target="_blank">Acheter le contrôleur ici</a>
 
 ---
 ## Aspect du contrôleur
 
-<img src={useBaseUrl('/img/SM-PRO-3236D/render/wyglad.webp?v=mwwgzfqy')} alt="SM-PRO-3236D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-PRO-3236D/render/wyglad.webp?v=mxawq010')} alt="SM-PRO-3236D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
-Chaque sortie N-MOSFET délivre jusqu'à 7 A avec une gradation progressive – commandez rubans LED, ventilateurs, moteurs DC, vannes et relais externes depuis un seul endroit.
+Chaque sortie N-MOSFET fournit jusqu'à 7 A avec gradation progressive – commandez rubans LED, ventilateurs, moteurs DC, vannes et relais externes depuis un seul endroit.
 
 ESP32, LAN et Wi-Fi, RS485, I2C, 1-Wire et horloge temps réel – prêt pour des scénarios complexes et l'intégration avec Home Assistant, SUPLA, LOXONE, AMPIO et HOMEY.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3236D/render/wymiary-en.svg?v=mwwgzfqy')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3236D/render/wymiary-fr.svg?v=mxawq010')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -30,97 +30,97 @@ ESP32, LAN et Wi-Fi, RS485, I2C, 1-Wire et horloge temps réel – prêt pour de
 
 - 32 entrées de commande 24 V (signal GND ou VCC) – boutons-poussoirs, interrupteurs, capteurs
 - 36 sorties N-MOSFET indépendantes avec PWM – LED, ventilateurs, moteurs DC, relais externes
-- 2 voies ADC jusqu'à 24 V
+- 2 canaux ADC jusqu’à 24 V
 - Communication LAN ou Wi-Fi
 - Deux bus I2C, RS485 et 1-Wire
 - Écran OLED 0,96"
 - Capteur de température TMP102 – protection thermique
 - Alimentation 24 V DC
 
-Conçu pour le tableau électrique – commande centralisée d'une grande installation : éclairage LED, ventilation, entraînements et relais externes.
+Conçu pour le tableau électrique – commande centralisée d'une grande installation : éclairage LED, ventilation, motorisations et relais externes.
 
 ---
 ## Applications
 
-- Grandes maisons, appartements et bâtiments commerciaux
-- De nombreux circuits LED et entraînements DC depuis un seul contrôleur
-- Gradation et scénarios lumineux (PWM)
-- Intégration de l'alarme via les détecteurs
+- Grandes maisons, appartements haut de gamme et bâtiments tertiaires
+- De nombreux circuits LED et motorisations DC à partir d'un seul contrôleur
+- Gradation et scènes lumineuses (PWM)
+- Intégration à l’alarme via des capteurs
 - Ventilation et équipements techniques via RS485 / Modbus
-- Intégration domotique (SUPLA, Home Assistant, LOXONE, AMPIO, HOMEY)
+- Intégration smart home (SUPLA, Home Assistant, LOXONE, AMPIO, HOMEY)
 
 ---
 ## Périphériques
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3236D/render/peryferia-en.svg?v=mwwgzfqy')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3236D/render/peryferia-fr.svg?v=mxawq010')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
-1. **Sorties à transistor (MOSFET)** – Sorties N-MOSFET 5–50 V DC avec PWM – rubans LED, ventilateurs, électrovannes ; moins de la charge sur OUT.
-2. **Bornes GND des sorties** – Moins commun du groupe de sorties – masse de l'alimentation des charges DC.
+1. **Sorties à transistors (MOSFET)** – Sorties N-MOSFET 5–50 V DC avec PWM – rubans LED, ventilateurs, électrovannes ; le moins du récepteur sur OUT.
+2. **Bornes GND des sorties** – Moins commun du groupe de sorties – masse de l'alimentation des récepteurs DC.
 3. **Entrées de commande** – Entrées numériques 24 V – boutons-poussoirs, interrupteurs, capteurs.
-4. **Connecteur d'alimentation (24V DC)** – Alimentation principale du contrôleur.
-5. **Voies ADC** – Entrées analogiques – mesure de tension et capteurs analogiques (par ex. 0–10 V).
+4. **Connecteur d’alimentation (24V DC)** – Alimentation principale du contrôleur.
+5. **Canaux ADC** – Entrées analogiques – mesure de tension et capteurs analogiques (p. ex. 0–10 V).
 6. **Interface RS485** – Communication Modbus RS485 avec des appareils externes.
-7. **Port Ethernet (RJ45)** – Connexion LAN.
-8. **Entrées universelles et interfaces d'extension** – Connecteurs I2C, 1-Wire et autres bus.
-9. **Connecteur USB-C** – Programmation, configuration et service.
+7. **Port Ethernet (RJ45)** – Connexion au réseau LAN.
+8. **Entrées universelles et interfaces d’extension** – Connecteurs I2C, 1-Wire et d’autres bus.
+9. **Connecteur USB-C** – Programmation, configuration et maintenance.
 10. **Bouton de configuration** – Bouton de service pour la configuration et le reset.
-11. **Écran OLED** – Affichage de l'état, visible à travers le boîtier.
-12. **Voyants LED** – LED d'état des entrées, des sorties et du fonctionnement – visibles à travers le boîtier.
+11. **Écran OLED** – Affichage d’état, visible à travers le boîtier.
+12. **Voyants LED** – LED d’état des entrées, des sorties et du fonctionnement – visibles à travers le boîtier.
 
 ---
 ## Spécifications techniques
 
-| Paramètre | Valeur |
+| Paramètre | Montant |
 |---|---|
 | Entrées | 32 |
 | Sorties | 36 × N-MOSFET |
-| Type de sortie | DC 5–50 V, PWM |
+| Type de sorties | DC 5–50 V, PWM |
 | Entrées analogiques | 2 (jusqu'à 24 V) |
 | Communication | LAN, Wi-Fi, RS485, 1-Wire, I2C ×2 |
 | Boîtier | 212 × 90 × 59 mm (avec connecteurs : 212 × 115 × 59 mm) |
 
 ---
-## Paramètres d'alimentation
+## Paramètres d’alimentation
 
-| Paramètre | Valeur |
+| Paramètre | Montant |
 |---|---|
-| Tension d'alimentation | 24 V DC |
+| Tension d’alimentation | 24 V DC |
 | Consommation de courant (max.) | 0,2 A (4,8 W) |
-| Câble d'alimentation | LgY 1 mm² |
+| Câble d’alimentation | LgY 1 mm² |
 
 :::tip
-Plusieurs contrôleurs SMARTBOB d'une même installation peuvent partager une alimentation de capacité suffisante, mais une alimentation séparée est recommandée.
+Plusieurs contrôleurs SMARTBOB d’une même installation peuvent partager une alimentation de capacité suffisante, mais une alimentation séparée est recommandée.
 :::
 
 ---
 ## Logiciel
 
-Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l'emballage, sur le boîtier ou dans la commande.
+Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l’emballage, sur le boîtier ou dans la commande.
 
 - [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
 - [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
 - [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
 - [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
 - MQTT
-- Systèmes basés sur l'ESP32
+- Systèmes basés sur l’ESP32
 
 La configuration dépend de la plateforme choisie.
 
 Première mise en service et configuration sur la plateforme choisie (SUPLA, Home Assistant, LOXONE, AMPIO) : [Première mise en service](/produkty/SM-PRO-3236D/Pierwsze%20uruchomienie)
 
 ---
-## Utilisation en toute sécurité
+## Sécurité d’utilisation
 
-Avant l'installation, assurez-vous que les conducteurs sont hors tension. L'installation doit être réalisée uniquement par une personne qualifiée, conformément aux normes en vigueur. N'utilisez pas le contrôleur sans boîtier ou avec un boîtier endommagé. Ne dépassez pas les paramètres de fonctionnement – en particulier la charge des relais. Certaines plateformes nécessitent un serveur externe, un cloud ou un logiciel supplémentaire.
+Avant le montage, assurez-vous que les câbles ne sont pas sous tension. Le montage doit être réalisé uniquement par une personne qualifiée, conformément aux normes en vigueur. N’utilisez pas le contrôleur sans boîtier ni avec un boîtier endommagé. Ne dépassez pas les paramètres de fonctionnement – en particulier la charge des relais. Certaines plateformes nécessitent un serveur externe, un cloud ou un logiciel supplémentaire.
 
 ---
 ## Déclaration UE de conformité (CE)
 
-Le contrôleur satisfait aux exigences des directives de l'UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Télécharger la déclaration UE de conformité (PDF)</a>
+Le contrôleur satisfait aux exigences des directives UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Télécharger la déclaration UE de conformité (PDF)</a>
 
 ---
 ## Et ensuite ?
 
-Les détails de raccordement et de configuration se trouvent sur les pages suivantes de la documentation : [Manuels et liens](/Instrukcje%20i%20linki/Linki%20i%20pliki).
+Les détails de raccordement et de configuration se trouvent sur les pages suivantes de la documentation : [Notices et liens](/Instrukcje%20i%20linki/Linki%20i%20pliki).

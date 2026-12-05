@@ -15,14 +15,14 @@ SM-LITE-1624D je řídicí jednotka pro LED osvětlení a spotřebiče DC: 24 tr
 ---
 ## Vzhled řídicí jednotky
 
-<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mx7rost5')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mxawvsyf')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 Dvojče SM-LITE-1616R – stejný kryt, ESP32, LAN a Wi-Fi, ale místo relé rychlé výstupy N-MOSFET do 7 A. Světelné scény a plynulé stmívání bez dalších stmívačů.
 
 Spolupracuje s Home Assistant, SUPLA, LOXONE, AMPIO a HOMEY.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-cs.svg?v=mx7rost5')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-cs.svg?v=mxawvsyf')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -53,7 +53,7 @@ K montáži do rozvaděče – centrální ovládání instalace založené na o
 ## Periferie
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-cs.svg?v=mx7rost5')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-cs.svg?v=mxawvsyf')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Tranzistorové výstupy (MOSFET)** – Výstupy N-MOSFET 5–50 V DC s PWM – LED pásky, ventilátory, elektroventily; mínus spotřebiče na OUT.
@@ -77,8 +77,8 @@ K montáži do rozvaděče – centrální ovládání instalace založené na o
 | Modul | ESP32 |
 | Digitální vstupy | 16 + 2 speciální |
 | Napětí vstupů | 24V DC, 3 mA na kanál |
-| Tranzistorové výstupy | 24 × N-MOSFET |
-| Napětí výstupů | 5–50V DC |
+| Wyjścia tranzystorowe | 24 × N-MOSFET |
+| Napięcie wyjść | 5–50V DC |
 | Max. proud výstupů | 5A (PWM) / 7A (0/1) |
 | Analogové vstupy | 2x ADC do 24V |
 | Externí rozhraní | RS485, I2C, 1-Wire |
@@ -99,28 +99,28 @@ K montáži do rozvaděče – centrální ovládání instalace založené na o
 |---|---|
 | Jmenovité napájecí napětí | 24V DC |
 | Rozsah napájecího napětí | 22V – 26V DC |
-| Příkon (max.) | 2,4 W (0,1 A) |
+| Pobór mocy (maks.) | 2,4 W (0,1 A) |
 
 :::tip
 Několik řídicích jednotek SMARTBOB v jedné instalaci může sdílet jeden zdroj s dostatečným proudem, doporučuje se však samostatný zdroj.
 :::
 
 :::tip
-Spotřebiče (LED pásky, ventilátory, elektromagnetické ventily) napájejte ze samostatného zdroje dimenzovaného na jejich napětí a výkon – ne ze zdroje řídicí jednotky.
+Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza dobranego do ich napięcia i mocy – nie z zasilacza sterownika.
 :::
 
 ---
-## Parametry tranzistorových výstupů
+## Parametry wyjść tranzystorowych
 
 | Parametr | Hodnota |
 |---|---|
-| Typ výstupu | N-MOSFET – spínání na straně minusu (GND) |
-| Napětí spotřebičů | 5–50V DC |
-| Ovládání | Zapnout / vypnout (0/1) nebo PWM (stmívání) |
-| Max. proud výstupu – PWM | 5A |
-| Max. proud výstupu – 0/1 | 7A |
-| Max. celkový proud | 50A (součet všech výstupů) |
-| Zpětné vodiče GND | alespoň 1 vodič na každých 6A proudu spotřebičů |
+| Typ wyjścia | N-MOSFET – klucz po stronie minusa (GND) |
+| Napięcie odbiorników | 5–50V DC |
+| Sterowanie | Włącz / wyłącz (0/1) lub PWM (ściemnianie) |
+| Maks. prąd wyjścia – PWM | 5A |
+| Maks. prąd wyjścia – 0/1 | 7A |
+| Maks. prąd całkowity | 50A (suma wszystkich wyjść) |
+| Przewody powrotne GND | co najmniej 1 przewód na każde 6A prądu odbiorników |
 
 ---
 ## Komunikace

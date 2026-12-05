@@ -15,14 +15,14 @@ SM-LITE-1624D ist die Steuerung für LED-Beleuchtung und DC-Verbraucher: 24 Tran
 ---
 ## Aussehen der Steuerung
 
-<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mx7rosp6')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mxawpxlf')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 Der Zwilling der SM-LITE-1616R – gleiches Gehäuse, ESP32, LAN und WLAN, aber statt Relais schnelle N-MOSFET-Ausgänge bis 7 A. Lichtszenen und stufenloses Dimmen ohne zusätzliche Dimmer.
 
 Arbeitet mit Home Assistant, SUPLA, LOXONE, AMPIO und HOMEY.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-de.svg?v=mx7rosp6')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-de.svg?v=mxawpxlf')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -53,7 +53,7 @@ Für den Einbau in den Verteiler – zentrale Steuerung von DC-Installationen: v
 ## Peripherie
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-de.svg?v=mx7rosp6')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-de.svg?v=mxawpxlf')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Transistorausgänge (MOSFET)** – N-MOSFET-Ausgänge 5–50 V DC mit PWM – LED-Streifen, Lüfter, Magnetventile; Minus des Verbrauchers an OUT.
@@ -77,8 +77,8 @@ Für den Einbau in den Verteiler – zentrale Steuerung von DC-Installationen: v
 | Modul | ESP32 |
 | Digitaleingänge | 16 + 2 spezielle |
 | Eingangsspannung | 24V DC, 3 mA pro Kanal |
-| Transistorausgänge | 24 × N-MOSFET |
-| Ausgangsspannung | 5–50V DC |
+| Wyjścia tranzystorowe | 24 × N-MOSFET |
+| Napięcie wyjść | 5–50V DC |
 | Max. Ausgangsstrom | 5A (PWM) / 7A (0/1) |
 | Analogeingänge | 2x ADC bis 24V |
 | Externe Schnittstellen | RS485, I2C, 1-Wire |
@@ -99,28 +99,28 @@ Für den Einbau in den Verteiler – zentrale Steuerung von DC-Installationen: v
 |---|---|
 | Nennversorgungsspannung | 24V DC |
 | Versorgungsspannungsbereich | 22V – 26V DC |
-| Leistungsaufnahme (max.) | 2,4 W (0,1 A) |
+| Pobór mocy (maks.) | 2,4 W (0,1 A) |
 
 :::tip
 Mehrere SMARTBOB-Steuerungen in einer Installation können ein Netzteil mit ausreichender Stromstärke nutzen, empfohlen wird jedoch ein separates Netzteil.
 :::
 
 :::tip
-Verbraucher (LED-Streifen, Lüfter, Magnetventile) über ein separates, auf ihre Spannung und Leistung abgestimmtes Netzteil versorgen – nicht über das Netzteil der Steuerung.
+Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza dobranego do ich napięcia i mocy – nie z zasilacza sterownika.
 :::
 
 ---
-## Parameter der Transistorausgänge
+## Parametry wyjść tranzystorowych
 
 | Parameter | Wert |
 |---|---|
-| Ausgangstyp | N-MOSFET – Low-Side-Schalter (GND) |
-| Verbraucherspannung | 5–50V DC |
-| Ansteuerung | Ein / Aus (0/1) oder PWM (Dimmen) |
-| Max. Ausgangsstrom – PWM | 5A |
-| Max. Ausgangsstrom – 0/1 | 7A |
-| Max. Gesamtstrom | 50A (Summe aller Ausgänge) |
-| GND-Rückleiter | mindestens 1 Leiter je 6A Laststrom |
+| Typ wyjścia | N-MOSFET – klucz po stronie minusa (GND) |
+| Napięcie odbiorników | 5–50V DC |
+| Sterowanie | Włącz / wyłącz (0/1) lub PWM (ściemnianie) |
+| Maks. prąd wyjścia – PWM | 5A |
+| Maks. prąd wyjścia – 0/1 | 7A |
+| Maks. prąd całkowity | 50A (suma wszystkich wyjść) |
+| Przewody powrotne GND | co najmniej 1 przewód na każde 6A prądu odbiorników |
 
 ---
 ## Kommunikation

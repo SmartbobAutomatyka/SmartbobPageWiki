@@ -15,14 +15,14 @@ SM-LITE-1624D is the controller for LED lighting and DC loads: 24 transistor out
 ---
 ## Controller appearance
 
-<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mx7rosli')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mxawpxiu')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 The twin of SM-LITE-1616R – the same housing, ESP32, LAN and Wi-Fi, but with fast N-MOSFET outputs up to 7 A instead of relays. Light scenes and smooth dimming without extra dimmers.
 
 Works with Home Assistant, SUPLA, LOXONE, AMPIO and HOMEY.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-en.svg?v=mx7rosli')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-en.svg?v=mxawpxiu')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -53,7 +53,7 @@ Designed for a distribution board – central control of DC-based installations:
 ## Peripherals
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-en.svg?v=mx7rosli')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-en.svg?v=mxawpxiu')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Transistor outputs (MOSFET)** – N-MOSFET outputs 5–50 V DC with PWM – LED strips, fans, solenoid valves; load minus to OUT.
@@ -77,8 +77,8 @@ Designed for a distribution board – central control of DC-based installations:
 | Module | ESP32 |
 | Digital inputs | 16 + 2 special |
 | Input voltage | 24V DC, 3 mA per channel |
-| Transistor outputs | 24 × N-MOSFET |
-| Output voltage | 5–50V DC |
+| Wyjścia tranzystorowe | 24 × N-MOSFET |
+| Napięcie wyjść | 5–50V DC |
 | Max. output current | 5A (PWM) / 7A (0/1) |
 | Analog inputs | 2x ADC up to 24V |
 | External interfaces | RS485, I2C, 1-Wire |
@@ -99,28 +99,28 @@ Designed for a distribution board – central control of DC-based installations:
 |---|---|
 | Rated supply voltage | 24V DC |
 | Supply voltage range | 22V – 26V DC |
-| Power consumption (max.) | 2.4 W (0.1 A) |
+| Pobór mocy (maks.) | 2,4 W (0,1 A) |
 
 :::tip
 Several SMARTBOB controllers in one installation can share one power supply with sufficient current capacity, but a separate power supply is recommended.
 :::
 
 :::tip
-Power the loads (LED strips, fans, solenoid valves) from a separate power supply matched to their voltage and power – not from the controller power supply.
+Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza dobranego do ich napięcia i mocy – nie z zasilacza sterownika.
 :::
 
 ---
-## Transistor output parameters
+## Parametry wyjść tranzystorowych
 
 | Parameter | Value |
 |---|---|
-| Output type | N-MOSFET – low-side switch (GND) |
-| Load voltage | 5–50V DC |
-| Control | On / off (0/1) or PWM (dimming) |
-| Max. output current – PWM | 5A |
-| Max. output current – 0/1 | 7A |
-| Max. total current | 50A (sum of all outputs) |
-| GND return wires | at least 1 wire for every 6A of load current |
+| Typ wyjścia | N-MOSFET – klucz po stronie minusa (GND) |
+| Napięcie odbiorników | 5–50V DC |
+| Sterowanie | Włącz / wyłącz (0/1) lub PWM (ściemnianie) |
+| Maks. prąd wyjścia – PWM | 5A |
+| Maks. prąd wyjścia – 0/1 | 7A |
+| Maks. prąd całkowity | 50A (suma wszystkich wyjść) |
+| Przewody powrotne GND | co najmniej 1 przewód na każde 6A prądu odbiorników |
 
 ---
 ## Communication
@@ -128,7 +128,7 @@ Power the loads (LED strips, fans, solenoid valves) from a separate power supply
 | Interface | Description |
 |---|---|
 | LAN | IEEE 802.3 10BASE-T / 100BASE-TX |
-| Wi-Fi | 802.11 b/g/n (2.4 GHz) |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
 | USB-C | Programming and service |
 
 ---

@@ -6,12 +6,78 @@ title: Spoznajte SUPLA
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+:::tip[Najrýchlejšie spoznáte SUPLA v 3D sprievodcovi]
+Skôr než začnete čítať, spustite **digitálneho sprievodcu SUPLA v 3D asistentovi**. Na virtuálnom stole máte riadiacu jednotku, zdroj 24 V, router, notebook so SUPLA Cloud a telefón s aplikáciou SUPLA – a krok za krokom prejdete celým prvým spustením.
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=sk" target="_blank">**Spustiť sprievodcu SUPLA (SM-LITE-1624D)**</a>
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=sk" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="Sprievodca SUPLA v 3D asistentovi – ovládanie LED kanála z aplikácie" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*Sprievodca SUPLA v 3D asistentovi – ovládanie LED kanála z aplikácie*
+
+---
 
 ## Platforma SUPLA
 
 SUPLA je otvorená POĽSKÁ platforma inteligentnej domácnosti na ovládanie, monitorovanie a automatizáciu zariadení v budove cez lokálnu sieť aj internet. Spája zariadenia automatizácie budov, energetiky, HVAC a zabezpečenia do jedného ekosystému.
 
 SMARTBOB spolupracuje so SUPLA ako nezávislá akčná riadiaca jednotka a systém vstupov/výstupov a umožňuje budovať rozsiahle inštalácie automatizácie budov na otvorených štandardoch.
+
+---
+
+## Z čoho sa SUPLA skladá
+
+| Prvok | Na čo slúži |
+|---|---|
+| **Zariadenie** (napr. riadiaca jednotka SMARTBOB) | Pripája sa k sieti cez Wi-Fi alebo LAN a vykonáva príkazy – zapína svetlo, ovláda rolety, číta tlačidlá a snímače. |
+| **SUPLA Cloud** (cloud.supla.org) | Cloudový server a panel v prehliadači: účet, registrácia zariadení, názvy a funkcie kanálov, umiestnenia, skupiny, scény, plány. |
+| **Aplikácia SUPLA** (Android / iOS) | Každodenné ovládanie z telefónu – kanály, skupiny a scény, aj mimo domova. |
+| **Webový konfigurátor riadiacej jednotky** | Stránka priamo v zariadení (v konfiguračnom režime na adrese 192.168.4.1): Wi-Fi / LAN, adresa servera, e-mail účtu a nastavenia výstupov. |
+
+:::info
+Namiesto verejného cloudu môžete prevádzkovať **vlastný server SUPLA** (projekt je otvorený) – zariadenia aj aplikácia sa potom pripájajú k vášmu serveru.
+:::
+
+### Najdôležitejšie pojmy
+- **Kanál** – jedna funkcia zariadenia, napr. „Roleta 01“, „Relé 05“, „LED 09“. Každý kanál má vlastnú dlaždicu v aplikácii aj v Cloude.
+- **Umiestnenie** – zoskupuje zariadenia a kanály (napr. „Prízemie“, „Garáž“); dá sa zdieľať s ďalším telefónom.
+- **Skupina kanálov** – niekoľko kanálov ovládaných jedným tlačidlom, napr. všetky rolety na poschodí.
+- **Scéna** – niekoľko akcií naraz, napr. „Odchod z domu“: zhasnúť svetlá, zatvoriť rolety.
+- **Plán** – akcia v zadanom čase alebo opakovane, napr. vytiahnuť rolety o 7:00.
+- **Registrácia zariadení** – v SUPLA Cloud ju na chvíľu zapnete („I/O devices registration“), aby sa nové zariadenie mohlo pridať k účtu.
+
+### Ako prebieha prvé spustenie
+1. Riadiacu jednotku napájate zo zdroja **24 V DC** – pri prvom spustení sama prejde do konfiguračného režimu.
+2. Založíte si účet v aplikácii SUPLA alebo na cloud.supla.org.
+3. Pridáte riadiacu jednotku: **z aplikácie** (sprievodca „Pridať zariadenie“) alebo **cez webový konfigurátor** – pripojíte sa k Wi-Fi sieti riadiacej jednotky `SUPLA-…` a otvoríte 192.168.4.1.
+4. V SUPLA Cloud nastavíte kanálom názvy, funkcie a umiestnenia.
+5. Ovládate všetko z aplikácie – kanály, skupiny a scény.
+
+Všetky tieto kroky ukazuje 3D sprievodca – vrátane obrazoviek telefónu a notebooku.
+
+### Takto to vyzerá v sprievodcovi
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', margin: '16px 0', alignItems: 'flex-start'}}>
+  <a href={useBaseUrl('/img/asystent-3d/supla/telefon-konto-sk.webp')} target="_blank" style={{flex: '1 1 180px', maxWidth: '240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/telefon-konto-sk.webp')} alt="Aplikácia SUPLA – účet pripravený, žiadne zariadenia" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Aplikácia SUPLA – účet je pripravený, je čas pridať riadiacu jednotku</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/telefon-kanaly-sk.webp')} target="_blank" style={{flex: '1 1 180px', maxWidth: '240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/telefon-kanaly-sk.webp')} alt="Aplikácia SUPLA – zoznam LED kanálov riadiacej jednotky" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Aplikácia SUPLA – LED kanály riadiacej jednotky</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/laptop-konfigurator-sk.webp')} target="_blank" style={{flex: '1 1 260px', maxWidth: '360px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/laptop-konfigurator-sk.webp')} alt="Webový konfigurátor riadiacej jednotky – 192.168.4.1" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Webový konfigurátor riadiacej jednotky (192.168.4.1)</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/supla/laptop-cloud-sk.webp')} target="_blank" style={{flex: '1 1 260px', maxWidth: '360px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/supla/laptop-cloud-sk.webp')} alt="SUPLA Cloud – riadiaca jednotka zaregistrovaná v účte" style={{width: '100%'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>SUPLA Cloud – riadiaca jednotka v účte</div>
+  </a>
+</div>
+
+*Údaje na snímkach obrazovky (e-mail, GUID, MAC) sú ukážkové.*
 
 ---
 
@@ -82,10 +148,6 @@ Najčastejšie ide o:
 Riadiace jednotky SMARTBOB majú veľmi veľa nastavení – rolety, relé, LED kanály (W, CCT, RGB, RGBW, RGB+CCT), umiestnenia, skupiny – a je ťažké opísať ich všetky slovami v návode. Preto sme pripravili **interaktívneho 3D sprievodcu**: virtuálny stôl s riadiacou jednotkou, zdrojom 24 V, routerom, notebookom so SUPLA Cloud a telefónom s aplikáciou SUPLA. Krok za krokom: napájanie, účet, konfigurácia cez aplikáciu alebo cez webový server (192.168.4.1), registrácia v SUPLA Cloud, ovládanie kanálov a test na stole s LED pásikmi a tlačidlami.
 
 Začíname najrozsiahlejším modelom – **SM-LITE-1624D**. Sprievodcovia pre ďalšie riadiace jednotky sa pripravujú.
-
-<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=sk" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="Sprievodca SUPLA v 3D asistentovi – ovládanie LED kanála z aplikácie" style={{ width: '100%', borderRadius: '8px' }} /></a>
-
-*Sprievodca SUPLA v 3D asistentovi – ovládanie LED kanála z aplikácie*
 
 👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=sk" target="_blank">Spustiť sprievodcu SUPLA pre SM-LITE-1624D</a>
 

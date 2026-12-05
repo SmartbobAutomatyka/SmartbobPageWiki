@@ -6,23 +6,23 @@ sidebar_label: Descrizione tecnica e specifiche
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## Controller SM-LITE-1616R
+## Controllore SM-LITE-1616R
 
 SM-LITE-1616R è il cuore della casa intelligente nel quadro elettrico: 16 ingressi per pulsanti e sensori e 16 relè da 10 A che accendono le luci, abbassano le tapparelle, aprono il cancello e avviano il riscaldamento – tutto da un unico modulo su guida DIN.
 
-👉 <a href="https://smartbob.pl/produkt/sm-lite-1616r/" target="_blank">Acquista il controller qui</a>
+👉 <a href="https://smartbob.pl/produkt/sm-lite-1616r/" target="_blank">Acquista il controllore qui</a>
 
 ---
-## Aspetto del controller
+## Aspetto del controllore
 
-<img src={useBaseUrl('/img/SM-LITE-1616R/render/wyglad.webp?v=mwwgzdzt')} alt="SM-LITE-1616R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-LITE-1616R/render/wyglad.webp?v=mxawttj2')} alt="SM-LITE-1616R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
-Basato su ESP32, funziona in LAN o Wi-Fi e comunica subito con piattaforme aperte – SUPLA, Home Assistant (ESPHome), LOXONE e AMPIO. Nessun ecosistema chiuso e nessun abbonamento.
+Basato su ESP32, funziona via LAN o Wi-Fi e dialoga subito con le piattaforme aperte – SUPLA, Home Assistant (ESPHome), LOXONE e AMPIO. Nessun ecosistema chiuso e nessun abbonamento.
 
-I LED di stato e il display OLED sono visibili attraverso il vetro fumé, e i morsetti estraibili permettono di collegare o sostituire il controller senza svitare i conduttori. Progettato e prodotto in Polonia.
+Attraverso il vetro fumé si vedono i LED di stato e il display OLED, e i morsetti estraibili permettono di collegare o sostituire il controller senza svitare i cavi. Progettato e prodotto in Polonia.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1616R/render/wymiary-en.svg?v=mwwgzdzt')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1616R/render/wymiary-it.svg?v=mxawttj2')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -34,52 +34,52 @@ I LED di stato e il display OLED sono visibili attraverso il vetro fumé, e i mo
 - Comunicazione LAN o Wi-Fi
 - Due bus I2C (esterno e interno)
 - RS485 e 1-Wire
-- Display OLED da 0,96"
+- Display OLED 0,96"
 - Due sensori di temperatura TMP102 – protezione termica (fino a 80 °C, impostabile in YAML)
 - Alimentazione 24 V DC (max 0,5 A)
 - Funzioni di servizio: programmatore USB, pulsanti di test degli ingressi, reset
 
-Il controller è progettato per l'installazione in un quadro elettrico.
+Il controllore è progettato per il montaggio in un quadro elettrico.
 
 ---
 ## Applicazioni
 
-- Automazione dell'intera casa
-- Comando di numerosi circuiti di illuminazione e tapparelle
-- Integrazione con l'allarme tramite sensori
-- Scenari e programmazioni orarie
+- Automazione di tutta la casa
+- Comando di molti circuiti luce e tapparelle
+- Integrazione con l’allarme tramite sensori
+- Scenari e programmazioni
 - HVAC tramite RS485 / Modbus
 - Integrazione smart home (SUPLA, Home Assistant, MQTT)
-- Monitoraggio dell'energia e dei parametri
+- Monitoraggio di energia e parametri
 
 ---
 ## Periferiche
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1616R/render/peryferia-en.svg?v=mwwgzdzt')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1616R/render/peryferia-it.svg?v=mxawttj2')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
-1. **Uscite a relè** – Uscite a relè per il comando di illuminazione, tapparelle, apparecchi e circuiti AC/DC.
+1. **Uscite relè** – Uscite relè per comandare illuminazione, tapparelle, dispositivi e circuiti AC/DC.
 2. **Ingressi di comando** – Ingressi digitali 24 V – pulsanti, interruttori, sensori.
-3. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controller.
-4. **Canali ADC** – Ingressi analogici – misura della tensione e sensori analogici (ad es. 0–10 V).
+3. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controllore.
+4. **Canali ADC** – Ingressi analogici – misura di tensione e sensori analogici (ad es. 0–10 V).
 5. **Interfaccia RS485** – Comunicazione Modbus RS485 con dispositivi esterni.
-6. **Porta Ethernet (RJ45)** – Collegamento LAN.
-7. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e di altri bus.
+6. **Porta Ethernet (RJ45)** – Connessione alla rete LAN.
+7. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e altri bus.
 8. **Connettore USB-C** – Programmazione, configurazione e assistenza.
 9. **Pulsante di configurazione** – Pulsante di servizio per configurazione e reset.
-10. **Display OLED** – Visualizzazione dello stato, visibile attraverso l'involucro.
-11. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso l'involucro.
+10. **Display OLED** – Display di stato, visibile attraverso il contenitore.
+11. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso il contenitore.
 
 ---
 ## Specifiche tecniche
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
 | Modulo | ESP32 |
 | Ingressi digitali | 16 |
 | Tensione degli ingressi | 24V DC |
-| Uscite a relè | 16 |
+| Uscite relè | 16 |
 | Tensione max. delle uscite | 230V AC / 30V DC |
 | Corrente max. delle uscite | 10A |
 | Ingressi analogici | 2x ADC fino a 24V |
@@ -88,7 +88,7 @@ Il controller è progettato per l'installazione in un quadro elettrico.
 | Larghezza di montaggio | 12 moduli DIN |
 | Involucro | 212 × 90 × 59 mm (con connettori: 212 × 115 × 59 mm) |
 | Grado di protezione | IP20 |
-| Materiale dell'involucro | ABS UL-94-HB classe V0 |
+| Materiale del contenitore | ABS UL-94-HB classe V0 |
 | Montaggio | Guida DIN 35 mm o staffe a parete |
 | Temperatura di esercizio | 0°C – 55°C |
 | Umidità di esercizio | 5% – 95% senza condensa |
@@ -96,31 +96,31 @@ Il controller è progettato per l'installazione in un quadro elettrico.
 ---
 ## Parametri di alimentazione
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
-| Tensione nominale di alimentazione | 24V DC |
+| Tensione di alimentazione nominale | 24V DC |
 | Intervallo della tensione di alimentazione | 22V – 26V DC |
 | Assorbimento di corrente (max.) | 0,5 A (12 W) |
 | Protezione | Fusibile polimerico (Polyfuse) |
 
 :::tip
-Più controller SMARTBOB di uno stesso impianto possono condividere un alimentatore di corrente sufficiente, ma si consiglia un alimentatore separato.
+Più controllori SMARTBOB nello stesso impianto possono condividere un alimentatore di corrente adeguata, ma è consigliato un alimentatore separato.
 :::
 
 :::tip
-Con alimentazione solo da USB gli ingressi e le uscite non funzionano – il controller si avvia e si collega alla rete.
+Con alimentazione solo da USB ingressi e uscite non funzionano – il controllore si avvia e si collega alla rete.
 :::
 
 ---
-## Parametri delle uscite a relè
+## Parametri delle uscite relè
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
-| Tensione comandata | 0–250V AC / 0–30V DC |
+| Tensione di comando | 0–250V AC / 0–30V DC |
 | Carico continuo di una singola uscita | 8A |
 | Carico di breve durata (fino a 30 min) | 10A |
 | Potenza totale massima | 20A o 5000W |
-| Temperatura massima di esercizio | 80°C (disattivazione automatica delle uscite) |
+| Temperatura di esercizio massima | 80°C (spegnimento automatico delle uscite) |
 
 ---
 ## Comunicazione
@@ -134,7 +134,7 @@ Con alimentazione solo da USB gli ingressi e le uscite non funzionano – il con
 ---
 ## Software
 
-Il controller SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sull'involucro o nell'ordine.
+Il controllore SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sul contenitore o nell’ordine.
 
 - [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
 - [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
@@ -148,16 +148,16 @@ La configurazione dipende dalla piattaforma scelta.
 Prima messa in funzione e configurazione sulla piattaforma scelta (SUPLA, Home Assistant, LOXONE, AMPIO): [Prima messa in funzione](/produkty/SM-LITE-1616R/Pierwsze%20uruchomienie)
 
 ---
-## Uso sicuro
+## Sicurezza d’uso
 
-Prima dell'installazione assicurarsi che i conduttori non siano in tensione. L'installazione deve essere eseguita esclusivamente da personale qualificato, nel rispetto delle norme vigenti. Non utilizzare il controller senza involucro o con l'involucro danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
+Prima del montaggio assicurati che i cavi non siano in tensione. Il montaggio deve essere eseguito solo da una persona qualificata, secondo le norme vigenti. Non usare il controllore senza contenitore o con il contenitore danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
 
 ---
 ## Dichiarazione di conformità UE (CE)
 
-Il controller soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
+Il controllore soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
 
 ---
 ## E poi?
 
-I dettagli su collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).
+I dettagli di collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).

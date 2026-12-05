@@ -6,23 +6,23 @@ sidebar_label: Descrizione tecnica e specifiche
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-## Controller SM-LITE-1624D
+## Controllore SM-LITE-1624D
 
-SM-LITE-1624D è il controller per l'illuminazione LED e i carichi DC: 24 uscite a transistor con regolazione PWM fluida (5–50 V DC) e 16 ingressi per pulsanti e sensori – strisce LED, ventilatori, elettrovalvole e attuatori DC in un unico modulo.
+SM-LITE-1624D è il controller per l'illuminazione LED e i carichi DC: 24 uscite a transistor con dimmerazione PWM fluida (5–50 V DC) e 16 ingressi per pulsanti e sensori – strisce LED, ventilatori, elettrovalvole e attuatori DC in un unico modulo.
 
-👉 <a href="https://smartbob.pl/produkt/sm-lite-1624d/" target="_blank">Acquista il controller qui</a>
+👉 <a href="https://smartbob.pl/produkt/sm-lite-1624d/" target="_blank">Acquista il controllore qui</a>
 
 ---
-## Aspetto del controller
+## Aspetto del controllore
 
-<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mx7rosli')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mxawpy08')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
-Il gemello di SM-LITE-1616R – stesso involucro, ESP32, LAN e Wi-Fi, ma con veloci uscite N-MOSFET fino a 7 A al posto dei relè. Scenari luminosi e regolazione fluida senza dimmer aggiuntivi.
+Il gemello di SM-LITE-1616R – stesso contenitore, ESP32, LAN e Wi-Fi, ma al posto dei relè ha veloci uscite N-MOSFET fino a 7 A. Scenari luminosi e dimmerazione fluida senza dimmer aggiuntivi.
 
-Funziona con Home Assistant, SUPLA, LOXONE, AMPIO e HOMEY.
+Compatibile con Home Assistant, SUPLA, LOXONE, AMPIO e HOMEY.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-en.svg?v=mx7rosli')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-it.svg?v=mxawpy08')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -33,19 +33,19 @@ Funziona con Home Assistant, SUPLA, LOXONE, AMPIO e HOMEY.
 - 2 canali ADC fino a 24 V
 - Comunicazione LAN o Wi-Fi
 - RS485, I2C e 1-Wire
-- Display OLED da 0,96"
+- Display OLED 0,96"
 - Alimentazione 24 V DC
 
-Progettato per il quadro elettrico – comando centralizzato degli impianti in corrente continua: dall'illuminazione LED alla ventilazione, fino ad attuatori ed elettrovalvole.
+Progettato per il quadro elettrico – controllo centralizzato di impianti basati su circuiti DC: dall'illuminazione LED alla ventilazione, fino ad attuatori ed elettrovalvole.
 
 ---
 ## Applicazioni
 
 - Automazione di case e appartamenti con illuminazione LED
-- Numerosi circuiti LED e attuatori DC da un unico controller
-- Regolazione e scenari luminosi (PWM)
-- Integrazione con l'allarme tramite sensori
-- Scenari e programmazioni orarie
+- Molti circuiti LED e attuatori DC da un solo controller
+- Dimmerazione e scenari luminosi (PWM)
+- Integrazione con l’allarme tramite sensori
+- Scenari e programmazioni
 - Elettrovalvole, ventilatori e altri carichi DC
 - Integrazione smart home (SUPLA, Home Assistant, LOXONE, AMPIO, HOMEY)
 
@@ -53,32 +53,32 @@ Progettato per il quadro elettrico – comando centralizzato degli impianti in c
 ## Periferiche
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-en.svg?v=mx7rosli')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-it.svg?v=mxawpy08')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Uscite a transistor (MOSFET)** – Uscite N-MOSFET 5–50 V DC con PWM – strisce LED, ventilatori, elettrovalvole; negativo del carico su OUT.
-2. **Morsetti GND delle uscite** – Negativo comune del gruppo di uscite – massa dell'alimentazione dei carichi DC.
+2. **Morsetti GND delle uscite** – Negativo comune del gruppo di uscite – massa dell'alimentatore dei carichi DC.
 3. **Ingressi di comando** – Ingressi digitali 24 V – pulsanti, interruttori, sensori.
-4. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controller.
-5. **Canali ADC** – Ingressi analogici – misura della tensione e sensori analogici (ad es. 0–10 V).
+4. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controllore.
+5. **Canali ADC** – Ingressi analogici – misura di tensione e sensori analogici (ad es. 0–10 V).
 6. **Interfaccia RS485** – Comunicazione Modbus RS485 con dispositivi esterni.
-7. **Porta Ethernet (RJ45)** – Collegamento LAN.
-8. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e di altri bus.
+7. **Porta Ethernet (RJ45)** – Connessione alla rete LAN.
+8. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e altri bus.
 9. **Connettore USB-C** – Programmazione, configurazione e assistenza.
 10. **Pulsante di configurazione** – Pulsante di servizio per configurazione e reset.
-11. **Display OLED** – Visualizzazione dello stato, visibile attraverso l'involucro.
-12. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso l'involucro.
+11. **Display OLED** – Display di stato, visibile attraverso il contenitore.
+12. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso il contenitore.
 
 ---
 ## Specifiche tecniche
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
 | Modulo | ESP32 |
 | Ingressi digitali | 16 + 2 speciali |
 | Tensione degli ingressi | 24V DC, 3 mA per canale |
-| Uscite a transistor | 24 × N-MOSFET |
-| Tensione delle uscite | 5–50V DC |
+| Wyjścia tranzystorowe | 24 × N-MOSFET |
+| Napięcie wyjść | 5–50V DC |
 | Corrente max. delle uscite | 5A (PWM) / 7A (0/1) |
 | Ingressi analogici | 2x ADC fino a 24V |
 | Interfacce esterne | RS485, I2C, 1-Wire |
@@ -86,7 +86,7 @@ Progettato per il quadro elettrico – comando centralizzato degli impianti in c
 | Larghezza di montaggio | 12 moduli DIN |
 | Involucro | 212 × 90 × 59 mm (con connettori: 212 × 115 × 59 mm) |
 | Grado di protezione | IP20 |
-| Materiale dell'involucro | ABS UL-94-HB classe V0 |
+| Materiale del contenitore | ABS UL-94-HB classe V0 |
 | Montaggio | Guida DIN 35 mm o staffe a parete |
 | Temperatura di esercizio | -10°C – 55°C |
 | Umidità di esercizio | 5% – 95% senza condensa |
@@ -95,32 +95,32 @@ Progettato per il quadro elettrico – comando centralizzato degli impianti in c
 ---
 ## Parametri di alimentazione
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
-| Tensione nominale di alimentazione | 24V DC |
+| Tensione di alimentazione nominale | 24V DC |
 | Intervallo della tensione di alimentazione | 22V – 26V DC |
-| Potenza assorbita (max.) | 2,4 W (0,1 A) |
+| Pobór mocy (maks.) | 2,4 W (0,1 A) |
 
 :::tip
-Più controller SMARTBOB di uno stesso impianto possono condividere un alimentatore di corrente sufficiente, ma si consiglia un alimentatore separato.
+Più controllori SMARTBOB nello stesso impianto possono condividere un alimentatore di corrente adeguata, ma è consigliato un alimentatore separato.
 :::
 
 :::tip
-Alimentare i carichi (strisce LED, ventilatori, elettrovalvole) da un alimentatore separato, adeguato alla loro tensione e potenza – non dall'alimentatore del controller.
+Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza dobranego do ich napięcia i mocy – nie z zasilacza sterownika.
 :::
 
 ---
-## Parametri delle uscite a transistor
+## Parametry wyjść tranzystorowych
 
-| Parametro | Valore |
+| Parametro | Importo |
 |---|---|
-| Tipo di uscita | N-MOSFET – commutazione lato basso (GND) |
-| Tensione del carico | 5–50V DC |
-| Comando | On / off (0/1) o PWM (regolazione) |
-| Corrente max. dell'uscita – PWM | 5A |
-| Corrente max. dell'uscita – 0/1 | 7A |
-| Corrente totale max. | 50A (somma di tutte le uscite) |
-| Conduttori di ritorno GND | almeno 1 conduttore ogni 6A di corrente del carico |
+| Typ wyjścia | N-MOSFET – klucz po stronie minusa (GND) |
+| Napięcie odbiorników | 5–50V DC |
+| Sterowanie | Włącz / wyłącz (0/1) lub PWM (ściemnianie) |
+| Maks. prąd wyjścia – PWM | 5A |
+| Maks. prąd wyjścia – 0/1 | 7A |
+| Maks. prąd całkowity | 50A (suma wszystkich wyjść) |
+| Przewody powrotne GND | co najmniej 1 przewód na każde 6A prądu odbiorników |
 
 ---
 ## Comunicazione
@@ -128,13 +128,13 @@ Alimentare i carichi (strisce LED, ventilatori, elettrovalvole) da un alimentato
 | Interfaccia | Descrizione |
 |---|---|
 | LAN | IEEE 802.3 10BASE-T / 100BASE-TX |
-| Wi-Fi | 802.11 b/g/n (2.4 GHz) |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
 | USB-C | Programmazione e assistenza |
 
 ---
 ## Software
 
-Il controller SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sull'involucro o nell'ordine.
+Il controllore SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sul contenitore o nell’ordine.
 
 - [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
 - [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
@@ -148,16 +148,16 @@ La configurazione dipende dalla piattaforma scelta.
 Prima messa in funzione e configurazione sulla piattaforma scelta (SUPLA, Home Assistant, LOXONE, AMPIO): [Prima messa in funzione](/produkty/SM-LITE-1624D/Pierwsze%20uruchomienie)
 
 ---
-## Uso sicuro
+## Sicurezza d’uso
 
-Prima dell'installazione assicurarsi che i conduttori non siano in tensione. L'installazione deve essere eseguita esclusivamente da personale qualificato, nel rispetto delle norme vigenti. Non utilizzare il controller senza involucro o con l'involucro danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
+Prima del montaggio assicurati che i cavi non siano in tensione. Il montaggio deve essere eseguito solo da una persona qualificata, secondo le norme vigenti. Non usare il controllore senza contenitore o con il contenitore danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
 
 ---
 ## Dichiarazione di conformità UE (CE)
 
-Il controller soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
+Il controllore soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
 
 ---
 ## E poi?
 
-I dettagli su collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).
+I dettagli di collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).

@@ -13,14 +13,14 @@ SM-MINI-0808R to kompaktowy sterownik w 7 modułach DIN: 8 wejść i 8 przekaźn
 ---
 ## Wygląd sterownika
 
-<img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp?v=mwwgzerk')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp?v=mxawwo2u')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 Ma wszystko, czego potrzeba w mniejszej instalacji: ESP32, LAN lub Wi-Fi, ekran OLED, I2C i 1-Wire – oświetlenie, rolety, zawory i sygnały alarmowe z jednego modułu.
 
 Dostępny w wersji OPEN (dowolne oprogramowanie) albo SUPLA CORE z MQTT – gotowy do pracy zaraz po podłączeniu.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wymiary-pl.svg?v=mwwgzerk')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wymiary-pl.svg?v=mxawwo2u')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -51,7 +51,7 @@ Sterownik do montażu w rozdzielnicy – sterowanie mniejszą instalacją: od o�
 ## Peryferia
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/peryferia-pl.svg?v=mwwgzerk')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/peryferia-pl.svg?v=mxawwo2u')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Wyjścia przekaźnikowe** – Wyjścia przekaźnikowe do sterowania oświetleniem, roletami, urządzeniami i obwodami AC/DC.
@@ -70,25 +70,63 @@ Sterownik do montażu w rozdzielnicy – sterowanie mniejszą instalacją: od o�
 
 | Parametr | Wartość |
 |---|---|
-| Wejścia | 8 |
-| Wyjścia | 8 × przekaźnik 10 A |
-| Rodzaj wyjść | AC / DC (bezpotencjałowe) |
-| Wejścia analogowe | 2 (do 24 V) |
-| Komunikacja | LAN, Wi-Fi, 1-Wire, I2C ×2 |
+| Moduł | ESP32 |
+| Wejścia cyfrowe | 8 + 2 specjalne |
+| Napięcie wejść | 24V DC, 3 mA na kanał |
+| Wyjścia przekaźnikowe | 8 (4× NO + 4× NO/NC) |
+| Maks. napięcie wyjść | 230V AC / 30V DC |
+| Maks. prąd wyjść | 10A |
+| Wejścia analogowe | 2x ADC do 24V |
+| Interfejsy zewnętrzne | I2C, 1-Wire |
+| Komunikacja | Ethernet 10/100Mbit, Wi-Fi, USB-C |
+| Szerokość montażowa | 7 modułów DIN |
 | Obudowa | 126 × 91 × 58 mm (z konektorami: 126 × 117 × 58 mm) |
+| Stopień ochrony | IP20 |
+| Materiał obudowy | ABS UL-94-HB |
+| Montaż | Szyna DIN 35 mm lub uchwyty na ścianę |
+| Temperatura pracy | -10°C – 55°C |
+| Wilgotność pracy | 5% – 95% bez kondensacji |
+| Waga | 300 g |
 
 ---
 ## Parametry zasilania
 
 | Parametr | Wartość |
 |---|---|
-| Napięcie zasilania | 24 V DC |
+| Znamionowe napięcie zasilania | 24V DC |
+| Zakres napięcia zasilania | 22V – 26V DC |
 | Pobór prądu (maks.) | 0,25 A (6 W) |
-| Przewód zasilający | LgY 1 mm² |
+| Zabezpieczenie | Bezpiecznik polimerowy (Polyfuse) |
 
 :::tip
 Kilka sterowników SMARTBOB w jednej instalacji może korzystać z jednego zasilacza o odpowiedniej wydajności prądowej, ale zalecany jest osobny zasilacz.
 :::
+
+:::tip
+Przy zasilaniu tylko z USB wejścia i wyjścia nie działają – sterownik uruchamia się i łączy z siecią.
+:::
+
+---
+## Parametry wyjść przekaźnikowych
+
+| Parametr | Wartość |
+|---|---|
+| Napięcie sterowania | 0–250V AC / 0–30V DC |
+| Styki | 4× NO + 4× NO/NC (przełączne) |
+| Obciążalność styku | AC1 10A, AC3 6A |
+| Obciążenie długotrwałe pojedynczego wyjścia | 8A |
+| Obciążenie krótkotrwałe (do 30 min) | 10A |
+| Maksymalna moc całkowita | 2500W |
+| Maksymalna temperatura pracy | 80°C (automatyczne odcięcie wyjść) |
+
+---
+## Komunikacja
+
+| Interfejs | Opis |
+|---|---|
+| LAN | IEEE 802.3 10BASE-T / 100BASE-TX (bez PoE) |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
+| USB-C | Programowanie i serwis |
 
 ---
 ## Oprogramowanie

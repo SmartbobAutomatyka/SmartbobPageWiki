@@ -15,14 +15,14 @@ SM-MINI-0808R ist eine kompakte Steuerung mit 7 DIN-Modulen: 8 Eingänge und 8 R
 ---
 ## Aussehen der Steuerung
 
-<img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp?v=mwwgzey0')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+<img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp?v=mxawpy8f')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
 
 Sie hat alles, was eine kleinere Installation braucht: ESP32, LAN oder WLAN, OLED-Display, I2C und 1-Wire – Beleuchtung, Rollläden, Ventile und Alarmsignale mit einem Modul.
 
 Erhältlich als OPEN (beliebige Software) oder SUPLA CORE mit MQTT – sofort nach dem Anschließen einsatzbereit.
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wymiary-de.svg?v=mwwgzey0')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wymiary-de.svg?v=mxawpy8f')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 ---
@@ -53,7 +53,7 @@ Für den Einbau in den Verteiler – Steuerung kleinerer Installationen: von Bel
 ## Peripherie
 
 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
-  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/peryferia-de.svg?v=mwwgzey0')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-MINI-0808R/render/peryferia-de.svg?v=mxawpy8f')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
 </div>
 
 1. **Relaisausgänge** – Relaisausgänge zur Steuerung von Beleuchtung, Rollläden, Geräten und AC/DC-Kreisen.
@@ -72,25 +72,63 @@ Für den Einbau in den Verteiler – Steuerung kleinerer Installationen: von Bel
 
 | Parameter | Wert |
 |---|---|
-| Eingänge | 8 |
-| Ausgänge | 8 × Relais 10 A |
-| Ausgangsart | AC / DC (potentialfrei) |
-| Analogeingänge | 2 (bis 24 V) |
-| Kommunikation | LAN, Wi-Fi, 1-Wire, I2C ×2 |
+| Modul | ESP32 |
+| Digitaleingänge | 8 + 2 spezielle |
+| Eingangsspannung | 24V DC, 3 mA pro Kanal |
+| Relaisausgänge | 8 (4× NO + 4× NO/NC) |
+| Max. Ausgangsspannung | 230V AC / 30V DC |
+| Max. Ausgangsstrom | 10A |
+| Analogeingänge | 2x ADC bis 24V |
+| Externe Schnittstellen | I2C, 1-Wire |
+| Kommunikation | Ethernet 10/100Mbit, Wi-Fi, USB-C |
+| Einbaubreite | 7 DIN-Module |
 | Gehäuse | 126 × 91 × 58 mm (mit Steckern: 126 × 117 × 58 mm) |
+| Schutzart | IP20 |
+| Gehäusematerial | ABS UL-94-HB |
+| Montage | 35-mm-Hutschiene oder Wandhalter |
+| Betriebstemperatur | -10°C – 55°C |
+| Betriebsfeuchte | 5% – 95% nicht kondensierend |
+| Gewicht | 300 g |
 
 ---
 ## Versorgungsparameter
 
 | Parameter | Wert |
 |---|---|
-| Versorgungsspannung | 24 V DC |
+| Nennversorgungsspannung | 24V DC |
+| Versorgungsspannungsbereich | 22V – 26V DC |
 | Stromaufnahme (max.) | 0,25 A (6 W) |
-| Versorgungsleitung | LgY 1 mm² |
+| Absicherung | Polymersicherung (Polyfuse) |
 
 :::tip
 Mehrere SMARTBOB-Steuerungen in einer Installation können ein Netzteil mit ausreichender Stromstärke nutzen, empfohlen wird jedoch ein separates Netzteil.
 :::
+
+:::tip
+Bei Versorgung nur über USB funktionieren Ein- und Ausgänge nicht – die Steuerung startet und verbindet sich mit dem Netzwerk.
+:::
+
+---
+## Parameter der Relaisausgänge
+
+| Parameter | Wert |
+|---|---|
+| Steuerspannung | 0–250V AC / 0–30V DC |
+| Kontakte | 4× NO + 4× NO/NC (Wechsler) |
+| Kontaktbelastbarkeit | AC1 10A, AC3 6A |
+| Dauerlast eines einzelnen Ausgangs | 8A |
+| Kurzzeitlast (bis 30 min) | 10A |
+| Maximale Gesamtleistung | 2500W |
+| Maximale Betriebstemperatur | 80°C (automatische Abschaltung der Ausgänge) |
+
+---
+## Kommunikation
+
+| Schnittstelle | Beschreibung |
+|---|---|
+| LAN | IEEE 802.3 10BASE-T / 100BASE-TX (ohne PoE) |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
+| USB-C | Programmierung und Service |
 
 ---
 ## Software
