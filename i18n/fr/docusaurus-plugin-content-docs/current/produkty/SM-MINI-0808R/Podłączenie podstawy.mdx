@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+sidebar_label: Raccordement de base
+title: Raccordement de base
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Raccordement du contrôleur
+Notions de base sur l'alimentation, la communication et le raccordement correct des conducteurs aux borniers du contrôleur
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'flex-end', margin: '16px 0'}}>
+  <figure style={{flex: '2 1 420px', margin: 0, textAlign: 'center'}}><img src={useBaseUrl('/img/SM-MINI-0808R/render/wyglad.webp')} alt="SM-MINI-0808R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} /><figcaption style={{fontSize: '.85em', opacity: .75}}>Contrôleur SM-MINI-0808R – connecteurs d'entrées en haut, sorties relais en bas</figcaption></figure>
+  <figure style={{flex: '1 1 220px', margin: 0, textAlign: 'center'}}><img src={useBaseUrl('/img/SM-LITE-1616R/rozdzielnica.webp')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} /><figcaption style={{fontSize: '.85em', opacity: .75}}>Exemple de tableau électrique avec le contrôleur (assistant 3D)</figcaption></figure>
+</div>
+
+Le contrôleur se monte sur un rail TH35 dans le tableau électrique – avec l'alimentation 24V DC et les disjoncteurs. Vous pouvez examiner tous les connecteurs de près dans l'[assistant technique 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=0808R&lang=fr).
+
+---
+## Introduction à l'installation en étoile
+
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/gwiazda-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/gwiazda-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+Les contrôleurs SMARTBOB sont conçus pour des installations câblées en étoile.
+
+> Dans une installation traditionnelle, le câble qui alimente le luminaire passe par l'interrupteur mural.
+
+> Dans une installation en étoile, les câbles sont tirés :
+> - séparément du tableau électrique jusqu'au bouton-poussoir (signal de commande),
+> - séparément du tableau électrique jusqu'au luminaire / circuit d'éclairage.
+
+Le contrôleur gère ainsi de manière centralisée l'éclairage et l'automatisation depuis le tableau électrique,
+ce qui facilite l'extension du système, l'intégration domotique et la création de scénarios d'automatisation.
+
+---
+## Raccordement de base
+Pour mettre en service un contrôleur SMARTBOB dans sa configuration de base, il faut lui fournir l'alimentation
+et un accès au réseau local.
+
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/podlaczenie-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/podlaczenie-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Alimentation
+Le contrôleur nécessite une alimentation **24V DC** fournie par une alimentation correctement dimensionnée.
+- Tension : 24V DC
+- Courant minimal : **0,5A par contrôleur**, une alimentation plus puissante peut alimenter plusieurs contrôleurs
+- Recommandation : utilisez une alimentation avec une réserve (par ex. +0,25A)
+
+Le contrôleur a besoin d'un accès au réseau local pour sa configuration et la communication avec le système.
+### Option 1 : LAN (recommandée)
+- Connexion Ethernet filaire
+- Communication stable et fiable
+- Solution recommandée pour les installations fixes
+
+### Option 2 : WiFi
+- Connexion sans fil au réseau local
+- Facilite l'installation en l'absence de câblage LAN
+- Nécessite une bonne couverture WiFi
+
+---
+## Types de câbles, câblage et connecteurs débrochables
+
+Le contrôleur SMARTBOB est équipé de **connecteurs débrochables** sur ses entrées et sorties, qui permettent de déposer l'appareil
+sans débrancher chaque conducteur. Les extrémités des conducteurs doivent être correctement préparées avant le montage,
+selon les sections et longueurs de dénudage requises.
+
+### Sections de conducteurs recommandées et couple de serrage des bornes :
+| Type de bornier | Section du conducteur | Longueur de dénudage | Couple de serrage |
+|------------|-------------------|----------------------|-----------------|
+| Bornier relais | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Bornier d'entrées | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Bornier d'alimentation | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Bornier de mesure de tension | 0,4–1,5 mm² | 5–6 mm | 0,2 Nm |
+| RS485 | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+| 1-WIRE / I2C | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+
+Recommandations de montage :
+- les connecteurs **ne doivent pas être débranchés sous tension**,
+- tous les conducteurs libres doivent être protégés contre les courts-circuits accidentels ou les dommages,
+- un connecteur ou un bornier endommagé doit être **remplacé immédiatement**.
+
+Pour raccorder l'appareil, utilisez des câbles adaptés aux conditions d'installation.
+
+### Types de câbles et distances recommandées :
+| Type de bornier | Type de câble recommandé | Distance recommandée |
+|------------|--------------------------|----------------------|
+| Bornier relais | YDY (NYM) + LgY (H07V-K) dans le tableau électrique | Sans remarque, selon le projet |
+| Bornier d'entrées | YDY (NYM) + (LgY (H07V-K) ou paire torsadée Cat5/6/7 / câble d'alarme) | Sans remarque, selon le projet |
+| Bornier d'alimentation | LgY | jusqu'à 5 m |
+| Bornier de mesure de tension | LgY / paire torsadée Cat5/6/7 / câble d'alarme | jusqu'à 5 m |
+| RS485 | Paire torsadée Cat5/6/7 ou câble bus | jusqu'à 50 m |
+| 1-WIRE | Paire torsadée Cat5/6/7 ou câble d'alarme | jusqu'à 10 m |
+| I2C | Paire torsadée Cat5/6/7 ou câble d'alarme | jusqu'à 2 m |
+
+Recommandations de câblage :
+- séparez les câbles de signal des câbles 230V,
+- évitez de faire cheminer les câbles de signal parallèlement aux câbles de puissance,
+- planifiez le cheminement des câbles dès la conception de l'installation,
+- utilisez des goulottes ou des conduits séparés pour les différents types de signaux
+
+:::info
+Un câblage incorrect peut entraîner :
+- des perturbations de transmission,
+- des mesures erronées,
+- un fonctionnement instable du contrôleur.
+:::

@@ -1,0 +1,64 @@
+---
+sidebar_position: 2
+sidebar_label: Qu’est-ce que SMARTBOB
+title: Qu’est-ce que SMARTBOB
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
+## Qu’est-ce que SMARTBOB ?
+
+SMARTBOB est un système ouvert d’automatisation du bâtiment et de maison intelligente fabriqué en Pologne, conçu pour les installations filaires modernes et l’intégration avec les plateformes d’automatisation populaires. SMARTBOB est né comme un projet DIY développé par des passionnés d’automatisme et d’électronique, puis est devenu au fil du temps un système commercial à part entière.
+
+---
+
+## Comment ça fonctionne ?
+
+SMARTBOB est un maillon d’un système complet d’automatisation du bâtiment. Les contrôleurs jouent le rôle d’actionneurs et de modules d’entrées/sorties chargés de la commande physique des équipements du bâtiment – p. ex. l’éclairage, les volets, les portails ou le chauffage.
+
+Le système est conçu pour fonctionner avec différentes plateformes d’automatisation, sans enfermer l’utilisateur dans un écosystème unique.
+
+SMARTBOB peut notamment fonctionner avec :
+- SUPLA
+- Home Assistant (ESPHome)
+- LOXONE
+- AMPIO
+- MQTT
+- les systèmes basés sur l’ESP32
+
+<div style={{display: 'flex', gap: '20px', alignItems: 'center'}}>
+
+  <a href="https://smartbobautomatyka.github.io/SmartbobPageWiki/img/OGOLNE/GRAFIKA-WYKRES.webp" target="_blank">
+    <img src="https://smartbobautomatyka.github.io/SmartbobPageWiki/img/OGOLNE/GRAFIKA-WYKRES.webp" style={{
+      width: '400px',
+      height: '400px',
+      objectFit: 'cover',
+      cursor: 'pointer'
+    }} />
+  </a>
+
+</div>
+
+Les fonctionnalités finales dépendent de la plateforme maître choisie et de la configuration des automatisations. Quel que soit le système utilisé, le principe de base reste le même : SMARTBOB commande physiquement les équipements et fournit une interface pour les automatisations ultérieures.
+
+Vous pouvez donc commencer l’installation avant de choisir la plateforme de maison intelligente cible. Vous pouvez d’abord réaliser le câblage et monter les contrôleurs SMARTBOB, puis décider seulement ensuite du système d’automatisation à utiliser.
+
+---
+
+{/* modele */}
+## Modèles et comparaison
+
+La gamme SMARTBOB comprend trois séries : **MINI** et **GATE** pour les tâches plus modestes, **LITE** comme contrôleur principal de la maison et **PRO** pour les grandes installations. Les versions **R** disposent de sorties relais (contacts secs, 230 V AC ou DC), les versions **D** de sorties à transistors MOSFET 24 V avec PWM pour les rubans LED et les relais 24 V. Tous se montent sur rail TH35 dans le tableau électrique, et le module d’extension SM-EXP-16IN ajoute des entrées supplémentaires.
+
+| Modèle | Entrées | Sorties | Communication | Largeur | Usage |
+|---|---|---|---|---|---|
+| <a href={useBaseUrl('/category/sm-gate-0202r')}>**SM-GATE-0202R**</a> | 2 (AC/DC, isolées) | 2 × relais 10 A | LAN, Wi-Fi, RS485, 1-Wire, I2C (radio 868 MHz) | 4 mod. DIN | portail, portillon |
+| <a href={useBaseUrl('/category/sm-mini-0808r')}>**SM-MINI-0808R**</a> | 8 | 8 × relais 10 A | LAN, Wi-Fi, 1-Wire, I2C | 7 mod. DIN | appartement, garage, extension |
+| <a href={useBaseUrl('/category/sm-lite-1616r')}>**SM-LITE-1616R**</a> | 16 | 16 × relais 10 A | LAN, Wi-Fi, RS485, CAN, 1-Wire, I2C | 12 mod. DIN | maison – éclairage, volets, portail |
+| <a href={useBaseUrl('/category/sm-lite-1624d')}>**SM-LITE-1624D**</a> | 16 | 24 × MOSFET (PWM) | LAN, Wi-Fi, RS485, 1-Wire, I2C | 12 mod. DIN | rubans LED, relais 24 V |
+| <a href={useBaseUrl('/category/sm-pro-3236d')}>**SM-PRO-3236D**</a> | 32 | 36 × MOSFET (PWM) | LAN, Wi-Fi, RS485, 1-Wire, I2C | 12 mod. DIN | grandes installations LED |
+| <a href={useBaseUrl('/produkty/SM-PRO-3222R/Opis techniczny i specyfikacja')}>**SM-PRO-3222R**</a> | 32 | 22 × relais 10 A | LAN, Wi-Fi, RS485, CAN, 1-Wire, I2C | 12 mod. DIN | grandes installations (à partir de 2027) |
+| <a href={useBaseUrl('/category/sm-exp-16in')}>**SM-EXP-16IN**</a> | 16 | — | I2C | 4 mod. DIN | entrées supplémentaires |
+
+Une comparaison complète, incluant l’alimentation et les entrées analogiques, est disponible dans l’[assistant technique 3D (bouton « Comparer les modèles »)](https://smartbobautomatyka.github.io/SmartBob3D/#lang=fr).

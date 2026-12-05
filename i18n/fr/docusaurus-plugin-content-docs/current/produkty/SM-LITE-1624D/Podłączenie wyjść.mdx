@@ -1,0 +1,86 @@
+---
+sidebar_position: 4
+sidebar_label: Raccordement des sorties
+title: Raccordement des sorties
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Raccordement des sorties
+
+Instructions de raccordement des rubans LED, ventilateurs, électrovannes et autres charges DC à l'aide des sorties à transistor
+du contrôleur.
+
+---
+## Sorties à transistor (MOSFET)
+
+Le contrôleur SMARTBOB 1624D dispose de 24 sorties à transistor N-MOSFET réparties sur 6 borniers débrochables verts à 4 broches (OUT 1–4, 5–8, …).
+Entre les borniers de sortie se trouvent des bornes noires **GND** – conducteurs de retour (moins commun) vers l'alimentation des charges.
+
+Paramètres d'une sortie :
+
+| Paramètre | Valeur |
+|---|---|
+| Type de sortie | N-MOSFET – commutation côté bas (GND) |
+| Tension de la charge | 5–50V DC |
+| Commande | 0/1 ou PWM (gradation) |
+| Courant maximal – PWM | 5A |
+| Courant maximal – 0/1 | 7A |
+| Courant total maximal | 50A (somme de toutes les sorties) |
+
+La sortie commute le **moins** de la charge : raccordez le plus de la charge directement à l'alimentation et le moins à la borne OUT.
+Grâce au PWM, les charges peuvent être allumées et éteintes, mais aussi graduées progressivement et mélangées en couleur
+(RGB, RGBW, CCT) sans variateurs supplémentaires.
+
+---
+## Raccordement des circuits :
+
+Choisissez l'alimentation LED en fonction de la tension du ruban (12, 24 ou 48V DC). L'alimentation du contrôleur (24V DC) et l'alimentation LED disposent de protections séparées (par ex. B6).
+Les bornes moins des deux alimentations sont réunies sur un répartiteur GND, d'où elles sont câblées vers les deux bornes GND du groupe de sorties – masse commune.
+
+### Configuration de commande d'un ruban monochrome 12V
+Exemple de configuration d'un ruban monochrome :
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Configuration de commande d'un ruban RGBW 24V
+Exemple de configuration d'un ruban RGBW :
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Raccordez les canaux du ruban à des sorties consécutives, dans un ordre qui évite les croisements de conducteurs (R, G, B, W → OUT 1–4).
+Un ruban monochrome utilise une sortie, CCT – deux, RGB – trois, RGBW – quatre.
+:::
+
+### Configuration de commande d'un ruban CCT 48V
+Exemple de configuration d'un ruban CCT (blanc froid CW et blanc chaud WW) :
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Chaque sortie peut fonctionner de manière totalement indépendante et commander une charge alimentée sous une tension différente.
+Exemple de configuration :
+- Sorties 1–4 → Ruban RGBW 24V
+- Sorties 5–7 → Ruban RGB 24V
+- Sorties 8–9 → Ruban CCT 48V
+- Sortie 10 → Ruban monochrome 12V
+- Sortie 11 → Ventilateur 24V DC
+- Sortie 12 → Électrovanne 24V DC
+- Sortie 13 → Bobine de relais 24V DC (charge 230V AC)
+
+Grâce à la masse commune (GND), le contrôleur peut commander simultanément :
+- des charges 5/12/24/48V DC,
+- des rubans LED monochromes et multicolores (PWM),
+- des bobines de relais et de contacteurs DC,
+- des ventilateurs, électrovannes et entraînements DC.
+:::
+
+:::tip
+Dimensionnez l'alimentation LED en fonction de la puissance totale des rubans avec une marge d'environ 20 %. Pour les grandes longueurs, alimentez le ruban par les deux extrémités afin d'éviter les chutes de tension.
+Prévoyez au moins un conducteur de retour GND par tranche de 6A de courant de charge.
+:::
+
+:::warning
+Les sorties MOSFET sont destinées uniquement aux circuits DC (5–50V DC). Raccordez les charges 230V AC via un relais d'interface externe à bobine 24V DC commandé par une sortie MOSFET.
+:::

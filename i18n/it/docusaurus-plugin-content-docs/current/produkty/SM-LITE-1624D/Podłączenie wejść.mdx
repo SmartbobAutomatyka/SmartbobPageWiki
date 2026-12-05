@@ -1,0 +1,100 @@
+---
+sidebar_position: 3
+sidebar_label: Collegamento degli ingressi
+title: Collegamento degli ingressi
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Introduzione
+Istruzioni per il collegamento di pulsanti, interruttori, sensori e altri elementi agli ingressi di comando del controller
+
+---
+## Collegamento di un pulsante e modalità di funzionamento
+Il controller SMARTBOB dispone di 16 ingressi di comando di base su due morsettiere estraibili verdi a 8 poli.
+
+In ogni controller SMARTBOB un ingresso di comando può essere attivato applicando il potenziale:
+- GND/MINUS
+- VCC/24V DC
+
+A seconda della versione del dispositivo, la configurazione avviene:
+- con un ponticello sul circuito stampato
+- oppure via software (modelli più recenti)
+
+:::tip
+Tecnicamente è possibile anche reagire a entrambi i fronti, ma questa modalità non è consigliata negli impianti standard
+a causa della sensibilità ai disturbi 2 volte maggiore.
+:::
+
+### Modalità di comando GND/MINUS
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-minus-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-minus-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Modalità di comando VCC/24V DC
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-plus-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-plus-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+Il collegamento più comune consiste nel comandare l'ingresso cortocircuitandolo a GND (oppure, seconda opzione, al positivo 24V).
+- Collegare un conduttore del pulsante alla barra GND (oppure, seconda opzione, al positivo 24V),
+- Collegare l'altro conduttore all'ingresso scelto del controller (ad es. IN01).
+
+La pressione del pulsante cortocircuita l'ingresso a massa (oppure, seconda opzione, al positivo 24V), il che viene rilevato come attivazione dell'ingresso.
+Quando l'ingresso è attivato, sul controller si accende l'indicatore LED corrispondente.
+
+### Questi ingressi servono a collegare:
+- pulsanti,
+- interruttori,
+- contatti reed,
+- sensori (ad es. di movimento, di allarme),
+- relè,
+- e altri dispositivi che generano un segnale di comando.
+
+### Tipo di elemento di chiusura:
+- contatto meccanico,
+- uscita di segnale a transistor/relè, ad es. uscita OPEN COLLECTOR, OPEN EMITTER,
+- oppure un circuito elettronico che porta il segnale a **GND** o **VCC**.
+
+Ciò consente di collegare molti tipi diversi di dispositivi di comando e sensori.
+
+:::tip
+Il controller dispone anche di pin e interfacce aggiuntivi che, a seconda della configurazione, possono funzionare come ingressi.
+Questo capitolo descrive gli ingressi di comando di base disponibili sui connettori verdi a 8 poli.
+:::
+
+---
+
+## Collegamento di sensori di movimento / antincendio ecc.
+
+Agli ingressi si possono collegare anche sensori con uscita a relè o a transistor.
+### Comando verso **GND** (configurazione di base)
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-czujki-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wejscia-czujki-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Informazioni sui sensori
+- Il sensore richiede un'alimentazione esterna
+- L'alimentazione del sensore può avere una tensione diversa da quella del controller, ad es. sensore alimentato a 12V e controller a 24V.
+Se il sensore ha un'uscita diversa da un relè o da un contatto meccanico, ad es. un'uscita digitale, il GND dell'alimentatore del controller
+deve essere collegato al GND dell'alimentatore del sensore
+- Gli ingressi SMARTBOB servono solo a rilevare il segnale di comando
+- Il modo di alimentare i sensori dipende dal modello e dal produttore
+
+Per i tipici sensori di allarme la modalità più comune è:
+- modalità **NO** (Normalmente Aperto),
+- oppure **NC** (Normalmente Chiuso).
+
+Il controller SMARTBOB funziona di default con sensori:
+- senza resistenze di bilanciamento,
+- senza configurazione EOL / 2EOL.
+
+L'uscita del sensore più comunemente usata è contrassegnata come:
+- **ALARM**,
+- **OUT**,
+- oppure contatto del relè di allarme.
+
+Per verificare la compatibilità del sensore, assicurarsi che il suo contatto o la sua uscita:
+- Possa funzionare a 24V DC (molti sensori ammettono 30–60V DC)
+- Ammetta una corrente di almeno 3 mA (molti sensori ammettono 10–30 mA).
+
+:::tip
+Per le uscite a transistor verificare anche che il tipo di uscita (PNP/NPN/OC) corrisponda alla configurazione degli ingressi del controller.
+:::

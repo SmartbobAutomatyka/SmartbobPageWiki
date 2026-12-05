@@ -1,0 +1,314 @@
+---
+sidebar_position: 3
+sidebar_label: Je construis une maison – par où commencer
+title: Je construis une maison – par où commencer
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
+{/* start */}
+## Par où commencer ?
+
+L’automatisation se planifie le plus facilement et le plus économiquement avant que les câbles ne soient noyés dans les murs. Ajouter plus tard un câble vers un bouton-poussoir ou un volet implique de casser l’enduit – il vaut donc la peine de suivre ces étapes dès la conception de la maison :
+
+1. **Listez vos besoins** – pièce par pièce : éclairage, volets, chauffage, portail, capteurs, prises commandées.
+2. **Prévoyez une installation en étoile** – chaque bouton-poussoir et chaque charge avec son propre câble jusqu’au tableau électrique (voir « Raccordement de base » pour les contrôleurs).
+3. **Choisissez les contrôleurs** – comptez les entrées (boutons-poussoirs, capteurs) et les sorties (luminaires, volets, LED) et choisissez des modèles avec environ 20 % de réserve.
+4. **Prévoyez le tableau électrique** – de la place pour les contrôleurs, l’alimentation 24 V, les disjoncteurs et les borniers, idéalement avec une réserve pour l’extension.
+5. **Choisissez la plateforme** – SUPLA, Home Assistant, Loxone, Ampio ou MQTT ; vous pouvez décider même après la pose du câblage.
+
+## Assistant technique 3D – voyez avant de construire
+
+Pour vous aider à vous le représenter, nous avons créé l’**assistant technique 3D**. Dans le navigateur, sans rien installer, il présente le bâtiment entier avec un câblage en étoile, un plan 2D avec le cheminement des câbles, le tableau électrique avec les contrôleurs, ainsi que chaque contrôleur avec la description des borniers et des simulations de raccordement.
+
+- **Bâtiment 3D et plan 2D** – par où passent les câbles des boutons-poussoirs, luminaires et volets jusqu’au tableau électrique
+- **Tableau électrique** – conception du coffret Zenergy OM : dimensions, rangées, plastrons, nomenclature et devis
+- **Contrôleurs** – modèles 3D, description des borniers, documentation et comparaison des modèles
+- **Simulations « Comment raccorder »** – boutons-poussoirs, éclairage, volets, portail, rubans LED
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '14px', margin: '14px 0'}}>
+  <a href={useBaseUrl('/img/asystent-3d/house3d.webp')} target="_blank" style={{flex: '1 1 240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/house3d.webp')} alt="Bâtiment 3D avec câblage" style={{width: '100%', borderRadius: '8px', border: '1px solid #3a3e44'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Bâtiment 3D avec câblage</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/house2d.webp')} target="_blank" style={{flex: '1 1 240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/house2d.webp')} alt="Plan 2D avec cheminement des câbles" style={{width: '100%', borderRadius: '8px', border: '1px solid #3a3e44'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Plan 2D avec cheminement des câbles</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/cab.webp')} target="_blank" style={{flex: '1 1 240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/cab.webp')} alt="Tableau électrique avec un contrôleur" style={{width: '100%', borderRadius: '8px', border: '1px solid #3a3e44'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Tableau électrique avec un contrôleur</div>
+  </a>
+</div>
+
+:::info[DEMO]
+Les vues **Bâtiment** et **Tableau électrique** sont pour l’instant une version de démonstration – nous continuons à les développer.
+:::
+
+**👉 [Ouvrir l’assistant 3D](https://smartbobautomatyka.github.io/SmartBob3D/#lang=fr)**
+
+---
+
+## Planifier une installation de maison intelligente
+
+Une installation bien planifiée signifie que plus vous intégrez d’éléments dès la conception, plus il sera facile et économique d’étendre ensuite votre système de maison intelligente.
+
+### Pour la planification, vous pouvez utiliser :
+- Excel
+- LibreOffice Draw
+- des plans classiques du bâtiment
+
+### Logiciels de conception d’installations prenant en charge les projets SMARTBOB :
+<ul>
+  <li><a href="https://www.electro-planner.com/" target="_blank">Electro-planner</a></li>
+  <li><a href="https://elektrodesigner.com/" target="_blank">Elektro Designer</a></li>
+  <li><a href="https://strefaelektryki.pl/" target="_blank">Strefa Elektryki</a></li>
+</ul>
+
+:::tip
+Consultez les promotions en cours ou renseignez-vous sur les codes de réduction / d’essai pour ces logiciels.
+:::
+
+---
+## Décomposition du projet :
+
+Lors de la planification, il est utile de passer en revue chacun des points ci-dessous :
+
+- Circuits d’éclairage AC
+- Circuits d’éclairage LED
+- Circuits / prises commandés
+- Volets roulants / stores / auvents
+- Portails / portillons / portes
+- Chauffage / rafraîchissement / CVC / récupération de chaleur / capteurs de température et de qualité de l’air
+- Panneaux de commande / tablettes
+- Station météo
+- Arrosage du jardin
+- Multimédia / audio / enceintes intelligentes avec analyse vocale
+- Alarme / capteurs : mouvement, présence, incendie, inondation / vannes de coupure d’eau
+- Connexion LAN / Wi-Fi / fibre optique
+- Caméras / vidéosurveillance
+- Automatismes techniques / pompes / surpresseurs / gestion de l’énergie
+- Photovoltaïque / stockage d’énergie
+- Borne de recharge pour véhicule électrique
+- Tableaux électriques / baies RACK
+
+:::tip
+Dès le début, estimez le nombre d’éléments de chaque groupe, p. ex. 25 points lumineux AC, 6 volets, 3 portails, 5 zones de chauffage + capteurs, 2 prises intelligentes, alarme de mouvement dans chaque pièce + détecteurs d’inondation dans la cuisine et la salle de bains, photovoltaïque + borne de recharge.
+:::
+
+### Circuits d’éclairage AC
+
+Commande de l’éclairage classique 230V AC.
+
+**Fonctions :**
+- Marche / arrêt des circuits 230V
+- Scènes lumineuses
+- Programmations horaires
+- Intégration avec les détecteurs de mouvement, de présence et crépusculaires
+- Simulation de présence
+
+---
+
+### Circuits d’éclairage LED
+
+Commande de l’éclairage LED : WHITE, CCT, RGB, RGBW
+
+**Fonctions :**
+- Variation PWM
+- Scènes lumineuses, p. ex. selon le moment de la journée, le comportement ou spéciales comme « fête »
+- Intégration avec les automatisations
+- Simulation de présence
+
+---
+
+### Circuits / prises commandés
+
+Commande des prises et des charges.
+
+**Fonctions :**
+- Commande à distance
+- Programmations horaires
+- Mesure de l’énergie (en option)
+
+---
+
+### Volets roulants / stores / auvents
+
+Commande des protections solaires.
+
+**Fonctions :**
+- Montée / descente / arrêt
+- Positionnement en pourcentage
+- Orientation des lames des stores
+- Automatismes météo
+- Protection contre la surchauffe
+- Protection contre le bruit
+- Protection anti-effraction
+
+---
+
+### Portails / portillons / portes
+
+Contrôle de l’accès au bâtiment.
+
+**Fonctions :**
+- Ouverture / fermeture
+- Contrôle d’accès
+- Ouverture à distance pour un livreur
+
+---
+
+### CVC / chauffage / rafraîchissement / récupération de chaleur / capteurs
+
+Gestion du climat du bâtiment.
+
+**Fonctions :**
+- Chauffage du bâtiment
+- Capteurs de température
+- Production d’eau chaude sanitaire, chauffe du ballon à la demande
+- Ventilation des pièces, p. ex. salle de bains
+- Chauffage par zones
+- Climatisation
+- Ventilation double flux avec récupération de chaleur
+- Surveillance du CO2 / de l’humidité
+
+---
+
+### Panneaux de commande / tablettes
+
+Interface utilisateur du système.
+
+**Fonctions :**
+- Commande de l’ensemble du bâtiment
+- Vues par pièce
+- Scènes
+- Raccourcis
+
+---
+
+### Station météo
+
+Système de mesure extérieur.
+
+**Paramètres :**
+- Température
+- Humidité
+- Vent
+- Ensoleillement
+- Précipitations
+- Automatismes des volets
+- CVC
+- Logique météo
+
+---
+
+### Arrosage du jardin
+
+Systèmes d’arrosage automatique.
+
+**Fonctions :**
+- Commande des vannes
+- Programmations horaires
+- Capteurs d’humidité du sol
+
+---
+
+### Multimédia / audio / enceintes intelligentes
+
+Système audio et de communication vocale.
+
+**Fonctions :**
+- Audio multiroom
+- Commande vocale
+- Annonces système
+- Annonces d’alarme
+
+---
+
+### Alarme / capteurs / sécurité
+
+Système de sécurité du bâtiment.
+
+**Capteurs :**
+- Mouvement
+- Présence
+- Fumée / incendie
+- Inondation
+- Alarme
+- Notifications
+- Coupure d’eau
+- Fonction d’alerte silencieuse
+
+---
+
+### LAN / Wi-Fi / fibre optique
+
+Infrastructure de communication du système.
+
+**Éléments :**
+- Routeurs
+- Switchs
+- Points d’accès
+- Fibre optique
+
+---
+
+### Caméras / vidéosurveillance
+
+Système vidéo.
+
+**Fonctions :**
+- Enregistrement vidéo
+- Visualisation en direct
+- Détection de mouvement
+- Intégration avec l’alarme
+
+---
+
+### Automatismes techniques
+
+Commande des équipements techniques.
+
+**Équipements :**
+- Pompes
+- Surpresseurs
+- Vannes
+- Moteurs
+
+---
+
+### Photovoltaïque / stockage d’énergie
+
+Gestion de l’énergie.
+
+**Fonctions :**
+- Supervision du photovoltaïque
+- Gestion des batteries
+- Bilan énergétique
+- Optimisation de la consommation
+
+---
+
+### Borne de recharge pour véhicule électrique
+
+Gestion du véhicule électrique.
+
+**Fonctions :**
+- Programmation de la recharge
+- Gestion dynamique de la puissance
+- Intégration avec le photovoltaïque
+
+---
+
+### Tableaux électriques / baies RACK
+
+Infrastructure centrale de l’installation.
+
+**Éléments :**
+- Tableaux électriques
+- Baies RACK
+- Contrôleurs
+- Alimentation de secours
+
+---

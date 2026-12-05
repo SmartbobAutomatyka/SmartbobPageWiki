@@ -1,0 +1,48 @@
+---
+sidebar_position: 5
+sidebar_label: Première mise en service
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
+## Première mise en service
+
+Les contrôleurs SMARTBOB peuvent fonctionner avec différentes plateformes d'automatisation du bâtiment. La première configuration dépend du logiciel installé – celui-ci est indiqué sur l'emballage, sur le boîtier ou dans la commande.
+
+:::info
+Quelle que soit la plateforme, raccordez d'abord l'alimentation 24 V DC ou 5 V DC par USB (en mode USB, les entrées et les sorties ne fonctionnent pas).
+:::
+
+Description des plateformes : [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA) · [Home Assistant](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT) · [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE) · [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+
+---
+## SUPLA
+
+1. Après le démarrage du contrôleur, recherchez le réseau Wi-Fi nommé `SUPLA-XXX`.
+2. Connectez-vous à ce réseau depuis un téléphone ou un ordinateur.
+3. Ouvrez un navigateur et accédez à l'adresse `192.168.4.1`.
+4. Configurez le réseau Wi-Fi / LAN, le compte SUPLA et les paramètres de base du contrôleur.
+5. Après l'enregistrement, l'appareil se connecte à la plateforme SUPLA (activez l'enregistrement des appareils).
+
+:::tip
+Suivez les étapes une à une dans le tutoriel 3D interactif : 👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=fr" target="_blank">Tutoriel SUPLA – Assistant 3D</a>
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=fr" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="Tutoriel SUPLA dans l'Assistant 3D" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+---
+## Home Assistant / ESPHome
+
+1. Raccordez le contrôleur au réseau local à l'aide d'un câble Ethernet (LAN).
+2. Relevez l'adresse IP de l'appareil et ouvrez-la dans un navigateur pour vérifier son fonctionnement.
+3. Dans Home Assistant, ajoutez l'intégration `ESPHome`, ajoutez un nouvel appareil et configurez-le à partir du modèle SMARTBOB prêt à l'emploi.
+4. Modèles de configuration prêts à l'emploi : 👉 <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME" target="_blank">Modèles ESPHome SMARTBOB</a>
+
+---
+## LOXONE
+
+1. Raccordez le contrôleur au réseau LAN.
+2. Relevez l'adresse IP de l'appareil et ouvrez-la dans un navigateur.
+3. Configurez l'adresse du serveur LOXONE, les ports de communication et les paramètres d'intégration.
+4. Suivez ensuite le tutoriel vidéo : 👉 <a href="https://youtu.be/zObzBJjrbxQ?si=pTFjHp6Gg5ECCzf3" target="_blank">Tutoriels SMARTBOB sur YouTube</a>

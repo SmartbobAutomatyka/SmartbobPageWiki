@@ -1,0 +1,72 @@
+---
+sidebar_position: 4
+sidebar_label: Raccordement des sorties
+title: Raccordement des sorties
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Raccordement des sorties
+
+Instructions de raccordement de l'éclairage, des volets roulants, des signaux de commande et d'autres charges à l'aide des
+sorties relais du contrôleur.
+
+---
+## Sorties relais
+
+Le contrôleur SMARTBOB 0808R dispose de 8 sorties relais réparties sur 4 connecteurs débrochables verts à 5 broches.
+Les sorties sont regroupées par paires de 2 relais.
+
+Paramètres d'un relais :
+
+| Paramètre | Valeur |
+|----------|----------|
+| Type de sortie | Libre de potentiel |
+| Tension AC maximale | 230V AC |
+| Tension DC maximale | 30V DC |
+| Courant maximal | 10A |
+| Type de contact | NO ou NO/NC |
+
+Cela permet aussi bien la commutation standard de charges que des circuits de commande plus avancés
+nécessitant un contact inverseur, par ex. la commande de volets roulants (avec protection contre l'activation
+simultanée des deux sens de rotation du moteur).
+
+---
+## Raccordement des circuits :
+
+### Configuration de commande de l'éclairage
+Exemple de configuration d'éclairage :
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-swiatlo-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-swiatlo-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Configuration de commande d'un volet roulant
+Exemple de configuration d'un volet roulant :
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-roleta-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-roleta-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Pour réaliser le verrouillage du volet roulant, placez un pont entre les sorties COM et NC
+:::
+
+### Exemple de configuration d'un signal de commande de portail
+Exemple de configuration d'un signal de commande de portail :
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-brama-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-brama-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Chaque sortie peut fonctionner de manière totalement indépendante et commander une tension ou un circuit différent.
+Exemple de configuration :
+- Relais 1 → Phase 1 — éclairage
+- Relais 2 → Phase 2 — éclairage
+- Relais 3 → Phase 3 — éclairage
+- Relais 4 + Relais 5 → Commande de volet roulant montée/descente
+- Relais 6 → Signal de commande de portail
+- Relais 7 → Électrovanne 24V AC
+- Relais 8 → Bobine de contacteur 12V DC
+
+Grâce aux relais libres de potentiel, il est possible de commander simultanément :
+- des circuits 24/230V AC,
+- du 5/12/24V DC,
+- des signaux logiques,
+- des entrées d'autres contrôleurs et d'appareils d'automatisme.
+:::

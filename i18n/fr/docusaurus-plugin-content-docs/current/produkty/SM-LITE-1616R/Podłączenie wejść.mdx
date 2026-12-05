@@ -1,0 +1,100 @@
+---
+sidebar_position: 3
+sidebar_label: Raccordement des entrées
+title: Raccordement des entrées
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Introduction
+Instructions de raccordement des boutons-poussoirs, interrupteurs, capteurs et autres éléments aux entrées de commande du contrôleur
+
+---
+## Raccordement d'un bouton-poussoir et mode de fonctionnement
+Le contrôleur SMARTBOB dispose de 16 entrées de commande de base réparties sur deux connecteurs débrochables verts à 8 broches.
+
+Dans chaque contrôleur SMARTBOB, une entrée de commande peut être activée par l'application du potentiel :
+- GND/MOINS
+- VCC/24V DC
+
+Selon la version de l'appareil, la configuration s'effectue :
+- à l'aide d'un cavalier sur le circuit imprimé
+- ou dans le logiciel (modèles plus récents)
+
+:::tip
+Techniquement, il est aussi possible de réagir aux deux fronts, mais ce mode n'est pas recommandé dans les installations standard
+en raison d'une sensibilité aux perturbations deux fois plus élevée.
+:::
+
+### Mode de commande GND/MOINS
+<a href={useBaseUrl('/img/SM-LITE-1616R/schemat/wejscia-minus-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1616R/schemat/wejscia-minus-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Mode de commande VCC/24V DC
+<a href={useBaseUrl('/img/SM-LITE-1616R/schemat/wejscia-plus-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1616R/schemat/wejscia-plus-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+La méthode de raccordement la plus courante consiste à commander l'entrée en la reliant au GND (ou, en variante, au plus 24V).
+- Raccordez un conducteur du bouton-poussoir à la barrette GND (ou, en variante, au plus 24V),
+- Raccordez l'autre conducteur à l'entrée choisie du contrôleur (par ex. IN01).
+
+L'appui sur le bouton relie l'entrée à la masse (ou, en variante, au plus 24V), ce qui est détecté comme une activation de l'entrée.
+Lorsque l'entrée est activée, le voyant LED de cette entrée s'allume sur le contrôleur.
+
+### Ces entrées permettent de raccorder :
+- des boutons-poussoirs,
+- des interrupteurs,
+- des contacts reed (ILS),
+- des capteurs (par ex. de mouvement, d'alarme),
+- des relais,
+- et d'autres appareils générant un signal de commande.
+
+### Type d'élément de fermeture :
+- contact mécanique,
+- sortie de signal à transistor/relais, par ex. sortie OPEN COLLECTOR, OPEN EMITTER,
+- ou circuit électronique reliant le signal au **GND** ou au **VCC**.
+
+Il est ainsi possible de raccorder de nombreux types d'appareils de commande et de capteurs.
+
+:::tip
+Le contrôleur dispose également de broches et d'interfaces supplémentaires qui, selon la configuration, peuvent fonctionner comme entrées.
+Ce chapitre décrit les entrées de commande de base disponibles sur les connecteurs verts à 8 broches.
+:::
+
+---
+
+## Raccordement de détecteurs de mouvement / d'incendie, etc.
+
+Des détecteurs à sortie relais ou transistor peuvent également être raccordés aux entrées.
+### Commande vers le **GND** (configuration de base)
+<a href={useBaseUrl('/img/SM-LITE-1616R/schemat/wejscia-czujki-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1616R/schemat/wejscia-czujki-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Informations sur les détecteurs
+- Le détecteur nécessite une alimentation externe
+- L'alimentation du détecteur peut avoir une tension différente de celle du contrôleur, par ex. détecteur alimenté en 12V et contrôleur en 24V.
+Si le détecteur possède une sortie autre qu'un relais ou un contact mécanique, par ex. une sortie numérique, le GND de l'alimentation du contrôleur
+doit être relié au GND de l'alimentation du détecteur
+- Les entrées SMARTBOB servent uniquement à détecter le signal de commande
+- Le mode d'alimentation des détecteurs dépend de leur modèle et de leur fabricant
+
+Pour les détecteurs d'alarme courants, on rencontre le plus souvent :
+- le mode **NO** (normalement ouvert),
+- ou **NC** (normalement fermé).
+
+Par défaut, le contrôleur SMARTBOB fonctionne avec des détecteurs :
+- sans résistances de paramétrage,
+- sans configuration EOL / 2EOL.
+
+La sortie de détecteur la plus utilisée est repérée :
+- **ALARM**,
+- **OUT**,
+- ou contact du relais d'alarme.
+
+Pour vérifier la compatibilité d'un détecteur, assurez-vous que son contact ou sa sortie de travail :
+- Peut fonctionner sous 24V DC (de nombreux détecteurs acceptent 30–60V DC)
+- Admet un courant d'au moins 3 mA (de nombreux détecteurs acceptent 10–30 mA).
+
+:::tip
+Pour les sorties à transistor, vérifiez également que le type de sortie (PNP/NPN/OC) correspond à la configuration des entrées du contrôleur.
+:::

@@ -25,9 +25,10 @@ const config = {
 
   i18n: {
     defaultLocale: 'pl',
-    locales: ['pl', 'en', 'de', 'cs', 'sk'],
+    locales: ['pl', 'en', 'de', 'uk', 'cs', 'sk', 'fr', 'it'],   // śląski (i18n/szl) gotowy częściowo – na razie wyłączony
     localeConfigs: {
       pl: { label: 'Polski' }, en: { label: 'English' }, de: { label: 'Deutsch' }, cs: { label: 'Čeština' }, sk: { label: 'Slovenčina' },
+      uk: { label: 'Українська' }, fr: { label: 'Français' }, it: { label: 'Italiano' },
     },
   },
 

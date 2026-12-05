@@ -1,0 +1,314 @@
+---
+sidebar_position: 3
+sidebar_label: Costruisco casa – da dove iniziare
+title: Costruisco casa – da dove iniziare
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
+{/* start */}
+## Da dove iniziare?
+
+L'automazione è più semplice ed economica da pianificare prima che i cavi finiscano nei muri. Aggiungere in seguito un cavo per un pulsante o una tapparella significa rompere l'intonaco – per questo conviene seguire questi passaggi già in fase di progettazione della casa:
+
+1. **Elenca le tue esigenze** – stanza per stanza: illuminazione, tapparelle, riscaldamento, cancello, sensori, prese comandate.
+2. **Progetta un impianto a stella** – ogni pulsante e ogni carico con un proprio cavo fino al quadro elettrico (vedi “Collegamento di base” dei controller).
+3. **Scegli i controller** – conta gli ingressi (pulsanti, sensori) e le uscite (lampade, tapparelle, LED) e scegli modelli con circa il 20% di riserva.
+4. **Progetta il quadro elettrico** – spazio per controller, alimentatore da 24 V, interruttori automatici e morsettiere, possibilmente con margine per ampliamenti.
+5. **Scegli la piattaforma** – SUPLA, Home Assistant, Loxone, Ampio o MQTT; puoi decidere anche dopo aver realizzato il cablaggio.
+
+## Assistente tecnico 3D – guarda prima di costruire
+
+Per aiutarti a immaginare il risultato abbiamo creato l'**assistente tecnico 3D**. Nel browser, senza installare nulla, mostra l'intero edificio con il cablaggio a stella, una pianta 2D con i percorsi dei cavi, il quadro elettrico con i controller e ogni controller con le descrizioni dei connettori e le simulazioni di collegamento.
+
+- **Edificio 3D e pianta 2D** – dove passano i cavi da pulsanti, lampade e tapparelle fino al quadro elettrico
+- **Quadro elettrico** – progetto del contenitore Zenergy OM: dimensioni, file, coperture, distinta dei componenti e preventivo
+- **Controller** – modelli 3D, descrizioni dei connettori, documentazione e confronto tra modelli
+- **Simulazioni “Come collegare”** – pulsanti, illuminazione, tapparelle, cancello, strisce LED
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '14px', margin: '14px 0'}}>
+  <a href={useBaseUrl('/img/asystent-3d/house3d.webp')} target="_blank" style={{flex: '1 1 240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/house3d.webp')} alt="Edificio 3D con cablaggio" style={{width: '100%', borderRadius: '8px', border: '1px solid #3a3e44'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Edificio 3D con cablaggio</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/house2d.webp')} target="_blank" style={{flex: '1 1 240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/house2d.webp')} alt="Pianta 2D con i percorsi dei cavi" style={{width: '100%', borderRadius: '8px', border: '1px solid #3a3e44'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Pianta 2D con i percorsi dei cavi</div>
+  </a>
+  <a href={useBaseUrl('/img/asystent-3d/cab.webp')} target="_blank" style={{flex: '1 1 240px', textAlign: 'center'}}>
+    <img src={useBaseUrl('/img/asystent-3d/cab.webp')} alt="Quadro elettrico con un controller" style={{width: '100%', borderRadius: '8px', border: '1px solid #3a3e44'}} />
+    <div style={{fontSize: '0.85em', opacity: 0.8}}>Quadro elettrico con un controller</div>
+  </a>
+</div>
+
+:::info[DEMO]
+Le viste **Edificio** e **Quadro elettrico** sono per ora in versione demo – continuiamo a svilupparle.
+:::
+
+**👉 [Apri l'assistente 3D](https://smartbobautomatyka.github.io/SmartBob3D/#lang=it)**
+
+---
+
+## Pianificare un impianto smart home
+
+Un impianto ben pianificato significa che, quanti più elementi includi in fase di progettazione, tanto più semplice ed economico sarà ampliare in futuro il tuo sistema smart home.
+
+### Per la pianificazione puoi usare:
+- Excel
+- LibreOffice Draw
+- le classiche piante dell'edificio
+
+### Software dedicati di progettazione impianti che supportano i progetti SMARTBOB:
+<ul>
+  <li><a href="https://www.electro-planner.com/" target="_blank">Electro-planner</a></li>
+  <li><a href="https://elektrodesigner.com/" target="_blank">Elektro Designer</a></li>
+  <li><a href="https://strefaelektryki.pl/" target="_blank">Strefa Elektryki</a></li>
+</ul>
+
+:::tip
+Verifica le promozioni in corso o chiedi codici sconto/di prova per i software di progettazione.
+:::
+
+---
+## Suddivisione del progetto:
+
+In fase di pianificazione conviene esaminare ciascuno dei punti seguenti:
+
+- Circuiti di illuminazione AC
+- Circuiti di illuminazione LED
+- Circuiti / prese comandate
+- Tapparelle / tende / tende da sole
+- Cancelli / cancelletti pedonali / porte
+- Riscaldamento / raffrescamento / HVAC / recupero di calore / sensori di temperatura e qualità dell'aria
+- Pannelli di controllo / tablet
+- Stazione meteo
+- Irrigazione del giardino
+- Multimedia / audio / smart speaker con analisi vocale
+- Allarme / sensori: movimento, presenza, incendio, allagamento / valvole di intercettazione dell'acqua
+- Connessione LAN / Wi-Fi / fibra ottica
+- Telecamere / videosorveglianza
+- Automazione tecnica / pompe / pompe di rilancio / gestione dell'energia
+- Fotovoltaico / accumulo di energia
+- Caricatore per auto elettrica
+- Quadri elettrici / armadi RACK
+
+:::tip
+Fin dall'inizio, stima il numero di elementi di ciascun gruppo, ad es. 25 luci AC, 6 tapparelle, 3 cancelli, 5 zone di riscaldamento + sensori, 2 prese smart, allarme di movimento in ogni stanza + sensori di allagamento in cucina e in bagno, FV + stazione di ricarica.
+:::
+
+### Circuiti di illuminazione AC
+
+Controllo della classica illuminazione a 230V AC.
+
+**Funzioni:**
+- Accensione / spegnimento dei circuiti a 230V
+- Scenari luminosi
+- Programmazioni orarie
+- Integrazione con sensori di movimento, presenza e crepuscolari
+- Simulazione di presenza
+
+---
+
+### Circuiti di illuminazione LED
+
+Controllo dell'illuminazione LED: WHITE, CCT, RGB, RGBW
+
+**Funzioni:**
+- Regolazione PWM dell'intensità
+- Scenari luminosi, ad es. in base all'ora del giorno, al comportamento o speciali come “festa”
+- Integrazione con l'automazione
+- Simulazione di presenza
+
+---
+
+### Circuiti / prese comandate
+
+Controllo di prese e carichi.
+
+**Funzioni:**
+- Controllo remoto
+- Programmazioni orarie
+- Misura dell'energia (opzionale)
+
+---
+
+### Tapparelle / tende / tende da sole
+
+Controllo delle schermature delle finestre.
+
+**Funzioni:**
+- Su / giù / stop
+- Posizionamento percentuale
+- Posizionamento dell'inclinazione delle lamelle per le veneziane
+- Automazione in base al meteo
+- Protezione dal surriscaldamento
+- Protezione dal rumore
+- Protezione antieffrazione
+
+---
+
+### Cancelli / cancelletti pedonali / porte
+
+Controllo degli accessi all'edificio.
+
+**Funzioni:**
+- Apertura / chiusura
+- Controllo accessi
+- Apertura remota per il corriere
+
+---
+
+### HVAC / riscaldamento / raffrescamento / recupero di calore / sensori
+
+Controllo del clima dell'edificio.
+
+**Funzioni:**
+- Riscaldamento dell'edificio
+- Sensori di temperatura
+- Produzione di acqua calda sanitaria, riscaldamento del serbatoio su richiesta
+- Ventilazione degli ambienti, ad es. del bagno
+- Riscaldamento a zone
+- Climatizzazione
+- Ventilazione con recupero di calore
+- Monitoraggio di CO2 / umidità
+
+---
+
+### Pannelli di controllo / tablet
+
+Interfaccia utente del sistema.
+
+**Funzioni:**
+- Controllo dell'intero edificio
+- Viste delle stanze
+- Scenari
+- Scorciatoie
+
+---
+
+### Stazione meteo
+
+Sistema di misura esterno.
+
+**Parametri:**
+- Temperatura
+- Umidità
+- Vento
+- Irraggiamento solare
+- Precipitazioni
+- Automazione delle tapparelle
+- HVAC
+- Logica meteo
+
+---
+
+### Irrigazione del giardino
+
+Sistemi di irrigazione automatica.
+
+**Funzioni:**
+- Controllo delle valvole
+- Programmazioni orarie
+- Sensori di umidità del terreno
+
+---
+
+### Multimedia / audio / smart speaker
+
+Sistema audio e di comunicazione vocale.
+
+**Funzioni:**
+- Audio multiroom
+- Controllo vocale
+- Annunci di sistema
+- Annunci di allarme
+
+---
+
+### Allarme / sensori / sicurezza
+
+Sistema di sicurezza dell'edificio.
+
+**Sensori:**
+- Movimento
+- Presenza
+- Fumo / incendio
+- Allagamento
+- Allarme
+- Notifiche
+- Intercettazione dell'acqua
+- Funzione di chiamata di allarme silenzioso
+
+---
+
+### LAN / Wi-Fi / fibra ottica
+
+Infrastruttura di comunicazione del sistema.
+
+**Elementi:**
+- Router
+- Switch
+- Access point
+- Fibra ottica
+
+---
+
+### Telecamere / videosorveglianza
+
+Sistema video.
+
+**Funzioni:**
+- Registrazione video
+- Visione in diretta
+- Rilevamento del movimento
+- Integrazione con l'allarme
+
+---
+
+### Automazione tecnica
+
+Controllo delle apparecchiature tecniche.
+
+**Dispositivi:**
+- Pompe
+- Pompe di rilancio
+- Valvole
+- Motori
+
+---
+
+### Fotovoltaico / accumulo di energia
+
+Gestione dell'energia.
+
+**Funzioni:**
+- Monitoraggio FV
+- Gestione delle batterie
+- Bilancio energetico
+- Ottimizzazione dei consumi
+
+---
+
+### Caricatore per auto elettrica
+
+Controllo della ricarica EV.
+
+**Funzioni:**
+- Programmazione della ricarica
+- Gestione dinamica del carico
+- Integrazione con il FV
+
+---
+
+### Quadri elettrici / armadi RACK
+
+Infrastruttura centrale dell'impianto.
+
+**Elementi:**
+- Quadri elettrici
+- Armadi RACK
+- Controller
+- Alimentazione di emergenza
+
+---

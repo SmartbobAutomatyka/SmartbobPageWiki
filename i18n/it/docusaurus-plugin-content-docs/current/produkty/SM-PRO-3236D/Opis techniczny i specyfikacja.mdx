@@ -1,0 +1,126 @@
+---
+sidebar_position: 1
+title: Descrizione tecnica e specifiche
+sidebar_label: Descrizione tecnica e specifiche
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Controller SM-PRO-3236D
+
+SM-PRO-3236D è l'ammiraglia SMARTBOB: 32 ingressi e 36 uscite a transistor con PWM in un unico modulo da 12 DIN – per grandi case, uffici ed edifici con molta illuminazione LED e molti carichi DC.
+
+👉 <a href="https://smartbob.pl/produkt/sm-pro-3236d/" target="_blank">Acquista il controller qui</a>
+
+---
+## Aspetto del controller
+
+<img src={useBaseUrl('/img/SM-PRO-3236D/render/wyglad.webp?v=mwwgzfqy')} alt="SM-PRO-3236D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Ogni uscita N-MOSFET eroga fino a 7 A con regolazione fluida – comanda strisce LED, ventilatori, motori DC, valvole e relè esterni da un unico punto.
+
+ESP32, LAN e Wi-Fi, RS485, I2C, 1-Wire e orologio in tempo reale – pronto per scenari complessi e per l'integrazione con Home Assistant, SUPLA, LOXONE, AMPIO e HOMEY.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3236D/render/wymiary-en.svg?v=mwwgzfqy')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Caratteristiche principali
+
+- 32 ingressi di comando 24 V (segnale GND o VCC) – pulsanti, interruttori, sensori
+- 36 uscite N-MOSFET indipendenti con PWM – LED, ventilatori, motori DC, relè esterni
+- 2 canali ADC fino a 24 V
+- Comunicazione LAN o Wi-Fi
+- Due bus I2C, RS485 e 1-Wire
+- Display OLED da 0,96"
+- Sensore di temperatura TMP102 – protezione termica
+- Alimentazione 24 V DC
+
+Progettato per il quadro elettrico – comando centralizzato di un grande impianto: illuminazione LED, ventilazione, attuatori e relè esterni.
+
+---
+## Applicazioni
+
+- Grandi case, appartamenti ed edifici commerciali
+- Numerosi circuiti LED e attuatori DC da un unico controller
+- Regolazione e scenari luminosi (PWM)
+- Integrazione con l'allarme tramite sensori
+- Ventilazione e impianti tecnici tramite RS485 / Modbus
+- Integrazione smart home (SUPLA, Home Assistant, LOXONE, AMPIO, HOMEY)
+
+---
+## Periferiche
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3236D/render/peryferia-en.svg?v=mwwgzfqy')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Uscite a transistor (MOSFET)** – Uscite N-MOSFET 5–50 V DC con PWM – strisce LED, ventilatori, elettrovalvole; negativo del carico su OUT.
+2. **Morsetti GND delle uscite** – Negativo comune del gruppo di uscite – massa dell'alimentazione dei carichi DC.
+3. **Ingressi di comando** – Ingressi digitali 24 V – pulsanti, interruttori, sensori.
+4. **Connettore di alimentazione (24V DC)** – Alimentazione principale del controller.
+5. **Canali ADC** – Ingressi analogici – misura della tensione e sensori analogici (ad es. 0–10 V).
+6. **Interfaccia RS485** – Comunicazione Modbus RS485 con dispositivi esterni.
+7. **Porta Ethernet (RJ45)** – Collegamento LAN.
+8. **Ingressi universali e interfacce di espansione** – Connettori I2C, 1-Wire e di altri bus.
+9. **Connettore USB-C** – Programmazione, configurazione e assistenza.
+10. **Pulsante di configurazione** – Pulsante di servizio per configurazione e reset.
+11. **Display OLED** – Visualizzazione dello stato, visibile attraverso l'involucro.
+12. **Indicatori LED** – LED di stato di ingressi, uscite e funzionamento – visibili attraverso l'involucro.
+
+---
+## Specifiche tecniche
+
+| Parametro | Valore |
+|---|---|
+| Ingressi | 32 |
+| Uscite | 36 × N-MOSFET |
+| Tipo di uscita | DC 5–50 V, PWM |
+| Ingressi analogici | 2 (fino a 24 V) |
+| Comunicazione | LAN, Wi-Fi, RS485, 1-Wire, I2C ×2 |
+| Involucro | 212 × 90 × 59 mm (con connettori: 212 × 115 × 59 mm) |
+
+---
+## Parametri di alimentazione
+
+| Parametro | Valore |
+|---|---|
+| Tensione di alimentazione | 24 V DC |
+| Assorbimento di corrente (max.) | 0,2 A (4,8 W) |
+| Cavo di alimentazione | LgY 1 mm² |
+
+:::tip
+Più controller SMARTBOB di uno stesso impianto possono condividere un alimentatore di corrente sufficiente, ma si consiglia un alimentatore separato.
+:::
+
+---
+## Software
+
+Il controller SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sull'involucro o nell'ordine.
+
+- [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
+- [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
+- [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
+- [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+- MQTT
+- Sistemi basati su ESP32
+
+La configurazione dipende dalla piattaforma scelta.
+
+Prima messa in funzione e configurazione sulla piattaforma scelta (SUPLA, Home Assistant, LOXONE, AMPIO): [Prima messa in funzione](/produkty/SM-PRO-3236D/Pierwsze%20uruchomienie)
+
+---
+## Uso sicuro
+
+Prima dell'installazione assicurarsi che i conduttori non siano in tensione. L'installazione deve essere eseguita esclusivamente da personale qualificato, nel rispetto delle norme vigenti. Non utilizzare il controller senza involucro o con l'involucro danneggiato. Non superare i parametri di funzionamento – in particolare il carico dei relè. Alcune piattaforme richiedono un server esterno, un cloud o software aggiuntivo.
+
+---
+## Dichiarazione di conformità UE (CE)
+
+Il controller soddisfa i requisiti delle direttive UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Scarica la dichiarazione di conformità UE (PDF)</a>
+
+---
+## E poi?
+
+I dettagli su collegamento e configurazione si trovano nelle pagine successive della documentazione: [Manuali e link](/Instrukcje%20i%20linki/Linki%20i%20pliki).

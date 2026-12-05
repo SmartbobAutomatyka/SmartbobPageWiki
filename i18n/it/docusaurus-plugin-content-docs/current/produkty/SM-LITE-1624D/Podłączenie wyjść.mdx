@@ -1,0 +1,86 @@
+---
+sidebar_position: 4
+sidebar_label: Collegamento delle uscite
+title: Collegamento delle uscite
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Collegamento delle uscite
+
+Istruzioni per il collegamento di strisce LED, ventilatori, elettrovalvole e altri carichi DC tramite le uscite a transistor
+del controller.
+
+---
+## Uscite a transistor (MOSFET)
+
+Il controller SMARTBOB 1624D dispone di 24 uscite a transistor N-MOSFET su 6 morsettiere estraibili verdi a 4 poli (OUT 1–4, 5–8, …).
+Tra i morsetti delle uscite si trovano i morsetti neri **GND** – conduttori di ritorno (negativo comune) verso l'alimentatore dei carichi.
+
+Parametri di una singola uscita:
+
+| Parametro | Valore |
+|---|---|
+| Tipo di uscita | N-MOSFET – commutazione lato basso (GND) |
+| Tensione del carico | 5–50V DC |
+| Comando | 0/1 o PWM (regolazione) |
+| Corrente massima – PWM | 5A |
+| Corrente massima – 0/1 | 7A |
+| Corrente totale massima | 50A (somma di tutte le uscite) |
+
+L'uscita commuta il **negativo** del carico: collegare il positivo del carico direttamente all'alimentatore e il negativo al morsetto OUT.
+Grazie al PWM i carichi possono essere accesi e spenti, ma anche regolati in modo fluido e miscelati nei colori
+(RGB, RGBW, CCT) senza dimmer aggiuntivi.
+
+---
+## Collegamento dei circuiti:
+
+Scegliere l'alimentatore LED in base alla tensione della striscia (12, 24 o 48V DC). L'alimentatore del controller (24V DC) e l'alimentatore LED hanno protezioni separate (ad es. B6).
+I morsetti negativi di entrambi gli alimentatori si uniscono su una morsettiera GND e da lì si collegano a entrambi i morsetti GND del gruppo di uscite – massa comune.
+
+### Configurazione per il comando di una striscia monocolore 12V
+Esempio di configurazione di una striscia monocolore:
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-12-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Configurazione per il comando di una striscia RGBW 24V
+Esempio di configurazione di una striscia RGBW:
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Collegare i canali della striscia a uscite consecutive, in un ordine che eviti l'incrocio dei conduttori (R, G, B, W → OUT 1–4).
+Una striscia monocolore utilizza un'uscita, CCT – due, RGB – tre, RGBW – quattro.
+:::
+
+### Configurazione per il comando di una striscia CCT 48V
+Esempio di configurazione di una striscia CCT (bianco freddo CW e bianco caldo WW):
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/wyjscia-led-48-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Ogni uscita può funzionare in modo del tutto indipendente e comandare un carico alimentato con una tensione diversa.
+Esempio di configurazione:
+- Uscite 1–4 → Striscia RGBW 24V
+- Uscite 5–7 → Striscia RGB 24V
+- Uscite 8–9 → Striscia CCT 48V
+- Uscita 10 → Striscia monocolore 12V
+- Uscita 11 → Ventilatore 24V DC
+- Uscita 12 → Elettrovalvola 24V DC
+- Uscita 13 → Bobina del relè 24V DC (carico 230V AC)
+
+Grazie alla massa comune (GND) il controller può comandare contemporaneamente:
+- carichi 5/12/24/48V DC,
+- strisce LED monocolore e multicolore (PWM),
+- bobine di relè e contattori DC,
+- ventilatori, elettrovalvole e attuatori DC.
+:::
+
+:::tip
+Dimensionare l'alimentatore LED sulla potenza totale delle strisce con un margine di circa il 20%. Per tratte più lunghe alimentare la striscia da entrambe le estremità per evitare cadute di tensione.
+Prevedere almeno un conduttore di ritorno GND ogni 6A di corrente del carico.
+:::
+
+:::warning
+Le uscite MOSFET sono destinate esclusivamente a circuiti DC (5–50V DC). Collegare i carichi 230V AC tramite un relè di interfaccia esterno con bobina 24V DC comandata da un'uscita MOSFET.
+:::

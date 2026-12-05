@@ -1,0 +1,54 @@
+---
+sidebar_position: 4
+sidebar_label: Découvrir HOME ASSISTANT
+title: Découvrir HOME ASSISTANT
+---
+
+## La plateforme HOME ASSISTANT
+
+Home Assistant est l’une des plateformes open source de domotique les plus populaires au monde.
+Elle intègre des milliers d’appareils de différents fabricants dans un système de gestion centralisé unique.
+
+# La plateforme permet notamment de piloter, superviser et automatiser :
+- l’éclairage
+- les volets roulants et stores
+- le chauffage
+- la climatisation
+- la ventilation
+- les alarmes
+- la vidéosurveillance
+- les objets connectés (IoT)
+- les installations photovoltaïques
+- le stockage d’énergie
+
+SMARTBOB fonctionne avec Home Assistant en tant que contrôleur d’actionneurs, système d’entrées/sorties ou module d’intégration,
+ce qui permet de réaliser des installations de maison intelligente avancées reposant sur divers protocoles et standards ouverts.
+
+:::tip
+L’un des plus grands atouts de Home Assistant est la possibilité de réunir des appareils de nombreux fabricants
+dans un seul système d’automatisation. La plupart des fonctions de Home Assistant s’exécutent localement,
+les automatisations ne dépendent donc pas de services cloud.
+:::
+:::warning
+Home Assistant exige la maîtrise de diverses techniques de programmation et peut s’avérer trop exigeant pour un débutant.
+:::
+
+## SMARTBOB + Home Assistant
+
+SMARTBOB a été conçu pour s’intégrer facilement à Home Assistant.
+L’intégration s’appuie sur le projet **ESPHome**, pris en charge nativement par Home Assistant.
+Nous avons préparé des modèles de configuration ESPHome prêts à l’emploi pour les contrôleurs SMARTBOB :
+la mise en service d’un appareil est donc rapide et ne nécessite pas d’écrire une configuration à partir de zéro.
+
+L’intégration se déroule généralement ainsi :
+
+1. Téléchargez le modèle correspondant à votre contrôleur SMARTBOB et ajoutez-le dans ESPHOME BUILDER.
+2. Renseignez les paramètres réseau de base et adaptez-le à vos besoins.
+3. Compilez-le et chargez-le dans le contrôleur via USB ou OTA.
+4. Ajoutez le contrôleur à HOME ASSISTANT via l’intégration ESPHOME.
+
+### Modèles ESPHOME
+Tous les modèles à jour, des exemples de projets et la documentation technique sont disponibles dans notre dépôt GitHub :
+
+**GitHub SMARTBOB**
+https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT

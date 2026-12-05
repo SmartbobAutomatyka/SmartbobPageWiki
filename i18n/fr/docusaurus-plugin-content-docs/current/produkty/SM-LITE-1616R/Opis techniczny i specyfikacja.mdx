@@ -1,0 +1,163 @@
+---
+sidebar_position: 1
+title: Description technique et spécifications
+sidebar_label: Description technique et spécifications
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Contrôleur SM-LITE-1616R
+
+Le SM-LITE-1616R est le cœur de la maison intelligente dans le tableau électrique : 16 entrées pour boutons-poussoirs et capteurs et 16 relais de 10 A qui allument l'éclairage, descendent les volets, ouvrent le portail et lancent le chauffage – le tout depuis un seul module sur rail DIN.
+
+👉 <a href="https://smartbob.pl/produkt/sm-lite-1616r/" target="_blank">Acheter le contrôleur ici</a>
+
+---
+## Aspect du contrôleur
+
+<img src={useBaseUrl('/img/SM-LITE-1616R/render/wyglad.webp?v=mwwgzdzt')} alt="SM-LITE-1616R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Basé sur l'ESP32, il fonctionne en LAN ou en Wi-Fi et communique d'emblée avec les plateformes ouvertes – SUPLA, Home Assistant (ESPHome), LOXONE et AMPIO. Sans écosystème fermé ni abonnement.
+
+Les LED d'état et l'écran OLED sont visibles à travers la vitre fumée, et les borniers débrochables permettent de raccorder ou de remplacer le contrôleur sans dévisser les conducteurs. Conçu et fabriqué en Pologne.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1616R/render/wymiary-en.svg?v=mwwgzdzt')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Caractéristiques principales
+
+- 16 entrées logiques 24 V (signal GND ou VCC)
+- 2 voies ADC jusqu'à 24 V
+- 16 relais indépendants de 10 A, contacts libres de potentiel
+- Communication LAN ou Wi-Fi
+- Deux bus I2C (externe et interne)
+- RS485 et 1-Wire
+- Écran OLED 0,96"
+- Deux capteurs de température TMP102 – protection thermique (jusqu'à 80 °C, réglée en YAML)
+- Alimentation 24 V DC (max. 0,5 A)
+- Fonctions de service : programmateur USB, boutons de test des entrées, reset
+
+Le contrôleur est conçu pour être installé dans un tableau électrique.
+
+---
+## Applications
+
+- Automatisation de toute la maison
+- Commande de nombreux circuits d'éclairage et de volets
+- Intégration de l'alarme via les détecteurs
+- Scénarios et programmations horaires
+- CVC via RS485 / Modbus
+- Intégration domotique (SUPLA, Home Assistant, MQTT)
+- Surveillance de l'énergie et des paramètres
+
+---
+## Périphériques
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1616R/render/peryferia-en.svg?v=mwwgzdzt')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Sorties relais** – Sorties relais pour la commande de l'éclairage, des volets, des appareils et des circuits AC/DC.
+2. **Entrées de commande** – Entrées numériques 24 V – boutons-poussoirs, interrupteurs, capteurs.
+3. **Connecteur d'alimentation (24V DC)** – Alimentation principale du contrôleur.
+4. **Voies ADC** – Entrées analogiques – mesure de tension et capteurs analogiques (par ex. 0–10 V).
+5. **Interface RS485** – Communication Modbus RS485 avec des appareils externes.
+6. **Port Ethernet (RJ45)** – Connexion LAN.
+7. **Entrées universelles et interfaces d'extension** – Connecteurs I2C, 1-Wire et autres bus.
+8. **Connecteur USB-C** – Programmation, configuration et service.
+9. **Bouton de configuration** – Bouton de service pour la configuration et le reset.
+10. **Écran OLED** – Affichage de l'état, visible à travers le boîtier.
+11. **Voyants LED** – LED d'état des entrées, des sorties et du fonctionnement – visibles à travers le boîtier.
+
+---
+## Spécifications techniques
+
+| Paramètre | Valeur |
+|---|---|
+| Module | ESP32 |
+| Entrées numériques | 16 |
+| Tension d'entrée | 24V DC |
+| Sorties relais | 16 |
+| Tension de sortie max. | 230V AC / 30V DC |
+| Courant de sortie max. | 10A |
+| Entrées analogiques | 2x ADC jusqu'à 24V |
+| Interfaces externes | RS485, I2C, 1-Wire |
+| Communication | Ethernet 10/100Mbit, Wi-Fi, USB-C |
+| Largeur de montage | 12 modules DIN |
+| Boîtier | 212 × 90 × 59 mm (avec connecteurs : 212 × 115 × 59 mm) |
+| Indice de protection | IP20 |
+| Matériau du boîtier | ABS UL-94-HB classe V0 |
+| Montage | Rail DIN 35 mm ou pattes de fixation murale |
+| Température de fonctionnement | 0°C – 55°C |
+| Humidité de fonctionnement | 5% – 95% sans condensation |
+
+---
+## Paramètres d'alimentation
+
+| Paramètre | Valeur |
+|---|---|
+| Tension d'alimentation nominale | 24V DC |
+| Plage de tension d'alimentation | 22V – 26V DC |
+| Consommation de courant (max.) | 0,5 A (12 W) |
+| Protection | Fusible polymère (Polyfuse) |
+
+:::tip
+Plusieurs contrôleurs SMARTBOB d'une même installation peuvent partager une alimentation de capacité suffisante, mais une alimentation séparée est recommandée.
+:::
+
+:::tip
+En cas d'alimentation uniquement par USB, les entrées et les sorties ne fonctionnent pas – le contrôleur démarre et se connecte au réseau.
+:::
+
+---
+## Paramètres des sorties relais
+
+| Paramètre | Valeur |
+|---|---|
+| Tension commutée | 0–250V AC / 0–30V DC |
+| Charge permanente d'une sortie | 8A |
+| Charge de courte durée (jusqu'à 30 min) | 10A |
+| Puissance totale maximale | 20A ou 5000W |
+| Température de fonctionnement maximale | 80°C (coupure automatique des sorties) |
+
+---
+## Communication
+
+| Interface | Description |
+|---|---|
+| LAN | IEEE 802.3 10BASE-T / 100BASE-TX |
+| Wi-Fi | 802.11 b/g/n |
+| USB-C | Programmation et service |
+
+---
+## Logiciel
+
+Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l'emballage, sur le boîtier ou dans la commande.
+
+- [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
+- [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
+- [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
+- [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+- MQTT
+- Systèmes basés sur l'ESP32
+
+La configuration dépend de la plateforme choisie.
+
+Première mise en service et configuration sur la plateforme choisie (SUPLA, Home Assistant, LOXONE, AMPIO) : [Première mise en service](/produkty/SM-LITE-1616R/Pierwsze%20uruchomienie)
+
+---
+## Utilisation en toute sécurité
+
+Avant l'installation, assurez-vous que les conducteurs sont hors tension. L'installation doit être réalisée uniquement par une personne qualifiée, conformément aux normes en vigueur. N'utilisez pas le contrôleur sans boîtier ou avec un boîtier endommagé. Ne dépassez pas les paramètres de fonctionnement – en particulier la charge des relais. Certaines plateformes nécessitent un serveur externe, un cloud ou un logiciel supplémentaire.
+
+---
+## Déclaration UE de conformité (CE)
+
+Le contrôleur satisfait aux exigences des directives de l'UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Télécharger la déclaration UE de conformité (PDF)</a>
+
+---
+## Et ensuite ?
+
+Les détails de raccordement et de configuration se trouvent sur les pages suivantes de la documentation : [Manuels et liens](/Instrukcje%20i%20linki/Linki%20i%20pliki).

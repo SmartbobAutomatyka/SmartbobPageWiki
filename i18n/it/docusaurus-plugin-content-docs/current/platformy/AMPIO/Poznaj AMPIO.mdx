@@ -1,0 +1,50 @@
+---
+sidebar_position: 5
+sidebar_label: Scopri AMPIO
+title: Scopri AMPIO
+---
+
+## La piattaforma AMPIO
+
+AMPIO è una piattaforma polacca di automazione degli edifici basata sul bus CAN e su controller e moduli propri
+(ad es. UCM, M-SERV). Il sistema è sviluppato da un produttore polacco ed è molto diffuso
+negli impianti residenziali e commerciali realizzati dagli integratori.
+
+# La piattaforma consente di controllare, monitorare e automatizzare, tra l'altro:
+- Illuminazione
+- Tapparelle e persiane
+- Riscaldamento e climatizzazione
+- Ventilazione
+- Allarme e controllo accessi
+- Multimedia e audio
+- Monitoraggio dei consumi energetici
+
+:::tip
+AMPIO è una soluzione interamente polacca con supporto tecnico e documentazione in polacco,
+il che semplifica notevolmente l'installazione e la successiva assistenza.
+:::
+:::warning
+Per sfruttare appieno il potenziale di AMPIO servono un controller di sistema (ad es. UCM) e conoscenze
+di base sulla configurazione del bus CAN.
+:::
+
+---
+
+## SMARTBOB + AMPIO
+
+SMARTBOB si integra con AMPIO tramite il protocollo **MQTT**. Il controller SMARTBOB pubblica e
+sottoscrive i topic appropriati sul broker MQTT, così gli stati degli ingressi e delle uscite SMARTBOB possono essere
+letti e controllati in tempo reale dal sistema AMPIO.
+
+Grazie a questa integrazione, SMARTBOB può fungere da sistema di ingressi/uscite aggiuntivo indipendente dal bus CAN,
+ampliando un impianto AMPIO senza moduli di sistema aggiuntivi del produttore.
+
+### Software SMARTBOBSOFT
+L'integrazione con AMPIO, come quella con LOXONE, si basa sullo stesso software dedicato per i controller SMARTBOB
+denominato **SMARTBOBSOFT**. A differenza dell'integrazione con Home Assistant (basata su ESPHome),
+SMARTBOBSOFT è il firmware proprietario di SMARTBOB, caricato direttamente sul controller.
+
+Le versioni aggiornate del software per ciascun modello di controller SMARTBOB sono disponibili nel repository GitHub:
+
+**SMARTBOBSOFT — GitHub**
+https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT

@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+sidebar_label: Collegamento di base
+title: Collegamento di base
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Collegamento del controller
+Nozioni di base su alimentazione, comunicazione e corretto collegamento dei conduttori ai connettori del controller
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'flex-end', margin: '16px 0'}}>
+  <figure style={{flex: '2 1 420px', margin: 0, textAlign: 'center'}}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} /><figcaption style={{fontSize: '.85em', opacity: .75}}>Controller SM-LITE-1624D – connettori degli ingressi in alto, uscite a relè in basso</figcaption></figure>
+  <figure style={{flex: '1 1 220px', margin: 0, textAlign: 'center'}}><img src={useBaseUrl('/img/SM-LITE-1616R/rozdzielnica.webp')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} /><figcaption style={{fontSize: '.85em', opacity: .75}}>Esempio di quadro elettrico con il controller (assistente 3D)</figcaption></figure>
+</div>
+
+Il controller si monta su guida TH35 nel quadro elettrico – insieme all'alimentatore 24V DC e agli interruttori magnetotermici. Tutti i connettori si possono osservare da vicino nell'[assistente tecnico 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&lang=it).
+
+---
+## Introduzione all'impianto con topologia a stella
+
+<a href={useBaseUrl('/img/SM-LITE-1616R/schemat/gwiazda-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1616R/schemat/gwiazda-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+I controller SMARTBOB sono progettati per impianti cablati con topologia a stella.
+
+> In un impianto tradizionale il cavo che alimenta la luce passa attraverso l'interruttore a parete.
+
+> In un impianto a stella i cavi vengono posati:
+> - separatamente dal quadro elettrico al pulsante (segnale di comando),
+> - separatamente dal quadro elettrico alla lampada / al circuito di illuminazione.
+
+In questo modo il controller gestisce centralmente l'illuminazione e l'automazione dal quadro elettrico,
+il che facilita l'ampliamento del sistema, l'integrazione smart home e la creazione di scenari di automazione.
+
+---
+## Collegamento di base
+Per avviare un controller SMARTBOB nella configurazione di base occorre fornire l'alimentazione
+e l'accesso alla rete locale.
+
+<a href={useBaseUrl('/img/SM-LITE-1624D/schemat/podlaczenie-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-LITE-1624D/schemat/podlaczenie-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Alimentazione
+Il controller richiede un'alimentazione a **24V DC** da un alimentatore correttamente dimensionato.
+- Tensione: 24V DC
+- Corrente minima: **0,5A per controller**, un alimentatore più grande può alimentare più controller
+- Raccomandazione: utilizzare un alimentatore con margine di riserva (ad es. +0,25A in più)
+
+Il controller necessita dell'accesso alla rete locale per la configurazione e la comunicazione con il sistema.
+### Opzione 1: LAN (consigliata)
+- Collegamento Ethernet cablato
+- Comunicazione stabile e affidabile
+- Soluzione consigliata per installazioni permanenti
+
+### Opzione 2: WiFi
+- Collegamento wireless alla rete locale
+- Facilita l'installazione dove manca il cablaggio LAN
+- Richiede una buona copertura WiFi
+
+---
+## Tipi di cavo, cablaggio e morsettiere estraibili
+
+Il controller SMARTBOB dispone di **morsettiere estraibili** su ingressi e uscite, che consentono di rimuovere il dispositivo
+senza scollegare i singoli conduttori. Le estremità dei conduttori devono essere preparate correttamente prima del montaggio,
+secondo le sezioni e le lunghezze di spelatura richieste.
+
+### Sezioni dei conduttori consigliate e coppia di serraggio dei morsetti:
+| Tipo di connettore | Sezione del conduttore | Lunghezza di spelatura | Coppia di serraggio |
+|------------|-------------------|----------------------|-----------------|
+| Connettore uscite MOSFET | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Connettore ingressi | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Connettore di alimentazione | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Connettore misura tensione | 0,4–1,5 mm² | 5–6 mm | 0,2 Nm |
+| RS485 | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+| 1-WIRE / I2C | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+
+Raccomandazioni di montaggio:
+- le spine **non devono essere scollegate sotto tensione**,
+- tutti i conduttori liberi devono essere protetti da cortocircuiti accidentali o danni,
+- una spina o un connettore danneggiati devono essere **sostituiti immediatamente**.
+
+Per collegare il dispositivo utilizzare cavi adatti alle condizioni di installazione.
+
+### Tipi di cavo e distanze consigliate:
+| Tipo di connettore | Tipo di cavo consigliato | Distanza consigliata |
+|------------|--------------------------|----------------------|
+| Connettore uscite MOSFET | YDY (NYM) + LgY (H07V-K) nel quadro elettrico | Nessuna limitazione, secondo il progetto |
+| Connettore ingressi | YDY (NYM) + (LgY (H07V-K) o doppino Cat5/6/7 / cavo per allarme) | Nessuna limitazione, secondo il progetto |
+| Connettore di alimentazione | LgY | fino a 5 m |
+| Connettore misura tensione | LgY / doppino Cat5/6/7 / cavo per allarme | fino a 5 m |
+| RS485 | Doppino Cat5/6/7 o cavo bus | fino a 50 m |
+| 1-WIRE | Doppino Cat5/6/7 o cavo per allarme | fino a 10 m |
+| I2C | Doppino Cat5/6/7 o cavo per allarme | fino a 2 m |
+
+Raccomandazioni per il cablaggio:
+- separare i cavi di segnale dai cavi 230V,
+- evitare di posare i cavi di segnale in parallelo ai cavi di potenza,
+- pianificare i percorsi dei cavi già in fase di progettazione dell'impianto,
+- utilizzare canaline o tubi separati per i diversi tipi di segnale
+
+:::info
+Un cablaggio errato può causare:
+- disturbi di trasmissione,
+- letture errate,
+- funzionamento instabile del controller.
+:::

@@ -1,0 +1,72 @@
+---
+sidebar_position: 4
+sidebar_label: Collegamento delle uscite
+title: Collegamento delle uscite
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Collegamento delle uscite
+
+Istruzioni per il collegamento di illuminazione, tapparelle, segnali di comando e altri carichi tramite le uscite
+a relè del controller.
+
+---
+## Uscite a relè
+
+Il controller SMARTBOB 0808R dispone di 8 uscite a relè su 4 morsettiere estraibili verdi a 5 poli.
+Le uscite sono suddivise in coppie di 2 relè.
+
+Parametri di un singolo relè:
+
+| Parametro | Valore |
+|----------|----------|
+| Tipo di uscita | Contatto pulito |
+| Tensione AC massima | 230V AC |
+| Tensione DC massima | 30V DC |
+| Corrente massima | 10A |
+| Tipo di contatto | NO oppure NO/NC |
+
+Ciò consente sia la commutazione standard dei carichi sia circuiti di comando più avanzati
+che richiedono un contatto in scambio, ad es. il comando delle tapparelle (con protezione contro l'attivazione
+simultanea di entrambe le direzioni del motore).
+
+---
+## Collegamento dei circuiti:
+
+### Configurazione per il comando dell'illuminazione
+Esempio di configurazione dell'illuminazione:
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-swiatlo-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-swiatlo-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+### Configurazione per il comando delle tapparelle
+Esempio di configurazione di una tapparella:
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-roleta-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-roleta-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Per realizzare l'interblocco della tapparella, inserire un ponticello tra le uscite COM e NC
+:::
+
+### Esempio di configurazione del segnale di comando di un cancello
+Esempio di configurazione del segnale di comando di un cancello:
+<a href={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-brama-en.webp?v=tpeykg')} target="_blank">
+<img src={useBaseUrl('/img/SM-MINI-0808R/schemat/wyjscia-brama-en.webp?v=tpeykg')} style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+:::tip
+Ogni uscita può funzionare in modo del tutto indipendente e comandare una tensione o un circuito diversi.
+Esempio di configurazione:
+- Relè 1 → Fase 1 — illuminazione
+- Relè 2 → Fase 2 — illuminazione
+- Relè 3 → Fase 3 — illuminazione
+- Relè 4 + Relè 5 → Comando tapparella su/giù
+- Relè 6 → Segnale di comando del cancello
+- Relè 7 → Elettrovalvola 24V AC
+- Relè 8 → Bobina del contattore 12V DC
+
+Grazie ai relè a contatto pulito è possibile comandare contemporaneamente:
+- circuiti 24/230V AC,
+- circuiti 5/12/24V DC,
+- segnali logici,
+- ingressi di altri controller e dispositivi di automazione.
+:::

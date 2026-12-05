@@ -1,0 +1,114 @@
+{
+  "version.label": {
+    "message": "Наступна",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Wprowadzenie": {
+    "message": "Вступ",
+    "description": "The label for category 'Wprowadzenie' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Wprowadzenie.link.generated-index.description": {
+    "message": "Вступ до SMARTBOB",
+    "description": "The generated-index page description for category 'Wprowadzenie' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Produkty": {
+    "message": "Продукти",
+    "description": "The label for category 'Produkty' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Produkty.link.generated-index.description": {
+    "message": "Документація для кожного контролера та розширювача",
+    "description": "The generated-index page description for category 'Produkty' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1616R": {
+    "message": "SM-LITE-1616R",
+    "description": "The label for category 'SM-LITE-1616R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1616R.link.generated-index.description": {
+    "message": "Знайомтеся: SM-LITE-1616R – центральний блок керування SMARTBOB для автоматизації будівель",
+    "description": "The generated-index page description for category 'SM-LITE-1616R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-PRO-3236D": {
+    "message": "SM-PRO-3236D",
+    "description": "The label for category 'SM-PRO-3236D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-PRO-3236D.link.generated-index.description": {
+    "message": "Знайомтеся: SM-PRO-3236D – флагманський 36-канальний контролер автоматизації SMARTBOB",
+    "description": "The generated-index page description for category 'SM-PRO-3236D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1624D": {
+    "message": "SM-LITE-1624D",
+    "description": "The label for category 'SM-LITE-1624D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1624D.link.generated-index.description": {
+    "message": "Знайомтеся: SM-LITE-1624D – 24-канальний контролер SMARTBOB DC/LED PWM",
+    "description": "The generated-index page description for category 'SM-LITE-1624D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-MINI-0808R": {
+    "message": "SM-MINI-0808R",
+    "description": "The label for category 'SM-MINI-0808R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-MINI-0808R.link.generated-index.description": {
+    "message": "Знайомтеся: SM-MINI-0808R – компактний 8-канальний контролер SMARTBOB",
+    "description": "The generated-index page description for category 'SM-MINI-0808R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-GATE-0202R": {
+    "message": "SM-GATE-0202R",
+    "description": "The label for category 'SM-GATE-0202R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-GATE-0202R.link.generated-index.description": {
+    "message": "Знайомтеся: SM-GATE-0202R – 2-канальний контролер SMARTBOB для воріт і хвірток",
+    "description": "The generated-index page description for category 'SM-GATE-0202R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-EXP-16IN": {
+    "message": "SM-EXP-16IN",
+    "description": "The label for category 'SM-EXP-16IN' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-EXP-16IN.link.generated-index.description": {
+    "message": "Знайомтеся: SM-EXP-16IN – 16-входовий розширювач I2C для контролерів SMARTBOB",
+    "description": "The generated-index page description for category 'SM-EXP-16IN' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platformy": {
+    "message": "Платформи",
+    "description": "The label for category 'Platformy' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platformy.link.generated-index.description": {
+    "message": "Ознайомтеся з платформами, які підтримує SMARTBOB, і виберіть ту, що підходить саме вам:",
+    "description": "The generated-index page description for category 'Platformy' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SUPLA": {
+    "message": "SUPLA",
+    "description": "The label for category 'SUPLA' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SUPLA.link.generated-index.description": {
+    "message": "SUPLA – проста польська платформа, яку підтримує багато виробників, без потреби в додатковому сервері",
+    "description": "The generated-index page description for category 'SUPLA' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.LOXONE": {
+    "message": "LOXONE",
+    "description": "The label for category 'LOXONE' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.LOXONE.link.generated-index.description": {
+    "message": "LOXONE – розвинена австрійська платформа преміум-класу з багатьма інтеграціями, потребує сервера та навчання",
+    "description": "The generated-index page description for category 'LOXONE' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.HOME ASSISTANT": {
+    "message": "HOME ASSISTANT",
+    "description": "The label for category 'HOME ASSISTANT' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.HOME ASSISTANT.link.generated-index.description": {
+    "message": "HOME ASSISTANT – найвідоміша у світі відкрита платформа, потребує сервера та вивчення системи",
+    "description": "The generated-index page description for category 'HOME ASSISTANT' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.AMPIO": {
+    "message": "AMPIO",
+    "description": "The label for category 'AMPIO' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.AMPIO.link.generated-index.description": {
+    "message": "AMPIO – польська платформа автоматизації будівель на основі шини CAN, потребує контролера AMPIO",
+    "description": "The generated-index page description for category 'AMPIO' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Instrukcje i linki": {
+    "message": "Інструкції та посилання",
+    "description": "The label for category 'Instrukcje i linki' in sidebar 'tutorialSidebar'"
+  }
+}

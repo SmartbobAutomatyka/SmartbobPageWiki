@@ -1,0 +1,97 @@
+---
+sidebar_position: 1
+sidebar_label: Scopri SUPLA
+title: Scopri SUPLA
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
+## La piattaforma SUPLA
+
+SUPLA è una piattaforma smart home POLACCA open source per il controllo, il monitoraggio e l'automazione dei dispositivi di un edificio tramite la rete locale e Internet. Riunisce in un unico ecosistema dispositivi di automazione degli edifici, energia, HVAC e sicurezza.
+
+SMARTBOB collabora con SUPLA come controller di attuatori indipendente e sistema di ingressi/uscite, consentendo di realizzare ampi impianti di automazione degli edifici basati su standard aperti.
+
+---
+
+## Come funziona la piattaforma SUPLA
+SUPLA di per sé non produce dispositivi finali. La piattaforma fornisce principalmente:
+- software e infrastruttura server,
+- app mobili,
+- documentazione e protocolli di comunicazione.
+
+:::info
+SUPLA è sempre gratuita per ogni utente!
+Chiunque può aggiungere al proprio account, senza alcun costo, sia dispositivi ufficiali sia dispositivi basati su codice aperto e progetti fai da te.
+La piattaforma è finanziata dalle quote versate dai produttori di dispositivi autorizzati, come SMARTBOB.
+Acquistando un prodotto SMARTBOB contribuisci allo sviluppo della piattaforma.
+:::
+
+:::warning
+Sui marketplace come ALLEGRO si trovano dispositivi di altre marche, ad es. SONOFF, riprogrammati per SUPLA.
+Tieni presente che in questo caso la garanzia del dispositivo decade e il dispositivo non ha superato i test previsti. Nonostante le buone intenzioni del venditore, possono verificarsi vari problemi.
+:::
+---
+
+## Dispositivi compatibili
+I dispositivi che funzionano con SUPLA rientrano in due categorie principali.
+
+### Partner e produttori certificati
+Il primo gruppo comprende i dispositivi forniti da partner e produttori autorizzati che collaborano con SUPLA:
+- supportati ufficialmente,
+- testati per la compatibilità,
+- pronti a funzionare con l'app SUPLA,
+- aggiornati regolarmente.
+
+L'elenco dei produttori è in continua crescita; il catalogo aggiornato dei dispositivi è disponibile qui:
+- [CATALOGO SUPLA](https://www.supla.org/pl/devices)
+
+I produttori di dispositivi SUPLA più noti oggi sono:
+- [ZAMEL](https://supla.zamel.com/)
+- [AURATON](https://auraton.pl/)
+- [HEATPOL](https://heatpol.pl/)
+
+### Dispositivi basati su codice open source
+
+Il secondo gruppo comprende i dispositivi realizzati o modificati dalla community e dagli integratori.
+
+Si tratta più spesso di:
+- progetti propri basati su ESP32 / ESP8266,
+- dispositivi di altri produttori riprogrammati per SUPLA,
+- dispositivi basati su firmware aperto,
+- soluzioni personalizzate degli integratori.
+
+Alcuni di essi utilizzano progetti di firmware universali come:
+[GUI Generic SUPLA](https://gui-generic-builder.supla.io/guide/kompilacja/builder-online)
+- la libreria SUPLA per ARDUINO,
+- implementazioni di firmware proprie,
+- progetti della community.
+
+---
+
+## A che punto è oggi SMARTBOB con SUPLA (aggiornato al 06.2025)
+- SMARTBOB dispone di un software dedicato per ogni controller, quindi l'utente non deve conoscere i dettagli della configurazione dell'ESP32.
+- Abbiamo firmato un accordo di partnership con la piattaforma SUPLA e sosteniamo attivamente lo sviluppo del suo ecosistema, anche attraverso la collaborazione e le quote di partnership.
+- Stiamo attualmente producendo e autorizzando il primo controller SMARTBOB, SM-MINI-0808R, per cui il marchio non è ancora presente nel catalogo ufficiale dei dispositivi SUPLA.
+
+---
+
+## Tutorial digitale SUPLA (Assistente 3D)
+
+I controller SMARTBOB offrono moltissime impostazioni – tapparelle, relè, canali LED (W, CCT, RGB, RGBW, RGB+CCT), ubicazioni, gruppi – ed è difficile descriverle tutte a parole in un manuale. Per questo abbiamo preparato un **tutorial 3D interattivo**: una scrivania virtuale con il controller, l'alimentatore da 24 V, il router, un portatile con SUPLA Cloud e uno smartphone con l'app SUPLA. Passo dopo passo: alimentazione, account, configurazione tramite l'app o tramite il server web (192.168.4.1), registrazione in SUPLA Cloud, controllo dei canali e un test al banco con strisce LED e pulsanti.
+
+Iniziamo con il modello più ricco di funzioni – **SM-LITE-1624D**. I tutorial per gli altri controller arriveranno presto.
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=it" target="_blank"><img src={useBaseUrl('/img/asystent-3d/samouczek-supla.webp')} alt="Tutorial SUPLA nell'Assistente 3D – controllo di un canale LED dall'app" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*Tutorial SUPLA nell'Assistente 3D – controllo di un canale LED dall'app*
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1624D&scn=supla&lang=it" target="_blank">Apri il tutorial SUPLA per SM-LITE-1624D</a>
+
+---
+
+### Manuale di configurazione
+Il manuale aggiornato per la configurazione dei controller SMARTBOB con SUPLA può essere scaricato qui:
+
+👉 <a href="https://smartbob.pl/wp-content/uploads/2026/06/INSTRUKCJA-SUPLA-BY-SMARTBOB.pdf" target="_blank">MANUALE SUPLA BY SMARTBOB</a>

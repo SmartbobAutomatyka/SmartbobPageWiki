@@ -1,0 +1,50 @@
+---
+sidebar_position: 5
+sidebar_label: Découvrir AMPIO
+title: Découvrir AMPIO
+---
+
+## La plateforme AMPIO
+
+AMPIO est une plateforme polonaise d’automatisation du bâtiment basée sur le bus CAN ainsi que sur ses propres contrôleurs et modules
+(p. ex. UCM, M-SERV). Le système est développé par un fabricant polonais et il est très répandu
+dans les installations résidentielles et tertiaires réalisées par des intégrateurs.
+
+# La plateforme permet notamment de piloter, superviser et automatiser :
+- l’éclairage
+- les volets roulants et stores
+- le chauffage et la climatisation
+- la ventilation
+- l’alarme et le contrôle d’accès
+- le multimédia et l’audio
+- le suivi de la consommation d’énergie
+
+:::tip
+AMPIO est une solution entièrement polonaise, avec un support technique et une documentation en polonais,
+ce qui facilite grandement le déploiement puis la maintenance.
+:::
+:::warning
+Exploiter tout le potentiel d’AMPIO nécessite un contrôleur système (p. ex. UCM) et des connaissances
+de base en configuration du bus CAN.
+:::
+
+---
+
+## SMARTBOB + AMPIO
+
+SMARTBOB s’intègre à AMPIO via le protocole **MQTT**. Le contrôleur SMARTBOB publie des messages et
+s’abonne aux topics correspondants sur le broker MQTT, de sorte que les états des entrées et sorties SMARTBOB peuvent être
+lus et pilotés en temps réel depuis le système AMPIO.
+
+Grâce à cette intégration, SMARTBOB peut servir de système d’entrées/sorties supplémentaire, indépendant du bus CAN,
+et étendre une installation AMPIO sans modules système supplémentaires du fabricant.
+
+### Logiciel SMARTBOBSOFT
+L’intégration avec AMPIO, tout comme celle avec LOXONE, repose sur le même logiciel dédié aux contrôleurs SMARTBOB,
+appelé **SMARTBOBSOFT**. Contrairement à l’intégration avec Home Assistant (basée sur ESPHome),
+SMARTBOBSOFT est le firmware propre à SMARTBOB, chargé directement dans le contrôleur.
+
+Les versions à jour du logiciel pour chaque modèle de contrôleur SMARTBOB sont disponibles dans le dépôt GitHub :
+
+**SMARTBOBSOFT — GitHub**
+https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT

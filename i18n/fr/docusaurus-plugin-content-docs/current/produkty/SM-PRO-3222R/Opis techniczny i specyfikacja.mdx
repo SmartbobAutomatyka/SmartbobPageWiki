@@ -1,0 +1,94 @@
+---
+sidebar_position: 1
+title: Description technique et spécifications
+sidebar_label: Description technique et spécifications
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Contrôleur SM-PRO-3222R
+
+32 entrées / 22 sorties relais
+
+---
+## Aspect du contrôleur
+
+<img src={useBaseUrl('/img/SM-PRO-3222R/render/wyglad.webp?v=mwwgzfb9')} alt="SM-PRO-3222R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3222R/render/wymiary-en.svg?v=mwwgzfb9')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Périphériques
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-PRO-3222R/render/peryferia-en.svg?v=mwwgzfb9')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Sorties** – Sorties du contrôleur.
+2. **Entrées** – Entrées 24 V.
+3. **Alimentation** – Alimentation du contrôleur.
+4. **Voies ADC** – Entrées analogiques.
+5. **RS485** – Bus RS485.
+6. **Port Ethernet (RJ45)** – LAN.
+7. **I2C / 1-Wire** – Connecteurs d'extension.
+8. **Connecteur USB-C** – Programmation et service.
+9. **Écran OLED** – Affichage de l'état.
+10. **Voyants LED** – LED d'état.
+
+---
+## Spécifications techniques
+
+| Paramètre | Valeur |
+|---|---|
+| Entrées | 32 |
+| Sorties | 22 × relais |
+| Type de sortie | AC / DC (libre de potentiel) |
+| Entrées analogiques | 2 (jusqu'à 24 V) |
+| Communication | LAN, Wi-Fi, RS485, CAN, 1-Wire, I2C |
+| Boîtier | 212 × 90 × 59 mm (avec connecteurs : 212 × 116 × 59 mm) |
+
+---
+## Paramètres d'alimentation
+
+| Paramètre | Valeur |
+|---|---|
+| Tension d'alimentation | 24 V DC |
+| Consommation de courant (max.) | 0,75 A (18 W) |
+| Câble d'alimentation | LgY 1 mm² |
+
+:::tip
+Plusieurs contrôleurs SMARTBOB d'une même installation peuvent partager une alimentation de capacité suffisante, mais une alimentation séparée est recommandée.
+:::
+
+---
+## Logiciel
+
+Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l'emballage, sur le boîtier ou dans la commande.
+
+- [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
+- [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
+- [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
+- [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+- MQTT
+- Systèmes basés sur l'ESP32
+
+La configuration dépend de la plateforme choisie.
+
+Première mise en service et configuration sur la plateforme choisie (SUPLA, Home Assistant, LOXONE, AMPIO) : [Plateformes – guides](/category/platformy)
+
+---
+## Utilisation en toute sécurité
+
+Avant l'installation, assurez-vous que les conducteurs sont hors tension. L'installation doit être réalisée uniquement par une personne qualifiée, conformément aux normes en vigueur. N'utilisez pas le contrôleur sans boîtier ou avec un boîtier endommagé. Ne dépassez pas les paramètres de fonctionnement – en particulier la charge des relais. Certaines plateformes nécessitent un serveur externe, un cloud ou un logiciel supplémentaire.
+
+---
+## Déclaration UE de conformité (CE)
+
+Le contrôleur satisfait aux exigences des directives de l'UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Télécharger la déclaration UE de conformité (PDF)</a>
+
+---
+## Et ensuite ?
+
+Les détails de raccordement et de configuration se trouvent sur les pages suivantes de la documentation : [Manuels et liens](/Instrukcje%20i%20linki/Linki%20i%20pliki).

@@ -1,0 +1,163 @@
+---
+sidebar_position: 1
+title: Description technique et spécifications
+sidebar_label: Description technique et spécifications
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Contrôleur SM-LITE-1624D
+
+Le SM-LITE-1624D est le contrôleur dédié à l'éclairage LED et aux charges DC : 24 sorties à transistor avec gradation PWM progressive (5–50 V DC) et 16 entrées pour boutons-poussoirs et capteurs – rubans LED, ventilateurs, électrovannes et entraînements DC dans un seul module.
+
+👉 <a href="https://smartbob.pl/produkt/sm-lite-1624d/" target="_blank">Acheter le contrôleur ici</a>
+
+---
+## Aspect du contrôleur
+
+<img src={useBaseUrl('/img/SM-LITE-1624D/render/wyglad.webp?v=mx7rosli')} alt="SM-LITE-1624D" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Le jumeau du SM-LITE-1616R – même boîtier, ESP32, LAN et Wi-Fi, mais avec des sorties N-MOSFET rapides jusqu'à 7 A à la place des relais. Scénarios lumineux et gradation progressive sans variateurs supplémentaires.
+
+Compatible avec Home Assistant, SUPLA, LOXONE, AMPIO et HOMEY.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/wymiary-en.svg?v=mx7rosli')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Caractéristiques principales
+
+- 16 entrées de commande 24 V (signal GND ou VCC) – boutons-poussoirs, interrupteurs, capteurs
+- 24 sorties N-MOSFET indépendantes 5–50 V DC avec PWM – LED, ventilateurs, moteurs, électrovannes
+- 2 voies ADC jusqu'à 24 V
+- Communication LAN ou Wi-Fi
+- RS485, I2C et 1-Wire
+- Écran OLED 0,96"
+- Alimentation 24 V DC
+
+Conçu pour le tableau électrique – commande centralisée des installations en courant continu : de l'éclairage LED à la ventilation, en passant par les entraînements et les électrovannes.
+
+---
+## Applications
+
+- Automatisation de maisons et d'appartements avec éclairage LED
+- De nombreux circuits LED et entraînements DC depuis un seul contrôleur
+- Gradation et scénarios lumineux (PWM)
+- Intégration de l'alarme via les détecteurs
+- Scénarios et programmations horaires
+- Électrovannes, ventilateurs et autres charges DC
+- Intégration domotique (SUPLA, Home Assistant, LOXONE, AMPIO, HOMEY)
+
+---
+## Périphériques
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-LITE-1624D/render/peryferia-en.svg?v=mx7rosli')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Sorties à transistor (MOSFET)** – Sorties N-MOSFET 5–50 V DC avec PWM – rubans LED, ventilateurs, électrovannes ; moins de la charge sur OUT.
+2. **Bornes GND des sorties** – Moins commun du groupe de sorties – masse de l'alimentation des charges DC.
+3. **Entrées de commande** – Entrées numériques 24 V – boutons-poussoirs, interrupteurs, capteurs.
+4. **Connecteur d'alimentation (24V DC)** – Alimentation principale du contrôleur.
+5. **Voies ADC** – Entrées analogiques – mesure de tension et capteurs analogiques (par ex. 0–10 V).
+6. **Interface RS485** – Communication Modbus RS485 avec des appareils externes.
+7. **Port Ethernet (RJ45)** – Connexion LAN.
+8. **Entrées universelles et interfaces d'extension** – Connecteurs I2C, 1-Wire et autres bus.
+9. **Connecteur USB-C** – Programmation, configuration et service.
+10. **Bouton de configuration** – Bouton de service pour la configuration et le reset.
+11. **Écran OLED** – Affichage de l'état, visible à travers le boîtier.
+12. **Voyants LED** – LED d'état des entrées, des sorties et du fonctionnement – visibles à travers le boîtier.
+
+---
+## Spécifications techniques
+
+| Paramètre | Valeur |
+|---|---|
+| Module | ESP32 |
+| Entrées numériques | 16 + 2 spéciales |
+| Tension d'entrée | 24V DC, 3 mA par voie |
+| Sorties à transistor | 24 × N-MOSFET |
+| Tension de sortie | 5–50V DC |
+| Courant de sortie max. | 5A (PWM) / 7A (0/1) |
+| Entrées analogiques | 2x ADC jusqu'à 24V |
+| Interfaces externes | RS485, I2C, 1-Wire |
+| Communication | Ethernet 10/100Mbit, Wi-Fi, USB-C |
+| Largeur de montage | 12 modules DIN |
+| Boîtier | 212 × 90 × 59 mm (avec connecteurs : 212 × 115 × 59 mm) |
+| Indice de protection | IP20 |
+| Matériau du boîtier | ABS UL-94-HB classe V0 |
+| Montage | Rail DIN 35 mm ou pattes de fixation murale |
+| Température de fonctionnement | -10°C – 55°C |
+| Humidité de fonctionnement | 5% – 95% sans condensation |
+| Poids | 400 g |
+
+---
+## Paramètres d'alimentation
+
+| Paramètre | Valeur |
+|---|---|
+| Tension d'alimentation nominale | 24V DC |
+| Plage de tension d'alimentation | 22V – 26V DC |
+| Puissance consommée (max.) | 2,4 W (0,1 A) |
+
+:::tip
+Plusieurs contrôleurs SMARTBOB d'une même installation peuvent partager une alimentation de capacité suffisante, mais une alimentation séparée est recommandée.
+:::
+
+:::tip
+Alimentez les charges (rubans LED, ventilateurs, électrovannes) à partir d'une alimentation séparée adaptée à leur tension et à leur puissance – et non à partir de l'alimentation du contrôleur.
+:::
+
+---
+## Paramètres des sorties à transistor
+
+| Paramètre | Valeur |
+|---|---|
+| Type de sortie | N-MOSFET – commutation côté bas (GND) |
+| Tension de la charge | 5–50V DC |
+| Commande | Marche / arrêt (0/1) ou PWM (gradation) |
+| Courant de sortie max. – PWM | 5A |
+| Courant de sortie max. – 0/1 | 7A |
+| Courant total max. | 50A (somme de toutes les sorties) |
+| Conducteurs de retour GND | au moins 1 conducteur par tranche de 6A de courant de charge |
+
+---
+## Communication
+
+| Interface | Description |
+|---|---|
+| LAN | IEEE 802.3 10BASE-T / 100BASE-TX |
+| Wi-Fi | 802.11 b/g/n (2,4 GHz) |
+| USB-C | Programmation et service |
+
+---
+## Logiciel
+
+Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l'emballage, sur le boîtier ou dans la commande.
+
+- [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
+- [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
+- [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
+- [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+- MQTT
+- Systèmes basés sur l'ESP32
+
+La configuration dépend de la plateforme choisie.
+
+Première mise en service et configuration sur la plateforme choisie (SUPLA, Home Assistant, LOXONE, AMPIO) : [Première mise en service](/produkty/SM-LITE-1624D/Pierwsze%20uruchomienie)
+
+---
+## Utilisation en toute sécurité
+
+Avant l'installation, assurez-vous que les conducteurs sont hors tension. L'installation doit être réalisée uniquement par une personne qualifiée, conformément aux normes en vigueur. N'utilisez pas le contrôleur sans boîtier ou avec un boîtier endommagé. Ne dépassez pas les paramètres de fonctionnement – en particulier la charge des relais. Certaines plateformes nécessitent un serveur externe, un cloud ou un logiciel supplémentaire.
+
+---
+## Déclaration UE de conformité (CE)
+
+Le contrôleur satisfait aux exigences des directives de l'UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Télécharger la déclaration UE de conformité (PDF)</a>
+
+---
+## Et ensuite ?
+
+Les détails de raccordement et de configuration se trouvent sur les pages suivantes de la documentation : [Manuels et liens](/Instrukcje%20i%20linki/Linki%20i%20pliki).

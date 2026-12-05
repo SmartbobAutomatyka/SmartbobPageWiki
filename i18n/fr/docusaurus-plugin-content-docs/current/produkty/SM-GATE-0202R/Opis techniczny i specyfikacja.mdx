@@ -1,0 +1,124 @@
+---
+sidebar_position: 1
+title: Description technique et spécifications
+sidebar_label: Description technique et spécifications
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Contrôleur SM-GATE-0202R
+
+Le SM-GATE-0202R est un petit contrôleur pour portails et portillons : 2 relais de 10 A, 2 entrées entièrement isolées et un récepteur optionnel de télécommandes MOBILUS 868 MHz – en 4 modules DIN.
+
+👉 <a href="https://smartbob.pl/produkt/sm-gate-0202r-z-opcja-radio-mobilus/" target="_blank">Acheter le contrôleur ici</a>
+
+---
+## Aspect du contrôleur
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/wyglad.webp?v=mwwgzg5z')} alt="SM-GATE-0202R" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Alimentez-le en 24 V AC ou DC, y compris depuis l'alimentation de la motorisation du portail ; les entrées isolées lisent en toute sécurité les fins de course, les photocellules et l'état du portail.
+
+Ouvrez le portail depuis l'application, la télécommande ou automatiquement – le contrôleur fonctionne de manière autonome ou au sein d'une installation SMARTBOB plus importante.
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-GATE-0202R/render/wymiary-en.svg?v=mwwgzg5z')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Caractéristiques principales
+
+- 2 entrées AC/DC entièrement isolées (optocoupleurs) – par ex. signal de la motorisation du portail, fins de course, photocellules
+- 2 voies ADC jusqu'à 24 V
+- 2 relais indépendants de 10 A, contacts libres de potentiel – par ex. signal d'ouverture du portail
+- Communication LAN ou Wi-Fi
+- Écran OLED 0,96"
+- Module radio MOBILUS 868 MHz optionnel – télécommandes de portail
+- Alimentation 24 V AC/DC (polarité indifférente)
+
+Pour un tableau électrique ou un coffret près du portail – commande un portail, un portillon ou un autre circuit de manière autonome ou en extension de l'installation.
+
+---
+## Applications
+
+- Portails d'entrée, portillons et portes de garage
+- Télécommandes MOBILUS 868 MHz (version avec module radio)
+- Petits points de commande autonomes dans une installation plus importante
+- Fins de course, contacts reed et photocellules pour l'alarme et l'automatisme
+- Scénarios et programmations horaires
+- Intégration domotique (SUPLA, Home Assistant, LOXONE)
+
+---
+## Périphériques
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-GATE-0202R/render/peryferia-en.svg?v=mwwgzg5z')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Sorties relais** – Sorties relais pour la commande de l'éclairage, des volets, des appareils et des circuits AC/DC.
+2. **Entrées AC/DC (isolées)** – Deux entrées isolées – signal AC ou DC provenant de la motorisation du portail, des fins de course ou des photocellules.
+3. **Connecteur d'alimentation (24 V AC/DC)** – Alimentation 24 V AC ou DC – polarité indifférente (pont redresseur).
+4. **Voies ADC** – Entrées analogiques – mesure de tension et capteurs analogiques (par ex. 0–10 V).
+5. **Interface RS485** – Communication Modbus RS485 avec des appareils externes.
+6. **Port Ethernet (RJ45)** – Connexion LAN.
+7. **Entrées universelles et interfaces d'extension** – Connecteurs I2C, 1-Wire et autres bus.
+8. **Connecteur USB-C** – Programmation, configuration et service.
+9. **Module radio MOBILUS 868 MHz** – Récepteur optionnel pour télécommandes de portail MOBILUS.
+10. **Écran OLED** – Affichage de l'état, visible à travers le boîtier.
+11. **Voyants LED** – LED d'état des entrées, des sorties et du fonctionnement – visibles à travers le boîtier.
+
+---
+## Spécifications techniques
+
+| Paramètre | Valeur |
+|---|---|
+| Entrées | 2 (AC/DC, isolées) |
+| Sorties | 2 × relais 10 A |
+| Type de sortie | AC / DC (libre de potentiel) |
+| Entrées analogiques | 2 (jusqu'à 24 V) |
+| Communication | LAN, Wi-Fi, RS485, 1-Wire, I2C ×2 (radio 868 MHz en option) |
+| Boîtier | 70 × 91 × 59 mm (avec connecteurs : 70 × 115 × 59 mm) |
+
+---
+## Paramètres d'alimentation
+
+| Paramètre | Valeur |
+|---|---|
+| Tension d'alimentation | 24 V AC/DC (20–30 V) |
+| Consommation de courant (max.) | 0,15 A (3,6 W) |
+| Câble d'alimentation | LgY 1 mm² |
+
+:::tip
+Plusieurs contrôleurs SMARTBOB d'une même installation peuvent partager une alimentation de capacité suffisante, mais une alimentation séparée est recommandée.
+:::
+
+---
+## Logiciel
+
+Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l'emballage, sur le boîtier ou dans la commande.
+
+- [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
+- [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
+- [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
+- [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+- MQTT
+- Systèmes basés sur l'ESP32
+
+La configuration dépend de la plateforme choisie.
+
+Première mise en service et configuration sur la plateforme choisie (SUPLA, Home Assistant, LOXONE, AMPIO) : [Première mise en service](/produkty/SM-GATE-0202R/Pierwsze%20uruchomienie)
+
+---
+## Utilisation en toute sécurité
+
+Avant l'installation, assurez-vous que les conducteurs sont hors tension. L'installation doit être réalisée uniquement par une personne qualifiée, conformément aux normes en vigueur. N'utilisez pas le contrôleur sans boîtier ou avec un boîtier endommagé. Ne dépassez pas les paramètres de fonctionnement – en particulier la charge des relais. Certaines plateformes nécessitent un serveur externe, un cloud ou un logiciel supplémentaire.
+
+---
+## Déclaration UE de conformité (CE)
+
+Le contrôleur satisfait aux exigences des directives de l'UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Télécharger la déclaration UE de conformité (PDF)</a>
+
+---
+## Et ensuite ?
+
+Les détails de raccordement et de configuration se trouvent sur les pages suivantes de la documentation : [Manuels et liens](/Instrukcje%20i%20linki/Linki%20i%20pliki).

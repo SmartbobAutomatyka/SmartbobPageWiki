@@ -1,0 +1,64 @@
+---
+sidebar_position: 2
+sidebar_label: Che cos'è SMARTBOB
+title: Che cos'è SMARTBOB
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+
+## Che cos'è SMARTBOB?
+
+SMARTBOB è un sistema aperto di automazione degli edifici e smart home prodotto in Polonia, progettato per i moderni impianti cablati e per l'integrazione con le più diffuse piattaforme di automazione. SMARTBOB è nato come progetto fai da te sviluppato da appassionati di automazione ed elettronica e con il tempo è diventato un sistema commerciale a tutti gli effetti.
+
+---
+
+## Come funziona?
+
+SMARTBOB è uno degli elementi di un sistema completo di automazione degli edifici. I controller fungono da attuatori e moduli di ingressi/uscite responsabili del controllo fisico dei dispositivi nell'edificio – ad es. illuminazione, tapparelle, cancelli o riscaldamento.
+
+Il sistema è progettato per funzionare con diverse piattaforme di automazione e per non vincolare l'utente a un unico ecosistema.
+
+SMARTBOB può funzionare, tra l'altro, con:
+- SUPLA
+- Home Assistant (ESPHome)
+- LOXONE
+- AMPIO
+- MQTT
+- sistemi basati su ESP32
+
+<div style={{display: 'flex', gap: '20px', alignItems: 'center'}}>
+
+  <a href="https://smartbobautomatyka.github.io/SmartbobPageWiki/img/OGOLNE/GRAFIKA-WYKRES.webp" target="_blank">
+    <img src="https://smartbobautomatyka.github.io/SmartbobPageWiki/img/OGOLNE/GRAFIKA-WYKRES.webp" style={{
+      width: '400px',
+      height: '400px',
+      objectFit: 'cover',
+      cursor: 'pointer'
+    }} />
+  </a>
+
+</div>
+
+Le funzionalità finali dipendono dalla piattaforma principale scelta e dalla configurazione dell'automazione. Indipendentemente dal sistema utilizzato, il principio di base resta lo stesso: SMARTBOB controlla fisicamente i dispositivi e fornisce un'interfaccia per l'ulteriore automazione.
+
+Ciò significa che puoi avviare l'impianto prima di scegliere la piattaforma smart home definitiva. Puoi prima realizzare il cablaggio e montare i controller SMARTBOB, e decidere solo in seguito quale sistema di automazione utilizzare.
+
+---
+
+{/* modele */}
+## Modelli e confronto
+
+La gamma SMARTBOB comprende tre serie: **MINI** e **GATE** per compiti più piccoli, **LITE** come controller principale della casa e **PRO** per grandi impianti. Le versioni **R** hanno uscite a relè (a potenziale libero, 230 V AC o DC), le versioni **D** hanno uscite a transistor MOSFET da 24 V con PWM per strisce LED e relè a 24 V. Tutti si montano su guida TH35 nel quadro elettrico e l'espansione SM-EXP-16IN aggiunge ulteriori ingressi.
+
+| Modello | Ingressi | Uscite | Comunicazione | Larghezza | Impiego |
+|---|---|---|---|---|---|
+| <a href={useBaseUrl('/category/sm-gate-0202r')}>**SM-GATE-0202R**</a> | 2 (AC/DC, isolati) | 2 × relè 10 A | LAN, Wi-Fi, RS485, 1-Wire, I2C (radio 868 MHz) | 4 moduli DIN | cancello, cancelletto pedonale |
+| <a href={useBaseUrl('/category/sm-mini-0808r')}>**SM-MINI-0808R**</a> | 8 | 8 × relè 10 A | LAN, Wi-Fi, 1-Wire, I2C | 7 moduli DIN | appartamento, garage, ampliamento |
+| <a href={useBaseUrl('/category/sm-lite-1616r')}>**SM-LITE-1616R**</a> | 16 | 16 × relè 10 A | LAN, Wi-Fi, RS485, CAN, 1-Wire, I2C | 12 moduli DIN | casa – illuminazione, tapparelle, cancello |
+| <a href={useBaseUrl('/category/sm-lite-1624d')}>**SM-LITE-1624D**</a> | 16 | 24 × MOSFET (PWM) | LAN, Wi-Fi, RS485, 1-Wire, I2C | 12 moduli DIN | strisce LED, relè 24 V |
+| <a href={useBaseUrl('/category/sm-pro-3236d')}>**SM-PRO-3236D**</a> | 32 | 36 × MOSFET (PWM) | LAN, Wi-Fi, RS485, 1-Wire, I2C | 12 moduli DIN | grandi impianti LED |
+| <a href={useBaseUrl('/produkty/SM-PRO-3222R/Opis techniczny i specyfikacja')}>**SM-PRO-3222R**</a> | 32 | 22 × relè 10 A | LAN, Wi-Fi, RS485, CAN, 1-Wire, I2C | 12 moduli DIN | grandi impianti (dal 2027) |
+| <a href={useBaseUrl('/category/sm-exp-16in')}>**SM-EXP-16IN**</a> | 16 | — | I2C | 4 moduli DIN | ingressi aggiuntivi |
+
+Un confronto completo, compresi alimentazione e ingressi analogici, è disponibile nell'[assistente tecnico 3D (pulsante “Confronta modelli”)](https://smartbobautomatyka.github.io/SmartBob3D/#lang=it).

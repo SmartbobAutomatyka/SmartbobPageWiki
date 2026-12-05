@@ -1,0 +1,114 @@
+{
+  "version.label": {
+    "message": "Suivant",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Wprowadzenie": {
+    "message": "Introduction",
+    "description": "The label for category 'Wprowadzenie' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Wprowadzenie.link.generated-index.description": {
+    "message": "Introduction à SMARTBOB",
+    "description": "The generated-index page description for category 'Wprowadzenie' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Produkty": {
+    "message": "Produits",
+    "description": "The label for category 'Produkty' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Produkty.link.generated-index.description": {
+    "message": "Documentation de chaque contrôleur et module d'extension",
+    "description": "The generated-index page description for category 'Produkty' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1616R": {
+    "message": "SM-LITE-1616R",
+    "description": "The label for category 'SM-LITE-1616R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1616R.link.generated-index.description": {
+    "message": "Découvrez le SM-LITE-1616R – l'unité centrale SMARTBOB pour l'automatisation du bâtiment",
+    "description": "The generated-index page description for category 'SM-LITE-1616R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-PRO-3236D": {
+    "message": "SM-PRO-3236D",
+    "description": "The label for category 'SM-PRO-3236D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-PRO-3236D.link.generated-index.description": {
+    "message": "Découvrez le SM-PRO-3236D – le contrôleur d'automatisation SMARTBOB phare à 36 canaux",
+    "description": "The generated-index page description for category 'SM-PRO-3236D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1624D": {
+    "message": "SM-LITE-1624D",
+    "description": "The label for category 'SM-LITE-1624D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-LITE-1624D.link.generated-index.description": {
+    "message": "Découvrez le SM-LITE-1624D – un contrôleur SMARTBOB DC/LED PWM à 24 canaux",
+    "description": "The generated-index page description for category 'SM-LITE-1624D' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-MINI-0808R": {
+    "message": "SM-MINI-0808R",
+    "description": "The label for category 'SM-MINI-0808R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-MINI-0808R.link.generated-index.description": {
+    "message": "Découvrez le SM-MINI-0808R – un contrôleur SMARTBOB compact à 8 canaux",
+    "description": "The generated-index page description for category 'SM-MINI-0808R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-GATE-0202R": {
+    "message": "SM-GATE-0202R",
+    "description": "The label for category 'SM-GATE-0202R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-GATE-0202R.link.generated-index.description": {
+    "message": "Découvrez le SM-GATE-0202R – un contrôleur SMARTBOB à 2 canaux pour portails et portillons",
+    "description": "The generated-index page description for category 'SM-GATE-0202R' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-EXP-16IN": {
+    "message": "SM-EXP-16IN",
+    "description": "The label for category 'SM-EXP-16IN' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SM-EXP-16IN.link.generated-index.description": {
+    "message": "Découvrez le SM-EXP-16IN – un module d'extension I2C à 16 entrées pour les contrôleurs SMARTBOB",
+    "description": "The generated-index page description for category 'SM-EXP-16IN' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platformy": {
+    "message": "Plateformes",
+    "description": "The label for category 'Platformy' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Platformy.link.generated-index.description": {
+    "message": "Découvrez les plateformes prises en charge par SMARTBOB et choisissez celle qui vous convient :",
+    "description": "The generated-index page description for category 'Platformy' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SUPLA": {
+    "message": "SUPLA",
+    "description": "The label for category 'SUPLA' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.SUPLA.link.generated-index.description": {
+    "message": "SUPLA – une plateforme polonaise simple, prise en charge par de nombreux fabricants, sans serveur supplémentaire",
+    "description": "The generated-index page description for category 'SUPLA' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.LOXONE": {
+    "message": "LOXONE",
+    "description": "The label for category 'LOXONE' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.LOXONE.link.generated-index.description": {
+    "message": "LOXONE – plateforme premium autrichienne avancée, riche en intégrations, nécessite un serveur et une formation",
+    "description": "The generated-index page description for category 'LOXONE' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.HOME ASSISTANT": {
+    "message": "HOME ASSISTANT",
+    "description": "The label for category 'HOME ASSISTANT' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.HOME ASSISTANT.link.generated-index.description": {
+    "message": "HOME ASSISTANT – la plateforme ouverte la plus connue au monde, nécessite un serveur et l'apprentissage du système",
+    "description": "The generated-index page description for category 'HOME ASSISTANT' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.AMPIO": {
+    "message": "AMPIO",
+    "description": "The label for category 'AMPIO' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.AMPIO.link.generated-index.description": {
+    "message": "AMPIO – plateforme polonaise d'automatisation du bâtiment basée sur le bus CAN, nécessite un contrôleur AMPIO",
+    "description": "The generated-index page description for category 'AMPIO' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Instrukcje i linki": {
+    "message": "Manuels et liens",
+    "description": "The label for category 'Instrukcje i linki' in sidebar 'tutorialSidebar'"
+  }
+}

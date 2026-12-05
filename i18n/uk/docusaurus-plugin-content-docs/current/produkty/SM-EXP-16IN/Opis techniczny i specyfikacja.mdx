@@ -1,0 +1,75 @@
+---
+sidebar_position: 1
+title: Технічний опис і специфікація
+sidebar_label: Технічний опис і специфікація
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Контролер SM-EXP-16IN
+
+Розширювач на 16 входів 24 В (I2C) для контролерів SMARTBOB
+
+---
+## Зовнішній вигляд контролера
+
+<img src={useBaseUrl('/img/SM-EXP-16IN/render/wyglad.webp?v=mwwgzmya')} alt="SM-EXP-16IN" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-EXP-16IN/render/wymiary-en.svg?v=mwwgzmya')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Периферія
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-EXP-16IN/render/peryferia-en.svg?v=mwwgzmya')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Виходи** — виходи контролера.
+2. **Входи** — входи 24 В.
+3. **Живлення** — живлення контролера.
+4. **Канали АЦП** — аналогові входи.
+5. **RS485** — шина RS485.
+6. **Порт Ethernet (RJ45)** — LAN.
+7. **I2C / 1-Wire** — роз'єми розширення.
+8. **Роз'єм USB-C** — програмування та сервіс.
+9. **OLED-дисплей** — відображення стану.
+10. **LED-індикатори** — світлодіоди стану.
+
+---
+## Технічна специфікація
+
+| Параметр | Значення |
+|---|---|
+
+---
+## Програмне забезпечення
+
+Контролер SMARTBOB — універсальна платформа; встановлене програмне забезпечення вказано на упаковці, на корпусі або в замовленні.
+
+- [SUPLA](/platformy/SUPLA/Poznaj%20SUPLA)
+- [Home Assistant (ESPHome)](/platformy/HOME%20ASSISTANT/Poznaj%20HOME%20ASSISTANT)
+- [LOXONE](/platformy/LOXONE/Poznaj%20LOXONE)
+- [AMPIO](/platformy/AMPIO/Poznaj%20AMPIO)
+- MQTT
+- Системи на базі ESP32
+
+Конфігурація залежить від обраної платформи.
+
+Перший запуск і конфігурація на обраній платформі (SUPLA, Home Assistant, LOXONE, AMPIO): [Платформи — інструкції](/category/platformy)
+
+---
+## Безпечне використання
+
+Перед монтажем переконайтеся, що проводи знеструмлені. Монтаж має виконувати лише кваліфікована особа відповідно до чинних норм. Не використовуйте контролер без корпусу або з пошкодженим корпусом. Не перевищуйте робочих параметрів — особливо навантаження реле. Деякі платформи потребують зовнішнього сервера, хмари або додаткового програмного забезпечення.
+
+---
+## Декларація відповідності ЄС (CE)
+
+Контролер відповідає вимогам директив ЄС. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Завантажити декларацію відповідності ЄС (PDF)</a>
+
+---
+## Що далі?
+
+Подробиці підключення та конфігурації наведено на наступних сторінках документації: [Інструкції та посилання](/Instrukcje%20i%20linki/Linki%20i%20pliki).
