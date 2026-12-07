@@ -1,0 +1,69 @@
+---
+sidebar_position: 3
+---
+
+# Serveur Home Assistant
+
+Home Assistant fonctionne sur **votre propre serveur à la maison** – un petit ordinateur relié au routeur. C’est lui qui stocke la configuration,
+exécute les automatisations et communique avec les contrôleurs SMARTBOB via ESPHome. Tout fonctionne **en local** – même sans Internet.
+
+---
+
+## Quel serveur choisir
+
+| Serveur | Pour qui | Remarques |
+|---|---|---|
+| **Home Assistant Green** | Le démarrage le plus simple | Appareil prêt à l’emploi des créateurs de Home Assistant : système préinstallé, il suffit de brancher le LAN et l’alimentation. Silencieux, faible consommation. |
+| **Home Assistant Yellow** | Intégration, évolutivité | Carte avec module Raspberry Pi CM, radio Zigbee / Thread intégrée, disque NVMe. |
+| **Raspberry Pi 4 / 5** | Bricoleurs | Home Assistant OS sur carte SD ou (mieux) sur disque SSD. Nécessite une bonne alimentation et un boîtier avec refroidissement. |
+| **Mini-PC** (p. ex. Dell Wyse 5070, Intel NUC, clients légers d’occasion) | Installations plus grandes | Home Assistant OS sur disque SSD – rapide, silencieux, souvent moins cher qu’un Raspberry Pi avec ses accessoires. Bon choix avec de nombreux contrôleurs et caméras. |
+| **Machine virtuelle** (Proxmox, VirtualBox, Hyper-V) | Si vous avez déjà un serveur | Home Assistant OS en VM. Pensez aux sauvegardes de l’hôte. |
+
+:::tip Nous recommandons Home Assistant OS
+Choisissez l’installation **Home Assistant OS** (système avec modules complémentaires). Seule celle-ci dispose de la **boutique des modules complémentaires**, et donc d’**ESPHome Device Builder**,
+avec lequel vous flashez les programmes sur les contrôleurs SMARTBOB. Les installations « Container » / « Core » n’ont pas de modules complémentaires – ESPHome doit alors être lancé séparément.
+:::
+
+---
+
+## Installation
+
+- **Home Assistant Green** – le système est déjà installé. Branchez le câble LAN du routeur et l’alimentation.
+- **Raspberry Pi / mini-PC / VM** – téléchargez l’image **Home Assistant OS** sur [home-assistant.io/installation](https://www.home-assistant.io/installation/)
+  et écrivez-la sur la carte SD / le disque (p. ex. avec Raspberry Pi Imager ou balenaEtcher) ; pour une VM, importez l’image disque prête à l’emploi.
+
+**Raccordez toujours le serveur par câble LAN** au routeur – le réseau filaire est plus stable que le Wi-Fi, et les contrôleurs SMARTBOB fonctionnent aussi au mieux en LAN.
+
+## Premier démarrage
+
+1. Allumez le serveur et patientez quelques minutes (le premier démarrage télécharge des mises à jour).
+2. Sur un ordinateur portable du même réseau, ouvrez `http://homeassistant.local:8123` (ou `http://<adresse-IP-du-serveur>:8123`).
+3. Créez le **compte administrateur**, indiquez le nom de la maison, la localisation et le fuseau horaire.
+4. Home Assistant propose de lui-même les appareils trouvés sur le réseau – vous pouvez les ajouter tout de suite ou plus tard.
+5. Vous voyez un **Aperçu** vide – les appareils y apparaîtront une fois ajoutés.
+
+:::tip Adresse fixe
+Configurez dans le routeur une **adresse IP fixe (réservation DHCP)** pour le serveur Home Assistant. Cela facilite l’accès et la configuration de l’application.
+:::
+
+## Modules complémentaires nécessaires pour SMARTBOB
+
+- **ESPHome Device Builder** – compilation et flashage des programmes sur les contrôleurs (voir [ESPHome](./ESPHome.mdx)).
+- En option : **File editor** ou **Studio Code Server** – édition confortable des fichiers de configuration.
+
+Les modules complémentaires s’installent dans **Paramètres → Modules complémentaires → Boutique des modules complémentaires**. Activez **Afficher dans la barre latérale** pour les avoir à portée de main.
+
+## Application mobile
+
+Installez l’application **Home Assistant** (Google Play / App Store). Sur le réseau domestique, elle trouve le serveur toute seule – connectez-vous avec le même compte.
+Accès depuis l’extérieur : **Home Assistant Cloud (Nabu Casa)** – le plus simple et sécurisé, ou votre propre solution (VPN, p. ex. WireGuard / Tailscale).
+
+:::warning
+N’exposez pas le serveur Home Assistant directement sur Internet (redirection du port 8123 sans protection). Utilisez Nabu Casa ou un VPN.
+:::
+
+## Sauvegardes et mises à jour
+
+- **Paramètres → Système → Sauvegardes** – faites des sauvegardes régulièrement (idéalement automatiques) et conservez-les aussi en dehors du serveur.
+- Les mises à jour de Home Assistant et des modules complémentaires apparaissent dans les **Paramètres** – avant une mise à jour majeure, faites une sauvegarde.
+- Les programmes des contrôleurs se mettent à jour dans ESPHome Device Builder **sans fil (OTA)** – la configuration YAML fait partie de la sauvegarde.

@@ -1,54 +1,83 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
 sidebar_label: Scopri HOME ASSISTANT
 title: Scopri HOME ASSISTANT
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+:::tip[Il modo più rapido per conoscere Home Assistant è il tutorial 3D]
+Prima di leggere, avvia il **tutorial digitale Home Assistant nell’Assistente 3D**. Sul tavolo virtuale trovi un controller SMARTBOB, un alimentatore 24 V, un router, un **server Home Assistant**, un portatile con ESPHome Device Builder e uno smartphone con l’app Home Assistant. In 12 passi percorri l’intera prima messa in servizio: dal test del programma di fabbrica, al modello YAML e al primo caricamento via cavo USB-C, fino al comando delle lampade e agli aggiornamenti senza cavo (OTA).
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=it" target="_blank">**Avvia il tutorial Home Assistant (SM-LITE-1616R)**</a>
+
+Il tutorial funziona con ogni controller – scegli il modello dall’elenco in alto nell’Assistente oppure facendo clic su un controller sulla parete del garage.
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=it" target="_blank"><img src={useBaseUrl('/img/asystent-3d/ha/samouczek-ha.webp')} alt="Tutorial Home Assistant nell’Assistente 3D – plancia Panoramica e lampada sul tavolo" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*Tutorial Home Assistant nell’Assistente 3D – commuti RELAY-01 nella plancia e la lampada sul tavolo si accende*
+
 ---
 
 ## La piattaforma HOME ASSISTANT
 
 Home Assistant è una delle piattaforme open source di domotica più diffuse al mondo.
-Integra migliaia di dispositivi di produttori diversi in un unico sistema di gestione centralizzato.
+Permette di integrare migliaia di dispositivi di produttori diversi in un unico sistema di gestione centralizzato.
 
-# La piattaforma consente di controllare, monitorare e automatizzare, tra l'altro:
-- Illuminazione
-- Tapparelle e persiane
-- Riscaldamento
-- Climatizzazione
-- Ventilazione
-- Allarmi
-- Videosorveglianza
-- Dispositivi IoT
-- Impianti fotovoltaici
-- Accumulo di energia
+La piattaforma consente di comandare, monitorare e automatizzare, tra l’altro:
+- illuminazione, tapparelle e veneziane,
+- riscaldamento, climatizzazione e ventilazione,
+- allarmi e videosorveglianza,
+- dispositivi IoT,
+- impianti fotovoltaici e sistemi di accumulo.
 
-SMARTBOB collabora con Home Assistant come controller di attuatori, sistema di ingressi/uscite o modulo di integrazione,
+SMARTBOB collabora con Home Assistant come controller attuatore, sistema di ingressi e uscite o modulo di integrazione,
 consentendo di realizzare impianti smart home avanzati basati su diversi protocolli e standard aperti.
 
 :::tip
-Uno dei maggiori vantaggi di Home Assistant è la possibilità di combinare dispositivi di molti produttori
-in un unico sistema di automazione. La maggior parte delle funzioni di Home Assistant viene eseguita localmente,
-quindi le automazioni non dipendono da servizi cloud.
+Uno dei maggiori vantaggi di Home Assistant è la possibilità di unire dispositivi di molti produttori
+in un unico sistema domotico comune. La maggior parte delle funzioni di Home Assistant gira in locale,
+quindi le automazioni non dipendono dai servizi cloud.
 :::
 :::warning
-Home Assistant richiede la conoscenza di diverse tecniche di programmazione e può risultare troppo impegnativo per un principiante.
+Home Assistant richiede un proprio server e un periodo di apprendimento (YAML, integrazioni, automazioni) – per un utente
+alle prime armi può risultare più impegnativo di, ad esempio, SUPLA. Il tutorial 3D e le pagine seguenti ti guidano passo dopo passo nell’avvio.
 :::
+
+---
+
+## Com’è composto l’impianto
+
+| Elemento | A cosa serve |
+|---|---|
+| **Server Home Assistant** (ad es. Home Assistant Green, Raspberry Pi, mini-PC) | Il cuore del sistema: plancia nel browser, integrazioni, automazioni, cronologia. Sta in casa vicino al router – funziona in locale. |
+| **ESPHome Device Builder** (componente aggiuntivo di Home Assistant) | Editor di file YAML: trasforma la configurazione del controller in un programma (firmware) e lo carica – la prima volta via cavo USB-C, poi senza cavo (OTA). |
+| **Controller SMARTBOB** con programma ESPHome | Esegue i comandi: relè / uscite LED, ingressi da pulsanti e sensori, misure. Si collega a Home Assistant tramite l’**API ESPHome** cifrata. |
+| **App Home Assistant** (Android / iOS) | Comando dallo smartphone – in casa e (dopo aver configurato l’accesso remoto) anche fuori casa. |
+
+---
 
 ## SMARTBOB + Home Assistant
 
-SMARTBOB è stato progettato per un'integrazione semplice con Home Assistant.
-L'integrazione utilizza il progetto **ESPHome**, supportato nativamente da Home Assistant.
-Abbiamo preparato modelli di configurazione ESPHome pronti all'uso per i controller SMARTBOB,
-così l'avvio di un dispositivo è rapido e non richiede di scrivere una configurazione da zero.
+L’integrazione avviene tramite il progetto **ESPHome**, supportato nativamente da Home Assistant.
+Per i controller SMARTBOB abbiamo preparato **modelli ESPHome pronti** – la messa in servizio non richiede di scrivere la configurazione da zero.
 
-L'integrazione si svolge in genere così:
+In breve:
 
-1. Scarica il modello per il tuo controller SMARTBOB e aggiungilo a ESPHOME BUILDER.
-2. Compila le impostazioni di rete di base e adattalo alle tue esigenze.
-3. Compilalo e caricalo sul controller tramite USB oppure OTA.
-4. Aggiungi il controller a HOME ASSISTANT tramite l'integrazione ESPHOME.
+1. **Verifica il controller** – il programma di test di fabbrica funziona via cavo LAN; apri la pagina del controller all’indirizzo IP mostrato sul display OLED.
+2. **Prepara il server** Home Assistant e installa il componente aggiuntivo **ESPHome Device Builder**.
+3. **Crea il dispositivo** nel Builder e incolla il **modello SMARTBOB** da GitHub (mantenendo la tua chiave API).
+4. **Carica il programma** – la prima volta via cavo **USB-C**, le modifiche successive **senza cavo (OTA)**.
+5. **Aggiungi il controller** in Home Assistant (viene rilevato automaticamente) e comandalo dalla plancia e dall’app.
+
+I dettagli si trovano nelle pagine successive:
+
+- [**Prima messa in servizio passo dopo passo**](./Pierwsze%20uruchomienie%20krok%20po%20kroku.mdx) – l’intera procedura di configurazione descritta a parole, passo dopo passo come nel tutorial.
+- [**Server Home Assistant**](./Serwer%20Home%20Assistant.mdx) – quale server scegliere, installazione, primo avvio, accesso e backup.
+- [**ESPHome**](./ESPHome.mdx) – come funziona ESPHome, basi di YAML, blocchi del modello SMARTBOB, caricamento via USB e OTA, esempi.
 
 ### Modelli ESPHOME
-Tutti i modelli aggiornati, i progetti di esempio e la documentazione tecnica sono disponibili nel nostro repository GitHub:
+Tutti i modelli aggiornati, esempi di progetti e la documentazione tecnica sono disponibili nel nostro repository GitHub:
 
-**SMARTBOB GitHub**
-https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT
+**SMARTBOB GitHub** – https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME

@@ -1,0 +1,140 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# First setup step by step
+
+This page describes in words the same process as the [Home Assistant tutorial in the 3D Assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=en) – you can read and click through the tutorial at the same time.
+The example uses the **SM-LITE-1616R**, but the steps are the same for every SMARTBOB controller (only the YAML template differs).
+
+:::info What you will need
+- a SMARTBOB controller and a **24 V DC power supply**,
+- a **router** at home (DHCP) and a **LAN** cable,
+- a **Home Assistant server** – e.g. Home Assistant Green, Raspberry Pi or a mini PC (see [Home Assistant server](./Serwer%20Home%20Assistant.mdx)),
+- a **laptop** with **Chrome or Edge** and a **USB-C** cable,
+- a phone with the **Home Assistant** app (optional).
+:::
+
+---
+
+## 1. Controller and power supply on the desk
+
+Do the first configuration on a desk. Place the controller and the 24 V DC power supply next to each other. Connect **+V → +24V** and **−V → GND** on the controller's power connector.
+
+:::warning
+**Always power the controller from the 24 V DC power supply** – also while uploading firmware over USB. The USB cable alone is not enough.
+On the **SM-GATE-0202R** connect power to the lower connector: with DC, plus to one of the **AC** terminals, minus to **GND**.
+:::
+
+## 2. Power on – LAN or Wi-Fi?
+
+After power-up the OLED display briefly shows **SMARTBOB**, then the model, IP address and temperature.
+The controller may come with an ESPHome **test firmware** or be empty. The test firmware **always works over a LAN cable only** – connect a cable from the router to the controller's LAN socket.
+In the final setup you can work over LAN or Wi-Fi – you choose this later in the YAML template (`ethernet` or `wifi` block).
+
+## 3. Testing the factory firmware
+
+On a laptop (in the same network) enter the **IP address shown on the controller's OLED display** in the browser, e.g. `http://192.168.0.36`.
+The test firmware page opens: output switches (RELAY-01…), input states (INPUT-01…), ADC input and temperature.
+Click a switch – the output LED on the controller lights up. This way you verify that the controller works before you start configuring.
+
+:::note
+The test firmware **has no API encryption key** – it is only for checking the controller. For Home Assistant you upload **your own firmware** (step 8).
+:::
+
+## 4. Home Assistant server
+
+Connect the Home Assistant server to the router with a LAN cable and switch it on. After a few minutes open `http://homeassistant.local:8123` on the laptop
+and go through the onboarding: home name and location, administrator account. Finally you will see an empty **Overview**.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-serwer.webp')} alt="Home Assistant server in the tutorial – account created, Overview dashboard" style={{ width: '100%', borderRadius: '8px' }} />
+
+More about choosing and installing the server: [Home Assistant server](./Serwer%20Home%20Assistant.mdx).
+
+## 5. ESPHome Device Builder add-on
+
+In Home Assistant go to **Settings → Add-ons → Add-on store**, search for **ESPHome Device Builder**, click **Install**, then **Start** and enable **Show in sidebar**.
+The Builder compiles ESPHome firmware and uploads it to the controllers – it runs in the same Home Assistant.
+
+## 6. New device from a SMARTBOB template
+
+1. In ESPHome Builder click **+ New device**, enter a name (e.g. `sm-lite-1616r`) and choose **ESP32**.
+2. The Builder creates an **empty YAML file** with a generated **API encryption key** – click **Edit**.
+3. Open the template for your model in the SMARTBOB repository and **copy its entire content** into this empty file:
+
+| Controller | Template |
+|---|---|
+| SM-LITE-1616R (V18) | [ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml) (variants also available: roller blinds, classic roller blinds, external venetian blinds) |
+| SM-LITE-1616R (V19 CAN) | [ESPHOME/SM-LITE-1616R-V19-CAN](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V19-CAN) |
+| SM-MINI-0808R (V17/V18) | [ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml) |
+| SM-MINI-0808R (V15/V16) | [ESPHOME/SM-MINI-0808R-V15V16](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V15V16) |
+| SM-LITE-1624D | [ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml) |
+| SM-PRO-3236D | [ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml) |
+| SM-GATE-0202R | [ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml) |
+
+4. In the template, the `key:` line contains `!secret api_encryption_key` – **enter your key** from the empty file there (or add it in the Builder under **Secrets** as `api_encryption_key`).
+5. Choose the network: keep the `ethernet` block (LAN) or enable the `wifi` block with `!secret wifi_ssid` / `wifi_password`.
+6. Click **Save**.
+
+:::tip
+SMARTBOB templates **contain no keys or passwords** – they are public examples. Keep the API key, OTA password and Wi-Fi credentials in the `secrets.yaml` file in the Builder.
+:::
+
+## 7. How ESPHome works – YAML basics
+
+The template is pasted – it is worth knowing what it consists of. ESPHome Device Builder converts (compiles) the YAML file into a program for the ESP32 processor in the controller.
+The file consists of **blocks**: `esphome` and `esp32` (device), `api` (connection to Home Assistant), `ota` (wireless updates), `ethernet` / `wifi` (network),
+`i2c`, `mcp23017` (expanders), `switch` (relays) or `light` (LED strips), `binary_sensor` (inputs), `sensor` (measurements), `display` (OLED), `web_server`.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Tutorial – YAML template blocks and the highlighted part of the board" style={{ width: '100%', borderRadius: '8px' }} />
+
+YAML rules, a description of each block and examples (input → relay, roller blind, RGB strip) are on the [ESPHome](./ESPHome.mdx) page.
+
+## 8. First upload over USB-C
+
+1. Connect the controller to the laptop with a **USB-C** cable (the 24 V power stays connected).
+2. In the editor click **Install → Plug into this computer**.
+3. Select the port, e.g. **USB-SERIAL CH340 (COM5)**, and click **Connect**.
+4. The first compilation takes 1–3 minutes, then the firmware is uploaded to the controller.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-usb.webp')} alt="Tutorial – first firmware upload over USB-C" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Port not showing up?
+Install the **CH340** USB driver: [CH340 / CH34x driver (Windows, macOS, Linux)](https://www.deshide.com/News-detail_WCH34xDriver.html) and reconnect the cable.
+Uploading from the browser (WebSerial) requires **Chrome / Edge** and an **HTTPS** connection to Home Assistant. If Home Assistant runs over `http`,
+choose **Manual download** and upload the downloaded file at **web.esphome.io**.
+:::
+
+After the upload the OLED display shows the new device name and IP address. You can unplug the USB cable – further changes go wirelessly.
+
+## 9. Home Assistant discovers the controller
+
+After a moment Home Assistant shows a **New devices discovered** notification (ESPHome). Go to **Settings → Devices & services**,
+click **Configure** next to the discovered controller and confirm. Finally choose an area (e.g. Living room).
+On the device page you will see **Controls** (RELAY-01… or LEDY1…), **Sensors** (INPUT-01…, temperature, ADC) and **Diagnostic**.
+
+## 10. Dashboard and phone
+
+The controller's entities appear in the **Overview** on the laptop and in the **Home Assistant app** on the phone (Google Play / App Store – it finds the server in the network by itself).
+Toggle **RELAY-01** – the output LED on the controller lights up and the connected lamp turns on. A change made on the phone is immediately visible on the laptop and vice versa.
+On controllers with LED outputs (SM-LITE-1624D, SM-PRO-3236D) the **LEDY1…** entities have a brightness slider.
+
+## 11. Desk test: lamps and buttons
+
+In the SMARTBOB template each input toggles its output **locally in the controller** (`on_press → switch.toggle`) – it works even without Home Assistant.
+Connect a button to input IN 01 and press it – the lamp on output R1 turns on and Home Assistant shows the change immediately.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-test-stol.webp')} alt="Tutorial – desk test: 230 V lamps and buttons" style={{ width: '100%', borderRadius: '8px' }} />
+
+- By default buttons short the input to **GND**. Inputs can react to **minus or plus** – in Home Assistant you enable the **SIGNAL GND POSITIVE REACTION** switch (minus, default) or **SIGNAL VCC POSITIVE REACTION** (plus, +24 V).
+- **SM-GATE-0202R** has **isolated inputs (optocouplers) without pull-up** – you have to power them yourself: IN 1A / IN 2A permanently to +24 V, the button between 0 V and IN 1B / IN 2B.
+- LED strips (controllers with MOSFET outputs): strip plus to **+24 V**, minus to an **OUT** output, and the **output GND** terminals to the common minus of the power supply.
+- The **230 V** side (phase L → relay COM, NO → lamp, N to the lamp) must be connected by a **qualified electrician**.
+
+## 12. Later changes without a cable (OTA)
+
+Every further change (names, new automations, roller blinds) is done in ESPHome Builder: **Edit → Save → Install → Wirelessly**.
+The firmware is compiled and uploaded over the network – the controller can already be mounted in the distribution board.
+Finally move the controller to the distribution board (TH35 DIN rail, the board's 24 V DC power supply) – the configuration stays in the controller.

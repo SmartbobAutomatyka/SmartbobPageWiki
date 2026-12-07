@@ -1,0 +1,143 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# ESPHome
+
+**ESPHome** – відкритий проєкт, який із простого конфігураційного файлу **YAML** створює програму (прошивку) для процесора **ESP32**.
+Контролери SMARTBOB мають ESP32 на борту, тож з ESPHome вони стають повністю локальними пристроями Home Assistant – без хмари і без написання коду.
+
+```
+файл YAML ──► ESPHome Device Builder (компіляція) ──► прошивка ──► ESP32 у контролері ◄──► Home Assistant (API + ключ)
+                                                       USB-C / OTA
+```
+
+- **Перше завантаження** – кабелем **USB-C** (контролер живиться від 24 V DC).
+- **Наступні зміни** – **без кабелю (OTA)**, через мережу.
+- **З'єднання з Home Assistant** – нативне **API ESPHome**, зашифроване ключем, який генерує Builder.
+- **Локальна логіка** – напр. кнопка перемикає реле в самому контролері, навіть коли сервер вимкнений.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Посібник – блоки шаблону YAML SMARTBOB" style={{ width: '100%', borderRadius: '8px' }} />
+
+*У [навчальному посібнику Home Assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=uk) (крок 7) ви клацаєте блоки шаблону – побачите опис і підсвічену частину плати, якої вони стосуються.*
+
+---
+
+## Основи YAML
+
+| Правило | Приклад |
+|---|---|
+| **Відступи: 2 пробіли** (ніколи табуляція) – відступ визначає, що до чого належить | `esphome:` → `  name: sm-lite-1616r` |
+| `ключ: значення` | `board: esp32dev` |
+| Елемент списку починається з `- ` | `  - platform: gpio` |
+| `id:` – внутрішня назва для посилань у YAML | `id: relay_01` |
+| `name:` – назва сутності, видима в Home Assistant | `name: "RELAY-01"` |
+| Коментар починається з `#` | `# вихід 1 – вітальня` |
+| Паролі та ключі через `!secret` (файл `secrets.yaml`) | `key: !secret api_encryption_key` |
+
+---
+
+## Блоки шаблону SMARTBOB
+
+| Блок | Для чого він потрібен |
+|---|---|
+| `substitutions` | Назви, що використовуються в усьому файлі (`name`, `friendly_name`) – змінюєте в одному місці. |
+| `esphome`, `esp32` | Назва пристрою, проєкт, тип процесора (`esp32dev`). |
+| `api` | З'єднання з Home Assistant – **ключ шифрування** (`encryption: key:`). |
+| `ota` | Оновлення без кабелю (за бажанням з паролем `!secret ota_password`). |
+| `ethernet` **або** `wifi` | Мережа: LAN (мікросхема LAN8720, `clk: mode: CLK_OUT, pin: GPIO17`) або Wi-Fi 2,4 GHz із `secrets.yaml`. Використовуєте один із них. |
+| `i2c` | Дві шини I²C – через них ESP32 спілкується з розширювачами, датчиками температури та OLED. |
+| `mcp23017` | Розширювачі MCP23017 – додаткові піни: входи IN і (у релейних моделях) реле. |
+| `pca9685` + `output` | Моделі з виходами MOSFET (1624D, 3236D): мікросхеми PWM 1 kHz, що керують виходами OUT. |
+| `switch` | Реле (`RELAY-01…`) – кожне з них є перемикачем на піні розширювача. |
+| `light` | LED-стрічки (`LEDY1…`): `monochromatic` з яскравістю; з кількох виходів також `cwww` (CCT), `rgb`, `rgbw`. |
+| `binary_sensor` | Входи IN (`INPUT-01…`) – з реакцією `on_press` у самому контролері. |
+| `sensor` | Вимірювання: аналоговий вхід ADC (0–10 V, `calibrate_linear`), температура плати TMP102 (захист від перегріву). |
+| `display` | Дисплей OLED 0,96" – назва, IP-адреса, час роботи, температура. |
+| `web_server` | Вебсторінка контролера на порту 80 – перегляд і перемикання сутностей з браузера. |
+
+---
+
+## Приклади
+
+### Вхід → реле
+
+```yaml
+binary_sensor:
+  - platform: gpio
+    name: "INPUT-01"
+    id: input_01
+    pin:
+      mcp23xxx: mcp23017_hub_2
+      number: 4
+      inverted: true
+    on_press:                 # натискання кнопки
+      then:
+        - switch.toggle: relay_01   # id реле, а не name
+```
+
+Вхід не «знає», яке реле перемикати – ви вказуєте його в `on_press` через **id**. Замість `switch.toggle` можна використати `switch.turn_on` / `turn_off`
+або реакції `on_click` / `on_double_click`.
+
+### Ролета на двох реле
+
+```yaml
+switch:
+  - platform: gpio
+    id: relay_01             # вгору
+    interlock: [relay_01, relay_02]
+    # … pin як у шаблоні
+  - platform: gpio
+    id: relay_02             # вниз
+    interlock: [relay_01, relay_02]
+
+cover:
+  - platform: time_based
+    name: "Roleta Salon"
+    open_action:
+      - switch.turn_on: relay_01
+    open_duration: 25s
+    close_action:
+      - switch.turn_on: relay_02
+    close_duration: 24s
+    stop_action:
+      - switch.turn_off: relay_01
+      - switch.turn_off: relay_02
+```
+
+`time_based` обчислює положення ролети за часом руху, а `interlock` не дозволяє ввімкнути обидва напрямки одночасно. Готові варіанти з ролетами та фасадними жалюзі
+є в шаблонах SMARTBOB (напр. `sm-lite-1616r-v18-rolety.yaml`, `-fasadowe.yaml`).
+
+### RGB-стрічка на трьох виходах (1624D, 3236D)
+
+```yaml
+light:
+  - platform: rgb
+    name: "Pasek RGB"
+    id: LED_RGB
+    red: pwm03             # OUT 3
+    green: pwm04           # OUT 4
+    blue: pwm05            # OUT 5
+    default_transition_length: 1s
+# тоді видаліть окремі світильники LEDY3, LEDY4, LEDY5
+```
+
+У Home Assistant з'явиться одна сутність з колесом кольорів і яскравістю. Так само об'єднуєте `cwww` (стрічка CCT, 2 виходи) і `rgbw` (4 виходи).
+Підключення: плюс стрічки до **+24 V**, проводи R / G / B до виходів **OUT**, клеми **GND виходів** до спільного мінуса блока живлення.
+
+---
+
+## Завантаження прошивки
+
+- **Перший раз – USB-C:** Builder → **Install → Plug into this computer** → порт (напр. **USB-SERIAL CH340**) → **Connect**.
+  Немає порту? Встановіть [драйвер CH340 / CH34x](https://www.deshide.com/News-detail_WCH34xDriver.html).
+  Браузер: **Chrome / Edge**, з'єднання з Home Assistant через **HTTPS** – при `http` виберіть **Manual download** і завантажте файл на **web.esphome.io**.
+- **Пізніше – OTA:** **Install → Wirelessly** – контролер може вже бути в розподільчому щиті.
+- **Журнали:** у Builder **Logs** показують наживо, що робить контролер (натискання входів, перемикання, помилки з'єднання).
+
+:::tip
+Шаблони SMARTBOB перевірені на актуальній версії ESPHome. Якщо після оновлення ESPHome компіляція видає помилку, перегляньте файл **CHANGES.md**
+у [репозиторії шаблонів](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME) – там ми описуємо зміни синтаксису.
+:::

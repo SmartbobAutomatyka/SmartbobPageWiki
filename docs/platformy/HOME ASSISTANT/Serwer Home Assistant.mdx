@@ -1,0 +1,69 @@
+---
+sidebar_position: 3
+---
+
+# Serwer Home Assistant
+
+Home Assistant działa na **własnym serwerze w domu** – małym komputerze podłączonym do routera. To on przechowuje konfigurację,
+uruchamia automatyki i łączy się ze sterownikami SMARTBOB przez ESPHome. Wszystko działa **lokalnie** – także bez internetu.
+
+---
+
+## Jaki serwer wybrać
+
+| Serwer | Dla kogo | Uwagi |
+|---|---|---|
+| **Home Assistant Green** | Najprostszy start | Gotowe urządzenie od twórców Home Assistant: system wgrany fabrycznie, wystarczy podłączyć LAN i zasilanie. Cichy, mały pobór prądu. |
+| **Home Assistant Yellow** | Zabudowa, rozbudowa | Płyta z modułem Raspberry Pi CM, radio Zigbee / Thread na pokładzie, dysk NVMe. |
+| **Raspberry Pi 4 / 5** | Majsterkowicze | Home Assistant OS na karcie SD albo (lepiej) na dysku SSD. Potrzebny dobry zasilacz i obudowa z chłodzeniem. |
+| **Mini-PC** (np. Dell Wyse 5070, Intel NUC, używane thin clienty) | Większe instalacje | Home Assistant OS na dysku SSD – szybki, cichy, często tańszy od Raspberry Pi z akcesoriami. Dobry wybór przy wielu sterownikach i kamerach. |
+| **Maszyna wirtualna** (Proxmox, VirtualBox, Hyper-V) | Gdy masz już serwer | Home Assistant OS jako VM. Pamiętaj o kopiach zapasowych hosta. |
+
+:::tip Polecamy Home Assistant OS
+Wybierz instalację **Home Assistant OS** (system z dodatkami). Tylko w niej jest **sklep z dodatkami**, a więc i **ESPHome Device Builder**,
+z którego wgrywasz programy na sterowniki SMARTBOB. Instalacje „Container” / „Core” nie mają dodatków – ESPHome trzeba wtedy uruchomić osobno.
+:::
+
+---
+
+## Instalacja
+
+- **Home Assistant Green** – system jest już wgrany. Podłącz kabel LAN z routera i zasilacz.
+- **Raspberry Pi / mini-PC / VM** – pobierz obraz **Home Assistant OS** ze strony [home-assistant.io/installation](https://www.home-assistant.io/installation/)
+  i wgraj go na kartę SD / dysk (np. programem Raspberry Pi Imager albo balenaEtcher), a w przypadku VM – zaimportuj gotowy obraz dysku.
+
+Serwer **zawsze podłączaj kablem LAN** do routera – sieć przewodowa jest stabilniejsza niż Wi-Fi, a sterowniki SMARTBOB też najlepiej działają po LAN.
+
+## Pierwsze uruchomienie
+
+1. Włącz serwer i odczekaj kilka minut (pierwszy start pobiera aktualizacje).
+2. Na laptopie w tej samej sieci otwórz `http://homeassistant.local:8123` (albo `http://<adres-IP-serwera>:8123`).
+3. Utwórz **konto administratora**, podaj nazwę domu, lokalizację i strefę czasową.
+4. Home Assistant sam zaproponuje znalezione urządzenia w sieci – możesz je dodać od razu albo później.
+5. Zobaczysz pusty **Przegląd** – urządzenia pojawią się w nim po dodaniu.
+
+:::tip Stały adres
+Ustaw w routerze **stały adres IP (rezerwację DHCP)** dla serwera Home Assistant. Ułatwia to dostęp i konfigurację aplikacji.
+:::
+
+## Dodatki potrzebne do SMARTBOB
+
+- **ESPHome Device Builder** – kompilacja i wgrywanie programów na sterowniki (zobacz [ESPHome](./ESPHome.mdx)).
+- Opcjonalnie: **File editor** albo **Studio Code Server** – wygodna edycja plików konfiguracyjnych.
+
+Dodatki instalujesz w **Ustawienia → Dodatki → Sklep z dodatkami**. Włącz **Pokaż na pasku bocznym**, żeby mieć je pod ręką.
+
+## Aplikacja na telefon
+
+Zainstaluj aplikację **Home Assistant** (Google Play / App Store). W domowej sieci sama znajdzie serwer – zaloguj się tym samym kontem.
+Dostęp spoza domu: **Home Assistant Cloud (Nabu Casa)** – najprostszy i bezpieczny, albo własne rozwiązanie (VPN, np. WireGuard / Tailscale).
+
+:::warning
+Nie wystawiaj serwera Home Assistant bezpośrednio do internetu (przekierowanie portu 8123 bez zabezpieczeń). Użyj Nabu Casa albo VPN.
+:::
+
+## Kopie zapasowe i aktualizacje
+
+- **Ustawienia → System → Kopie zapasowe** – twórz kopie regularnie (najlepiej automatycznie) i trzymaj je także poza serwerem.
+- Aktualizacje Home Assistant i dodatków pojawiają się w **Ustawieniach** – przed dużą aktualizacją zrób kopię.
+- Programy sterowników aktualizujesz w ESPHome Device Builder **bez kabla (OTA)** – konfiguracja YAML jest częścią kopii zapasowej.

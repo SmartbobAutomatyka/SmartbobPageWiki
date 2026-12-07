@@ -1,0 +1,140 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# První spuštění krok za krokem
+
+Tato stránka popisuje slovy stejný postup jako [průvodce Home Assistant ve 3D asistentovi](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=cs) – můžete číst a současně klikat v průvodci.
+Příklad se týká **SM-LITE-1616R**, ale kroky jsou stejné pro každou řídicí jednotku SMARTBOB (liší se jen šablona YAML).
+
+:::info Co budete potřebovat
+- řídicí jednotku SMARTBOB a **napájecí zdroj 24 V DC**,
+- **router** doma (DHCP) a kabel **LAN**,
+- **server Home Assistant** – např. Home Assistant Green, Raspberry Pi nebo mini-PC (viz [Server Home Assistant](./Serwer%20Home%20Assistant.mdx)),
+- **notebook** s prohlížečem **Chrome nebo Edge** a kabel **USB-C**,
+- telefon s aplikací **Home Assistant** (volitelně).
+:::
+
+---
+
+## 1. Jednotka a zdroj na stole
+
+První konfiguraci proveďte na stole. Položte vedle sebe jednotku a zdroj 24 V DC. Zapojte **+V → +24V** a **−V → GND** na napájecím konektoru jednotky.
+
+:::warning
+Jednotku napájejte **vždy ze zdroje 24 V DC** – i při nahrávání firmwaru přes USB. Samotný kabel USB nestačí.
+U **SM-GATE-0202R** připojujete napájení na spodní konektor: při DC plus na jednu ze svorek **AC**, mínus na **GND**.
+:::
+
+## 2. Zapněte napájení – LAN, nebo Wi-Fi?
+
+Po zapnutí se na displeji OLED na chvíli objeví **SMARTBOB**, poté model, IP adresa a teplota.
+Jednotka může mít nahraný **testovací firmware ESPHome**, nebo být prázdná. Testovací firmware funguje **vždy jen přes kabel LAN** – připojte kabel z routeru do zásuvky LAN jednotky.
+Ve výsledné instalaci můžete pracovat přes LAN nebo Wi-Fi – to zvolíte později v šabloně YAML (blok `ethernet` nebo `wifi`).
+
+## 3. Test továrního firmwaru
+
+Na notebooku (ve stejné síti) zadejte do prohlížeče **IP adresu z displeje OLED** jednotky, např. `http://192.168.0.36`.
+Otevře se stránka testovacího firmwaru: přepínače výstupů (RELAY-01…), stavy vstupů (INPUT-01…), vstup ADC a teplota.
+Klikněte na přepínač – na jednotce se rozsvítí LED výstupu. Tak ověříte, že jednotka funguje, než začnete s konfigurací.
+
+:::note
+Testovací firmware **nemá šifrovací klíč API** – slouží jen ke kontrole jednotky. Pro Home Assistant nahráváte **vlastní firmware** (krok 8).
+:::
+
+## 4. Server Home Assistant
+
+Připojte server Home Assistant kabelem LAN k routeru a zapněte napájení. Po několika minutách otevřete na notebooku `http://homeassistant.local:8123`
+a projděte prvním spuštěním: název a poloha domova, účet správce. Nakonec uvidíte prázdný **Přehled**.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-serwer.webp')} alt="Server Home Assistant v průvodci – účet vytvořen, panel Přehled" style={{ width: '100%', borderRadius: '8px' }} />
+
+Více o výběru a instalaci serveru: [Server Home Assistant](./Serwer%20Home%20Assistant.mdx).
+
+## 5. Doplněk ESPHome Device Builder
+
+V Home Assistant přejděte do **Nastavení → Doplňky → Obchod s doplňky**, vyhledejte **ESPHome Device Builder**, klikněte na **Nainstalovat**, pak na **Spustit** a zapněte **Zobrazit na postranním panelu**.
+Builder kompiluje firmware ESPHome a nahrává ho do jednotek – běží ve stejném Home Assistant.
+
+## 6. Nové zařízení ze šablony SMARTBOB
+
+1. V ESPHome Builderu klikněte na **+ New device**, zadejte název (např. `sm-lite-1616r`) a zvolte **ESP32**.
+2. Builder vytvoří **prázdný soubor YAML** s vygenerovaným **šifrovacím klíčem API** – klikněte na **Edit**.
+3. Otevřete šablonu pro svůj model v repozitáři SMARTBOB a **zkopírujte celý obsah** do tohoto prázdného souboru:
+
+| Jednotka | Šablona |
+|---|---|
+| SM-LITE-1616R (V18) | [ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml) (k dispozici jsou i varianty: rolety, klasické rolety, venkovní žaluzie) |
+| SM-LITE-1616R (V19 CAN) | [ESPHOME/SM-LITE-1616R-V19-CAN](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V19-CAN) |
+| SM-MINI-0808R (V17/V18) | [ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml) |
+| SM-MINI-0808R (V15/V16) | [ESPHOME/SM-MINI-0808R-V15V16](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V15V16) |
+| SM-LITE-1624D | [ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml) |
+| SM-PRO-3236D | [ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml) |
+| SM-GATE-0202R | [ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml) |
+
+4. V šabloně je v řádku `key:` hodnota `!secret api_encryption_key` – **vložte tam svůj klíč** z prázdného souboru (nebo ho přidejte v Builderu v **Secrets** jako `api_encryption_key`).
+5. Zvolte síť: ponechte blok `ethernet` (LAN), nebo zapněte blok `wifi` s `!secret wifi_ssid` / `wifi_password`.
+6. Klikněte na **Save**.
+
+:::tip
+Šablony SMARTBOB **neobsahují žádné klíče ani hesla** – jsou to veřejné příklady. Klíč API, heslo OTA a údaje Wi-Fi uchovávejte v souboru `secrets.yaml` v Builderu.
+:::
+
+## 7. Jak funguje ESPHome – základy YAML
+
+Šablona je vložená – vyplatí se vědět, z čeho se skládá. ESPHome Device Builder převádí (kompiluje) soubor YAML na program pro procesor ESP32 v jednotce.
+Soubor se skládá z **bloků**: `esphome` a `esp32` (zařízení), `api` (spojení s Home Assistant), `ota` (bezdrátové aktualizace), `ethernet` / `wifi` (síť),
+`i2c`, `mcp23017` (expandéry), `switch` (relé) nebo `light` (LED pásky), `binary_sensor` (vstupy), `sensor` (měření), `display` (OLED), `web_server`.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Průvodce – bloky šablony YAML a zvýrazněná část desky" style={{ width: '100%', borderRadius: '8px' }} />
+
+Pravidla YAML, popis každého bloku a příklady (vstup → relé, roleta, RGB pásek) najdete na stránce [ESPHome](./ESPHome.mdx).
+
+## 8. První nahrání přes USB-C
+
+1. Připojte jednotku kabelem **USB-C** k notebooku (napájení 24 V zůstává připojené).
+2. V editoru klikněte na **Install → Plug into this computer**.
+3. Zvolte port, např. **USB-SERIAL CH340 (COM5)**, a klikněte na **Connect**.
+4. První kompilace trvá 1–3 minuty, poté se firmware nahraje do jednotky.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-usb.webp')} alt="Průvodce – první nahrání firmwaru přes USB-C" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Port se nezobrazuje?
+Nainstalujte USB ovladač **CH340**: [ovladač CH340 / CH34x (Windows, macOS, Linux)](https://www.deshide.com/News-detail_WCH34xDriver.html) a připojte kabel znovu.
+Nahrávání přes prohlížeč (WebSerial) vyžaduje **Chrome / Edge** a připojení k Home Assistant přes **HTTPS**. Když Home Assistant běží přes `http`,
+zvolte **Manual download** a stažený soubor nahrajte na stránce **web.esphome.io**.
+:::
+
+Po nahrání ukazuje displej OLED nový název zařízení a IP adresu. Kabel USB můžete odpojit – další změny půjdou bezdrátově.
+
+## 9. Home Assistant najde jednotku
+
+Po chvíli se v Home Assistant objeví oznámení **Nalezena nová zařízení** (ESPHome). Přejděte do **Nastavení → Zařízení a služby**,
+u nalezené jednotky klikněte na **Nastavit** a potvrďte. Nakonec zvolte oblast (např. Obývací pokoj).
+Na stránce zařízení uvidíte **Ovládací prvky** (RELAY-01… nebo LEDY1…), **Senzory** (INPUT-01…, teplota, ADC) a **Diagnostiku**.
+
+## 10. Panel a telefon
+
+Entity jednotky se objeví v **Přehledu** na notebooku a v **aplikaci Home Assistant** v telefonu (Google Play / App Store – server v síti najde sama).
+Přepněte **RELAY-01** – na jednotce se rozsvítí LED výstupu a připojené svítidlo se zapne. Změnu z telefonu hned vidíte na notebooku a naopak.
+U jednotek s LED výstupy (SM-LITE-1624D, SM-PRO-3236D) mají entity **LEDY1…** posuvník jasu.
+
+## 11. Test na stole: svítidla a tlačítka
+
+V šabloně SMARTBOB každý vstup přepíná svůj výstup **lokálně v jednotce** (`on_press → switch.toggle`) – funguje to i bez Home Assistant.
+Připojte tlačítko ke vstupu IN 01 a stiskněte ho – svítidlo na výstupu R1 se rozsvítí a Home Assistant změnu hned zobrazí.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-test-stol.webp')} alt="Průvodce – test na stole: svítidla 230 V a tlačítka" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Tlačítka ve výchozím stavu spínají vstup na **GND**. Vstupy mohou reagovat na **mínus nebo plus** – v Home Assistant zapnete přepínač **SIGNAL GND POSITIVE REACTION** (mínus, výchozí) nebo **SIGNAL VCC POSITIVE REACTION** (plus, +24 V).
+- **SM-GATE-0202R** má **izolované vstupy (optočleny) bez pull-upu** – musíte je napájet sami: IN 1A / IN 2A trvale na +24 V, tlačítko mezi 0 V a IN 1B / IN 2B.
+- LED pásky (jednotky s výstupy MOSFET): plus pásku na **+24 V**, mínus na výstup **OUT** a svorky **GND výstupů** na společný mínus zdroje.
+- Stranu **230 V** (fáze L → COM relé, NO → svítidlo, N ke svítidlu) zapojuje **elektrikář s oprávněním**.
+
+## 12. Pozdější změny bez kabelu (OTA)
+
+Každou další změnu (názvy, nové automatizace, rolety) provádíte v ESPHome Builderu: **Edit → Save → Install → Wirelessly**.
+Firmware se zkompiluje a nahraje přes síť – jednotka už může viset v rozvaděči.
+Nakonec jednotku přesuňte do rozvaděče (lišta TH35, zdroj 24 V DC rozvaděče) – konfigurace zůstává v jednotce.

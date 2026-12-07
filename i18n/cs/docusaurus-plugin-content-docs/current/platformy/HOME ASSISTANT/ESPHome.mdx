@@ -1,0 +1,143 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# ESPHome
+
+**ESPHome** je otevřený projekt, který z jednoduchého konfiguračního souboru **YAML** vytvoří program (firmware) pro procesor **ESP32**.
+Řídicí jednotky SMARTBOB mají ESP32 na palubě, takže se s ESPHome stávají plně lokálními zařízeními Home Assistant – bez cloudu a bez psaní kódu.
+
+```
+soubor YAML ──► ESPHome Device Builder (kompilace) ──► firmware ──► ESP32 v jednotce ◄──► Home Assistant (API + klíč)
+                                                        USB-C / OTA
+```
+
+- **První nahrání** – kabelem **USB-C** (jednotka napájená z 24 V DC).
+- **Další změny** – **bezdrátově (OTA)**, přes síť.
+- **Spojení s Home Assistant** – nativní **API ESPHome**, šifrované klíčem vygenerovaným Builderem.
+- **Lokální logika** – např. tlačítko přepne relé přímo v jednotce, i když je server vypnutý.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Průvodce – bloky šablony YAML SMARTBOB" style={{ width: '100%', borderRadius: '8px' }} />
+
+*V [průvodci Home Assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=cs) (krok 7) klikáte na bloky šablony – uvidíte popis a zvýrazněnou část desky, které se týkají.*
+
+---
+
+## Základy YAML
+
+| Pravidlo | Příklad |
+|---|---|
+| **Odsazení: 2 mezery** (nikdy tabulátor) – odsazení určuje, co k čemu patří | `esphome:` → `  name: sm-lite-1616r` |
+| `klíč: hodnota` | `board: esp32dev` |
+| Položka seznamu začíná `- ` | `  - platform: gpio` |
+| `id:` – interní název pro odkazy v YAML | `id: relay_01` |
+| `name:` – název entity viditelný v Home Assistant | `name: "RELAY-01"` |
+| Komentář začíná `#` | `# výstup 1 – obývací pokoj` |
+| Hesla a klíče přes `!secret` (soubor `secrets.yaml`) | `key: !secret api_encryption_key` |
+
+---
+
+## Bloky šablony SMARTBOB
+
+| Blok | K čemu slouží |
+|---|---|
+| `substitutions` | Názvy používané v celém souboru (`name`, `friendly_name`) – měníte je na jednom místě. |
+| `esphome`, `esp32` | Název zařízení, projekt, typ procesoru (`esp32dev`). |
+| `api` | Spojení s Home Assistant – **šifrovací klíč** (`encryption: key:`). |
+| `ota` | Bezdrátové aktualizace (volitelně s heslem `!secret ota_password`). |
+| `ethernet` **nebo** `wifi` | Síť: LAN (obvod LAN8720, `clk: mode: CLK_OUT, pin: GPIO17`) nebo Wi-Fi 2,4 GHz ze `secrets.yaml`. Používáte jedno z nich. |
+| `i2c` | Dvě sběrnice I²C – přes ně ESP32 komunikuje s expandéry, teplotními čidly a OLED. |
+| `mcp23017` | Expandéry MCP23017 – další piny: vstupy IN a (u reléových modelů) relé. |
+| `pca9685` + `output` | Modely s výstupy MOSFET (1624D, 3236D): obvody PWM 1 kHz řídící výstupy OUT. |
+| `switch` | Relé (`RELAY-01…`) – každé je přepínač na pinu expandéru. |
+| `light` | LED pásky (`LEDY1…`): `monochromatic` s jasem; z více výstupů také `cwww` (CCT), `rgb`, `rgbw`. |
+| `binary_sensor` | Vstupy IN (`INPUT-01…`) – s reakcí `on_press` přímo v jednotce. |
+| `sensor` | Měření: analogový vstup ADC (0–10 V, `calibrate_linear`), teplota desky TMP102 (ochrana proti přehřátí). |
+| `display` | Displej OLED 0,96" – název, IP adresa, doba provozu, teplota. |
+| `web_server` | Webová stránka jednotky na portu 80 – náhled a přepínání entit z prohlížeče. |
+
+---
+
+## Příklady
+
+### Vstup → relé
+
+```yaml
+binary_sensor:
+  - platform: gpio
+    name: "INPUT-01"
+    id: input_01
+    pin:
+      mcp23xxx: mcp23017_hub_2
+      number: 4
+      inverted: true
+    on_press:                 # stisk tlačítka
+      then:
+        - switch.toggle: relay_01   # id relé, ne name
+```
+
+Vstup „neví“, které relé má přepnout – určíte ho v `on_press` pomocí **id**. Místo `switch.toggle` můžete použít `switch.turn_on` / `turn_off`
+nebo reakce `on_click` / `on_double_click`.
+
+### Roleta na dvou relé
+
+```yaml
+switch:
+  - platform: gpio
+    id: relay_01             # nahoru
+    interlock: [relay_01, relay_02]
+    # … pin jako v šabloně
+  - platform: gpio
+    id: relay_02             # dolů
+    interlock: [relay_01, relay_02]
+
+cover:
+  - platform: time_based
+    name: "Roleta Salon"
+    open_action:
+      - switch.turn_on: relay_01
+    open_duration: 25s
+    close_action:
+      - switch.turn_on: relay_02
+    close_duration: 24s
+    stop_action:
+      - switch.turn_off: relay_01
+      - switch.turn_off: relay_02
+```
+
+`time_based` počítá polohu rolety z doby pojezdu a `interlock` nedovolí zapnout oba směry současně. Hotové varianty s roletami a venkovními žaluziemi
+jsou v šablonách SMARTBOB (např. `sm-lite-1616r-v18-rolety.yaml`, `-fasadowe.yaml`).
+
+### RGB pásek na třech výstupech (1624D, 3236D)
+
+```yaml
+light:
+  - platform: rgb
+    name: "Pasek RGB"
+    id: LED_RGB
+    red: pwm03             # OUT 3
+    green: pwm04           # OUT 4
+    blue: pwm05            # OUT 5
+    default_transition_length: 1s
+# pak odstraňte jednotlivá světla LEDY3, LEDY4, LEDY5
+```
+
+V Home Assistant se objeví jedna entita s barevným kolem a jasem. Stejně spojíte `cwww` (pásek CCT, 2 výstupy) a `rgbw` (4 výstupy).
+Zapojení: plus pásku na **+24 V**, vodiče R / G / B na výstupy **OUT**, svorky **GND výstupů** na společný mínus zdroje.
+
+---
+
+## Nahrávání firmwaru
+
+- **Poprvé – USB-C:** Builder → **Install → Plug into this computer** → port (např. **USB-SERIAL CH340**) → **Connect**.
+  Port chybí? Nainstalujte [ovladač CH340 / CH34x](https://www.deshide.com/News-detail_WCH34xDriver.html).
+  Prohlížeč: **Chrome / Edge**, připojení k Home Assistant přes **HTTPS** – při `http` zvolte **Manual download** a soubor nahrajte na **web.esphome.io**.
+- **Později – OTA:** **Install → Wirelessly** – jednotka už může být v rozvaděči.
+- **Logy:** v Builderu **Logs** ukazují živě, co jednotka dělá (stisky vstupů, přepnutí, chyby spojení).
+
+:::tip
+Šablony SMARTBOB jsou ověřené na aktuální verzi ESPHome. Pokud kompilace po aktualizaci ESPHome hlásí chybu, podívejte se do souboru **CHANGES.md**
+v [repozitáři šablon](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME) – popisujeme tam změny syntaxe.
+:::

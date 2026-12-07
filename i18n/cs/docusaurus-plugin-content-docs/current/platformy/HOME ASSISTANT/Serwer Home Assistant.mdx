@@ -1,0 +1,69 @@
+---
+sidebar_position: 3
+---
+
+# Server Home Assistant
+
+Home Assistant běží na **vlastním serveru doma** – malém počítači připojeném k routeru. Ten uchovává konfiguraci,
+spouští automatizace a přes ESPHome se spojuje s řídicími jednotkami SMARTBOB. Vše běží **lokálně** – i bez internetu.
+
+---
+
+## Jaký server zvolit
+
+| Server | Pro koho | Poznámky |
+|---|---|---|
+| **Home Assistant Green** | Nejjednodušší start | Hotové zařízení od tvůrců Home Assistant: systém nahraný z výroby, stačí připojit LAN a napájení. Tichý, nízká spotřeba. |
+| **Home Assistant Yellow** | Vestavba, rozšíření | Deska s modulem Raspberry Pi CM, rádio Zigbee / Thread na palubě, disk NVMe. |
+| **Raspberry Pi 4 / 5** | Kutilové | Home Assistant OS na SD kartě nebo (lépe) na SSD. Potřebuje kvalitní zdroj a krabičku s chlazením. |
+| **Mini-PC** (např. Dell Wyse 5070, Intel NUC, použité tenké klienty) | Větší instalace | Home Assistant OS na SSD – rychlý, tichý, často levnější než Raspberry Pi s příslušenstvím. Dobrá volba pro mnoho jednotek a kamer. |
+| **Virtuální stroj** (Proxmox, VirtualBox, Hyper-V) | Pokud už server máte | Home Assistant OS jako VM. Nezapomeňte na zálohy hostitele. |
+
+:::tip Doporučujeme Home Assistant OS
+Zvolte instalaci **Home Assistant OS** (systém s doplňky). Jen ta má **obchod s doplňky**, a tedy i **ESPHome Device Builder**,
+kterým nahráváte firmware do jednotek SMARTBOB. Instalace „Container“ / „Core“ doplňky nemají – ESPHome je pak nutné provozovat samostatně.
+:::
+
+---
+
+## Instalace
+
+- **Home Assistant Green** – systém je již nahraný. Připojte kabel LAN z routeru a napájecí zdroj.
+- **Raspberry Pi / mini-PC / VM** – stáhněte obraz **Home Assistant OS** ze stránky [home-assistant.io/installation](https://www.home-assistant.io/installation/)
+  a zapište ho na SD kartu / disk (např. programem Raspberry Pi Imager nebo balenaEtcher); u VM importujte hotový obraz disku.
+
+Server **vždy připojujte k routeru kabelem LAN** – drátová síť je stabilnější než Wi-Fi a jednotky SMARTBOB také nejlépe fungují přes LAN.
+
+## První spuštění
+
+1. Zapněte server a počkejte několik minut (první start stahuje aktualizace).
+2. Na notebooku ve stejné síti otevřete `http://homeassistant.local:8123` (nebo `http://<IP-adresa-serveru>:8123`).
+3. Vytvořte **účet správce**, zadejte název domova, polohu a časové pásmo.
+4. Home Assistant sám nabídne zařízení nalezená v síti – můžete je přidat hned nebo později.
+5. Uvidíte prázdný **Přehled** – zařízení se v něm objeví po přidání.
+
+:::tip Pevná adresa
+Nastavte v routeru **pevnou IP adresu (rezervaci DHCP)** pro server Home Assistant. Usnadní to přístup i nastavení aplikace.
+:::
+
+## Doplňky potřebné pro SMARTBOB
+
+- **ESPHome Device Builder** – kompilace a nahrávání firmwaru do jednotek (viz [ESPHome](./ESPHome.mdx)).
+- Volitelně: **File editor** nebo **Studio Code Server** – pohodlná úprava konfiguračních souborů.
+
+Doplňky instalujete v **Nastavení → Doplňky → Obchod s doplňky**. Zapněte **Zobrazit na postranním panelu**, ať je máte po ruce.
+
+## Aplikace pro telefon
+
+Nainstalujte aplikaci **Home Assistant** (Google Play / App Store). V domácí síti sama najde server – přihlaste se stejným účtem.
+Přístup mimo domov: **Home Assistant Cloud (Nabu Casa)** – nejjednodušší a bezpečný, nebo vlastní řešení (VPN, např. WireGuard / Tailscale).
+
+:::warning
+Nevystavujte server Home Assistant přímo do internetu (přesměrování portu 8123 bez zabezpečení). Použijte Nabu Casa nebo VPN.
+:::
+
+## Zálohy a aktualizace
+
+- **Nastavení → Systém → Zálohy** – vytvářejte zálohy pravidelně (nejlépe automaticky) a uchovávejte je i mimo server.
+- Aktualizace Home Assistant a doplňků se zobrazují v **Nastavení** – před velkou aktualizací si udělejte zálohu.
+- Firmware jednotek aktualizujete v ESPHome Device Builder **bezdrátově (OTA)** – konfigurace YAML je součástí zálohy.

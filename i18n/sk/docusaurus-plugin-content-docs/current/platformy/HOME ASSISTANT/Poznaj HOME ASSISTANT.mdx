@@ -1,54 +1,83 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
 sidebar_label: Spoznajte HOME ASSISTANT
 title: Spoznajte HOME ASSISTANT
 ---
 
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+:::tip[Najrýchlejšie spoznáte Home Assistant v 3D sprievodcovi]
+Skôr než začnete čítať, spustite **digitálneho sprievodcu Home Assistant v 3D asistentovi**. Na virtuálnom stole máte riadiacu jednotku SMARTBOB, zdroj 24 V, router, **server Home Assistant**, notebook s ESPHome Device Builder a telefón s aplikáciou Home Assistant. V 12 krokoch prejdete celým prvým spustením: od testu výrobného programu cez šablónu YAML a prvé nahratie káblom USB-C až po ovládanie svietidiel a aktualizácie bez kábla (OTA).
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=sk" target="_blank">**Spustiť sprievodcu Home Assistant (SM-LITE-1616R)**</a>
+
+Sprievodca funguje pre každú riadiacu jednotku – model vyberiete v asistentovi zo zoznamu hore alebo kliknutím na riadiacu jednotku na stene v garáži.
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=sk" target="_blank"><img src={useBaseUrl('/img/asystent-3d/ha/samouczek-ha.webp')} alt="Sprievodca Home Assistant v 3D asistentovi – panel Prehľad a svietidlo na stole" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*Sprievodca Home Assistant v 3D asistentovi – v paneli prepnete RELAY-01 a na stole sa rozsvieti svietidlo*
+
+---
+
 ## Platforma HOME ASSISTANT
 
-Home Assistant je jedna z najpopulárnejších open-source platforiem na automatizáciu domácnosti na svete.
-Umožňuje integrovať tisíce zariadení rôznych výrobcov do jedného centrálneho systému.
+Home Assistant je jedna z najpopulárnejších open-source platforiem domácej automatizácie na svete.
+Umožňuje integrovať tisíce zariadení rôznych výrobcov do jedného centrálneho systému riadenia.
 
-# Platforma umožňuje ovládať, monitorovať a automatizovať okrem iného:
-- Osvetlenie
-- Rolety a žalúzie
-- Kúrenie
-- Klimatizáciu
-- Vetranie
-- Alarmy
-- Monitoring
-- Zariadenia IoT
-- Fotovoltické inštalácie
-- Akumuláciu energie
+Platforma umožňuje ovládať, monitorovať a automatizovať okrem iného:
+- osvetlenie, rolety a žalúzie,
+- vykurovanie, klimatizáciu a vetranie,
+- alarmy a kamerový dohľad,
+- zariadenia IoT,
+- fotovoltické inštalácie a batériové úložiská energie.
 
 SMARTBOB spolupracuje s Home Assistant ako akčná riadiaca jednotka, systém vstupov a výstupov alebo integračný modul
-a umožňuje budovať pokročilé inštalácie inteligentnej domácnosti založené na rôznych protokoloch a otvorených štandardoch.
+a umožňuje budovať pokročilé inštalácie inteligentnej domácnosti na rôznych protokoloch a otvorených štandardoch.
 
 :::tip
 Jednou z najväčších výhod Home Assistant je možnosť spojiť zariadenia mnohých výrobcov
-do jedného systému automatizácie. Väčšina funkcií beží lokálne,
-takže automatizácie nezávisia od cloudových služieb.
+do jedného spoločného systému automatizácie. Väčšina funkcií Home Assistant beží lokálne,
+takže automatizácie nie sú závislé od cloudových služieb.
 :::
 :::warning
-Home Assistant vyžaduje znalosť rôznych programovacích techník a pre začiatočníka môže byť príliš náročný.
+Home Assistant vyžaduje vlastný server a naučenie sa systému (YAML, integrácie, automatizácie) – pre začínajúceho
+používateľa môže byť náročnejší než napr. SUPLA. 3D sprievodca a nasledujúce stránky vás prevedú štartom krok za krokom.
 :::
+
+---
+
+## Z čoho sa inštalácia skladá
+
+| Prvok | Na čo slúži |
+|---|---|
+| **Server Home Assistant** (napr. Home Assistant Green, Raspberry Pi, mini-PC) | Srdce systému: panel v prehliadači, integrácie, automatizácie, história. Stojí doma pri routeri – beží lokálne. |
+| **ESPHome Device Builder** (doplnok v Home Assistant) | Editor súborov YAML: premení konfiguráciu riadiacej jednotky na program (firmvér) a nahrá ho – prvýkrát káblom USB-C, potom bez kábla (OTA). |
+| **Riadiaca jednotka SMARTBOB** s programom ESPHome | Vykonáva príkazy: relé / LED výstupy, vstupy z tlačidiel a snímačov, merania. S Home Assistant sa spája cez šifrované **ESPHome API**. |
+| **Aplikácia Home Assistant** (Android / iOS) | Ovládanie z telefónu – doma a (po nastavení vzdialeného prístupu) aj mimo domova. |
+
+---
 
 ## SMARTBOB + Home Assistant
 
-SMARTBOB bol navrhnutý na jednoduchú integráciu s Home Assistant.
-Integrácia prebieha pomocou projektu **ESPHome**, ktorý Home Assistant natívne podporuje.
-Pre riadiace jednotky SMARTBOB sme pripravili hotové konfiguračné šablóny ESPHome,
-takže spustenie je rýchle a nevyžaduje písanie konfigurácie od nuly.
+Integrácia prebieha cez projekt **ESPHome**, ktorý Home Assistant natívne podporuje.
+Pre riadiace jednotky SMARTBOB sme pripravili **hotové šablóny ESPHome** – uvedenie do prevádzky nevyžaduje písať konfiguráciu od nuly.
 
-Integrácia obvykle prebieha takto:
+Stručne:
 
-1. Stiahnite šablónu pre svoju riadiacu jednotku SMARTBOB a pridajte ju do ESPHOME BUILDER.
-2. Doplňte základné sieťové nastavenia a prispôsobte ju svojim potrebám.
-3. Skompilujte a nahrajte do riadiacej jednotky cez USB alebo OTA.
-4. Pridajte riadiacu jednotku do HOME ASSISTANT cez integráciu ESPHOME.
+1. **Skontrolujte riadiacu jednotku** – výrobný testovací program funguje cez kábel LAN; stránku riadiacej jednotky otvoríte na IP adrese z displeja OLED.
+2. **Pripravte server** Home Assistant a nainštalujte doplnok **ESPHome Device Builder**.
+3. **Vytvorte zariadenie** v Builderi a vložte doň **šablónu SMARTBOB** z GitHubu (ponechajte vlastný kľúč API).
+4. **Nahrajte program** – prvýkrát káblom **USB-C**, ďalšie zmeny **bez kábla (OTA)**.
+5. **Pridajte riadiacu jednotku** v Home Assistant (zistí sa sama) a ovládajte ju z panela aj z aplikácie.
+
+Podrobnosti nájdete na ďalších stránkach:
+
+- [**Prvé spustenie krok za krokom**](./Pierwsze%20uruchomienie%20krok%20po%20kroku.mdx) – celý postup konfigurácie opísaný slovami, krok za krokom ako v sprievodcovi.
+- [**Server Home Assistant**](./Serwer%20Home%20Assistant.mdx) – aký server zvoliť, inštalácia, prvé spustenie, prístup a zálohy.
+- [**ESPHome**](./ESPHome.mdx) – ako funguje ESPHome, základy YAML, bloky šablóny SMARTBOB, nahrávanie cez USB a OTA, príklady.
 
 ### Šablóny ESPHOME
-Všetky aktuálne šablóny, ukážkové projekty a technická dokumentácia sú v našom repozitári GitHub:
+Všetky aktuálne šablóny, príklady projektov a technická dokumentácia sú k dispozícii v našom repozitári GitHub:
 
-**SMARTBOB GitHub**
-https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT
+**SMARTBOB GitHub** – https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME

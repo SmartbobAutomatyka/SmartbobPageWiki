@@ -1,0 +1,140 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Première mise en service pas à pas
+
+Cette page décrit par écrit la même procédure que le [tutoriel Home Assistant dans l’Assistant 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=fr) – vous pouvez lire et cliquer dans le tutoriel en même temps.
+L’exemple porte sur le **SM-LITE-1616R**, mais les étapes sont les mêmes pour tous les contrôleurs SMARTBOB (seul le modèle YAML change).
+
+:::info Ce dont vous aurez besoin
+- un contrôleur SMARTBOB et une **alimentation 24 V DC**,
+- un **routeur** à la maison (DHCP) et un câble **LAN**,
+- un **serveur Home Assistant** – p. ex. Home Assistant Green, Raspberry Pi ou mini-PC (voir [Serveur Home Assistant](./Serwer%20Home%20Assistant.mdx)),
+- un **ordinateur portable** avec navigateur **Chrome ou Edge** et un câble **USB-C**,
+- un téléphone avec l’application **Home Assistant** (optionnel).
+:::
+
+---
+
+## 1. Contrôleur et alimentation sur la table
+
+Faites la première configuration sur un bureau. Posez le contrôleur et l’alimentation 24 V DC côte à côte. Raccordez **+V → +24V** et **−V → GND** sur le connecteur d’alimentation du contrôleur.
+
+:::warning
+Alimentez le contrôleur **toujours avec l’alimentation 24 V DC** – y compris pendant le flashage par USB. Le câble USB seul ne suffit pas.
+Sur le **SM-GATE-0202R**, l’alimentation se raccorde au connecteur inférieur : en DC, le plus sur l’une des bornes **AC**, le moins sur **GND**.
+:::
+
+## 2. Mise sous tension – LAN ou Wi-Fi ?
+
+À la mise sous tension, l’écran OLED affiche brièvement **SMARTBOB**, puis le modèle, l’adresse IP et la température.
+Le contrôleur peut contenir un **programme de test ESPHome** ou être vierge. Le programme de test fonctionne **toujours uniquement via câble LAN** – reliez le câble du routeur à la prise LAN du contrôleur.
+Par la suite, vous pourrez travailler en LAN ou en Wi-Fi – ce choix se fait plus tard dans le modèle YAML (bloc `ethernet` ou `wifi`).
+
+## 3. Test du logiciel d’usine
+
+Sur l’ordinateur portable (dans le même réseau), saisissez dans le navigateur l’**adresse IP affichée sur l’écran OLED** du contrôleur, p. ex. `http://192.168.0.36`.
+La page du programme de test s’ouvre : interrupteurs des sorties (RELAY-01…), états des entrées (INPUT-01…), entrée ADC et température.
+Cliquez sur un interrupteur – la LED de la sortie s’allume sur le contrôleur. Vous vérifiez ainsi que le contrôleur fonctionne avant de commencer la configuration.
+
+:::note
+Le programme de test **n’a pas de clé de chiffrement API** – il sert uniquement à vérifier le contrôleur. Pour Home Assistant, vous flashez **votre propre programme** (étape 8).
+:::
+
+## 4. Serveur Home Assistant
+
+Reliez le serveur Home Assistant au routeur par câble LAN et mettez-le sous tension. Après quelques minutes, ouvrez `http://homeassistant.local:8123` sur l’ordinateur portable
+et suivez le premier démarrage : nom et localisation de la maison, compte administrateur. Vous voyez ensuite un **Aperçu** vide.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-serwer.webp')} alt="Serveur Home Assistant dans le tutoriel – compte créé, tableau de bord Aperçu" style={{ width: '100%', borderRadius: '8px' }} />
+
+Plus d’informations sur le choix et l’installation du serveur : [Serveur Home Assistant](./Serwer%20Home%20Assistant.mdx).
+
+## 5. Module complémentaire ESPHome Device Builder
+
+Dans Home Assistant, allez dans **Paramètres → Modules complémentaires → Boutique des modules complémentaires**, recherchez **ESPHome Device Builder**, cliquez sur **Installer**, puis **Démarrer**, et activez **Afficher dans la barre latérale**.
+Le Builder compile les programmes ESPHome et les flashe sur les contrôleurs – il fonctionne dans le même Home Assistant.
+
+## 6. Nouvel appareil à partir du modèle SMARTBOB
+
+1. Dans ESPHome Builder, cliquez sur **+ New device**, saisissez un nom (p. ex. `sm-lite-1616r`) et choisissez **ESP32**.
+2. Le Builder crée un **fichier YAML vide** avec une **clé de chiffrement API** générée – cliquez sur **Edit**.
+3. Ouvrez le modèle correspondant à votre modèle dans le dépôt SMARTBOB et **copiez tout son contenu** dans ce fichier vide :
+
+| Contrôleur | Modèle |
+|---|---|
+| SM-LITE-1616R (V18) | [ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml) (variantes disponibles : volets roulants, volets roulants classiques, brise-soleil orientables) |
+| SM-LITE-1616R (V19 CAN) | [ESPHOME/SM-LITE-1616R-V19-CAN](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V19-CAN) |
+| SM-MINI-0808R (V17/V18) | [ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml) |
+| SM-MINI-0808R (V15/V16) | [ESPHOME/SM-MINI-0808R-V15V16](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V15V16) |
+| SM-LITE-1624D | [ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml) |
+| SM-PRO-3236D | [ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml) |
+| SM-GATE-0202R | [ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml) |
+
+4. Dans le modèle, la ligne `key:` contient `!secret api_encryption_key` – **saisissez-y votre clé** issue du fichier vide (ou ajoutez-la dans le Builder sous **Secrets** en tant que `api_encryption_key`).
+5. Choisissez le réseau : conservez le bloc `ethernet` (LAN) ou activez le bloc `wifi` avec `!secret wifi_ssid` / `wifi_password`.
+6. Cliquez sur **Save**.
+
+:::tip
+Les modèles SMARTBOB **ne contiennent aucune clé ni aucun mot de passe** – ce sont des exemples publics. Conservez la clé API, le mot de passe OTA et les identifiants Wi-Fi dans le fichier `secrets.yaml` du Builder.
+:::
+
+## 7. Fonctionnement d’ESPHome – bases du YAML
+
+Le modèle est collé – il est utile de savoir de quoi il se compose. ESPHome Device Builder transforme (compile) le fichier YAML en programme pour le processeur ESP32 du contrôleur.
+Le fichier se compose de **blocs** : `esphome` et `esp32` (appareil), `api` (liaison avec Home Assistant), `ota` (mises à jour sans fil), `ethernet` / `wifi` (réseau),
+`i2c`, `mcp23017` (extensions), `switch` (relais) ou `light` (rubans LED), `binary_sensor` (entrées), `sensor` (mesures), `display` (OLED), `web_server`.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Tutoriel – blocs du modèle YAML et partie de la carte en surbrillance" style={{ width: '100%', borderRadius: '8px' }} />
+
+Les règles du YAML, la description de chaque bloc et des exemples (entrée → relais, volet roulant, ruban RGB) se trouvent sur la page [ESPHome](./ESPHome.mdx).
+
+## 8. Premier flashage par USB-C
+
+1. Reliez le contrôleur à l’ordinateur portable par câble **USB-C** (l’alimentation 24 V reste branchée).
+2. Dans l’éditeur, cliquez sur **Install → Plug into this computer**.
+3. Choisissez le port, p. ex. **USB-SERIAL CH340 (COM5)**, et cliquez sur **Connect**.
+4. La première compilation dure 1 à 3 minutes, puis le programme est flashé sur le contrôleur.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-usb.webp')} alt="Tutoriel – premier flashage du programme par USB-C" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Le port n’apparaît pas ?
+Installez le pilote USB **CH340** : [pilote CH340 / CH34x (Windows, macOS, Linux)](https://www.deshide.com/News-detail_WCH34xDriver.html) et rebranchez le câble.
+Le flashage via le navigateur (WebSerial) nécessite **Chrome / Edge** et une connexion **HTTPS** à Home Assistant. Si Home Assistant fonctionne en `http`,
+choisissez **Manual download** et flashez le fichier téléchargé sur le site **web.esphome.io**.
+:::
+
+Après le flashage, l’écran OLED affiche le nouveau nom de l’appareil et l’adresse IP. Vous pouvez débrancher le câble USB – les modifications suivantes se feront sans fil.
+
+## 9. Home Assistant détecte le contrôleur
+
+Au bout d’un moment, Home Assistant affiche la notification **Nouveaux appareils découverts** (ESPHome). Allez dans **Paramètres → Appareils et services**,
+cliquez sur **Configurer** pour le contrôleur détecté et confirmez. Pour finir, choisissez la pièce (p. ex. Salon).
+Sur la page de l’appareil, vous voyez les **Contrôles** (RELAY-01… ou LEDY1…), les **Capteurs** (INPUT-01…, température, ADC) et le **Diagnostic**.
+
+## 10. Tableau de bord et téléphone
+
+Les entités du contrôleur apparaissent dans l’**Aperçu** sur l’ordinateur portable et dans l’**application Home Assistant** sur le téléphone (Google Play / App Store – elle trouve le serveur sur le réseau toute seule).
+Commutez **RELAY-01** – la LED de la sortie s’allume sur le contrôleur et la lampe raccordée s’allume. Une modification depuis le téléphone est immédiatement visible sur l’ordinateur portable, et inversement.
+Sur les contrôleurs à sorties LED (SM-LITE-1624D, SM-PRO-3236D), les entités **LEDY1…** disposent d’un curseur de luminosité.
+
+## 11. Test sur table : lampes et boutons
+
+Dans le modèle SMARTBOB, chaque entrée commute sa sortie **localement dans le contrôleur** (`on_press → switch.toggle`) – cela fonctionne même sans Home Assistant.
+Raccordez un bouton à l’entrée IN 01 et appuyez – la lampe sur la sortie R1 s’allume et Home Assistant affiche immédiatement le changement.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-test-stol.webp')} alt="Tutoriel – test sur table : lampes 230 V et boutons" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Par défaut, les boutons relient l’entrée à **GND**. Les entrées peuvent réagir au **moins ou au plus** – dans Home Assistant, activez les interrupteurs **SIGNAL GND POSITIVE REACTION** (moins, par défaut) ou **SIGNAL VCC POSITIVE REACTION** (plus, +24 V).
+- Le **SM-GATE-0202R** possède des entrées **isolées (optocoupleurs) sans résistance de rappel** – il faut les alimenter soi-même : IN 1A / IN 2A en permanence au +24 V, bouton entre 0 V et IN 1B / IN 2B.
+- Rubans LED (contrôleurs à sorties MOSFET) : plus du ruban au **+24 V**, moins à la sortie **OUT**, et bornes **GND des sorties** au moins commun de l’alimentation.
+- Le côté **230 V** (phase L → COM du relais, NO → lampe, N vers la lampe) doit être raccordé par un **électricien qualifié**.
+
+## 12. Modifications ultérieures sans fil (OTA)
+
+Chaque modification suivante (noms, nouvelles automatisations, volets roulants) se fait dans ESPHome Builder : **Edit → Save → Install → Wirelessly**.
+Le programme est compilé et flashé via le réseau – le contrôleur peut déjà être installé dans le tableau électrique.
+Pour finir, installez le contrôleur dans le tableau électrique (rail TH35, alimentation 24 V DC du tableau) – la configuration reste dans le contrôleur.

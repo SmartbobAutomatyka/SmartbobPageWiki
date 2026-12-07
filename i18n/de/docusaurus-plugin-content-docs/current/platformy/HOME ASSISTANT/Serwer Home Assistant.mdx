@@ -1,0 +1,69 @@
+---
+sidebar_position: 3
+---
+
+# Home-Assistant-Server
+
+Home Assistant läuft auf einem **eigenen Server im Haus** – einem kleinen Computer, der am Router angeschlossen ist. Er speichert die Konfiguration,
+führt die Automatisierungen aus und verbindet sich über ESPHome mit den SMARTBOB-Controllern. Alles läuft **lokal** – auch ohne Internet.
+
+---
+
+## Welchen Server wählen
+
+| Server | Für wen | Hinweise |
+|---|---|---|
+| **Home Assistant Green** | Der einfachste Einstieg | Fertiges Gerät von den Home-Assistant-Entwicklern: System vorinstalliert, nur LAN und Strom anschließen. Lautlos, geringer Stromverbrauch. |
+| **Home Assistant Yellow** | Einbau, Erweiterung | Platine mit Raspberry-Pi-CM-Modul, Zigbee-/Thread-Funk an Bord, NVMe-Laufwerk. |
+| **Raspberry Pi 4 / 5** | Bastler | Home Assistant OS auf SD-Karte oder (besser) auf SSD. Benötigt ein gutes Netzteil und ein Gehäuse mit Kühlung. |
+| **Mini-PC** (z. B. Dell Wyse 5070, Intel NUC, gebrauchte Thin Clients) | Größere Installationen | Home Assistant OS auf SSD – schnell, leise, oft günstiger als ein Raspberry Pi mit Zubehör. Gute Wahl bei vielen Controllern und Kameras. |
+| **Virtuelle Maschine** (Proxmox, VirtualBox, Hyper-V) | Wenn Sie bereits einen Server haben | Home Assistant OS als VM. Denken Sie an Backups des Hosts. |
+
+:::tip Wir empfehlen Home Assistant OS
+Wählen Sie die Installation **Home Assistant OS** (System mit Add-ons). Nur sie hat den **Add-on-Store** und damit den **ESPHome Device Builder**,
+mit dem Sie die Firmware auf die SMARTBOB-Controller aufspielen. Die Installationen „Container“ / „Core“ haben keine Add-ons – ESPHome muss dann separat betrieben werden.
+:::
+
+---
+
+## Installation
+
+- **Home Assistant Green** – das System ist bereits installiert. LAN-Kabel vom Router und Netzteil anschließen.
+- **Raspberry Pi / Mini-PC / VM** – das Image **Home Assistant OS** von [home-assistant.io/installation](https://www.home-assistant.io/installation/) herunterladen
+  und auf SD-Karte / Laufwerk schreiben (z. B. mit Raspberry Pi Imager oder balenaEtcher); bei einer VM das fertige Disk-Image importieren.
+
+Den Server **immer per LAN-Kabel** mit dem Router verbinden – ein kabelgebundenes Netz ist stabiler als WLAN, und auch die SMARTBOB-Controller arbeiten am besten über LAN.
+
+## Erster Start
+
+1. Server einschalten und einige Minuten warten (beim ersten Start werden Updates geladen).
+2. Auf einem Laptop im selben Netz `http://homeassistant.local:8123` öffnen (oder `http://<IP-Adresse-des-Servers>:8123`).
+3. **Administratorkonto** anlegen, Name des Zuhauses, Standort und Zeitzone angeben.
+4. Home Assistant schlägt im Netz gefundene Geräte vor – Sie können sie sofort oder später hinzufügen.
+5. Sie sehen eine leere **Übersicht** – Geräte erscheinen dort nach dem Hinzufügen.
+
+:::tip Feste Adresse
+Richten Sie im Router eine **feste IP-Adresse (DHCP-Reservierung)** für den Home-Assistant-Server ein. Das erleichtert den Zugriff und die App-Konfiguration.
+:::
+
+## Für SMARTBOB benötigte Add-ons
+
+- **ESPHome Device Builder** – Kompilieren und Aufspielen der Firmware auf die Controller (siehe [ESPHome](./ESPHome.mdx)).
+- Optional: **File editor** oder **Studio Code Server** – komfortables Bearbeiten der Konfigurationsdateien.
+
+Add-ons installieren Sie unter **Einstellungen → Add-ons → Add-on-Store**. Aktivieren Sie **In Seitenleiste anzeigen**, um sie griffbereit zu haben.
+
+## App für das Telefon
+
+Installieren Sie die App **Home Assistant** (Google Play / App Store). Im Heimnetz findet sie den Server selbst – melden Sie sich mit demselben Konto an.
+Zugriff von unterwegs: **Home Assistant Cloud (Nabu Casa)** – am einfachsten und sicher, oder eine eigene Lösung (VPN, z. B. WireGuard / Tailscale).
+
+:::warning
+Stellen Sie den Home-Assistant-Server nicht direkt ins Internet (Portweiterleitung 8123 ohne Absicherung). Nutzen Sie Nabu Casa oder ein VPN.
+:::
+
+## Backups und Updates
+
+- **Einstellungen → System → Backups** – erstellen Sie regelmäßig Backups (am besten automatisch) und bewahren Sie sie auch außerhalb des Servers auf.
+- Updates für Home Assistant und Add-ons erscheinen in den **Einstellungen** – vor einem großen Update ein Backup erstellen.
+- Die Controller-Firmware aktualisieren Sie im ESPHome Device Builder **kabellos (OTA)** – die YAML-Konfiguration ist Teil des Backups.

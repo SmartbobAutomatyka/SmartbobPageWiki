@@ -1,5 +1,21 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+:::tip[Najszybciej poznasz Home Assistant w samouczku 3D]
+Zanim zaczniesz czytać – uruchom **cyfrowy samouczek Home Assistant w Asystencie 3D**. Na wirtualnym stole masz sterownik SMARTBOB, zasilacz 24 V, router, **serwer Home Assistant**, laptop z ESPHome Device Builder i telefon z aplikacją Home Assistant. Przechodzisz w 12 krokach całe pierwsze uruchomienie: od testu fabrycznego programu, przez szablon YAML i pierwsze wgranie kablem USB-C, aż po sterowanie lampami i aktualizacje bez kabla (OTA).
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha" target="_blank">**Uruchom samouczek Home Assistant (SM-LITE-1616R)**</a>
+
+Samouczek działa dla każdego sterownika – model wybierasz w Asystencie z listy u góry albo klikając sterownik na ścianie w garażu.
+:::
+
+<a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha" target="_blank"><img src={useBaseUrl('/img/asystent-3d/ha/samouczek-ha.webp')} alt="Samouczek Home Assistant w Asystencie 3D – panel Przegląd i lampa na stole" style={{ width: '100%', borderRadius: '8px' }} /></a>
+
+*Samouczek Home Assistant w Asystencie 3D – przełączasz RELAY-01 w panelu, a na stole zapala się lampa*
+
 ---
 
 ## Platforma HOME ASSISTANT
@@ -7,20 +23,15 @@ sidebar_position: 4
 Home Assistant to jedna z najpopularniejszych na świecie platform automatyki domowej typu open-source.
 Umożliwia integrację tysięcy urządzeń różnych producentów w jednym, centralnym systemie zarządzania.
 
-# Platforma pozwala sterować, monitorować oraz automatyzować między innymi:
-- Oświetlenie
-- Rolety i żaluzje
-- Ogrzewanie
-- Klimatyzację
-- Wentylację
-- Alarmy
-- Monitoring
-- Urządzenia IoT
-- Instalacje fotowoltaiczne
-- Magazyny energii
+Platforma pozwala sterować, monitorować oraz automatyzować między innymi:
+- oświetlenie, rolety i żaluzje,
+- ogrzewanie, klimatyzację i wentylację,
+- alarmy i monitoring,
+- urządzenia IoT,
+- instalacje fotowoltaiczne i magazyny energii.
 
-SMARTBOB współpracuje z Home Assistant jako sterownik wykonawczy, system wejść i wyjść lub moduł integracji
-umożliwiając budowę zaawansowanych instalacji smart home opartych o rożne protokoły i otwarte standardy.
+SMARTBOB współpracuje z Home Assistant jako sterownik wykonawczy, system wejść i wyjść lub moduł integracji,
+umożliwiając budowę zaawansowanych instalacji smart home opartych o różne protokoły i otwarte standardy.
 
 :::tip
 Jedną z największych zalet Home Assistant jest możliwość połączenia urządzeń wielu producentów
@@ -28,27 +39,43 @@ w jeden wspólny system automatyki. Większość funkcji Home Assistant działa 
 dzięki czemu automatyzacje nie są uzależnione od działania usług chmurowych.
 :::
 :::warning
-System Home Assistant wymaga znajomości różnych technik programowania i może być zbyt wymagający dla początkującego
-użytkownika.
+Home Assistant wymaga własnego serwera i nauki systemu (YAML, integracje, automatyzacje) – dla początkującego
+użytkownika może być bardziej wymagający niż np. SUPLA. Samouczek 3D i strony poniżej przeprowadzą Cię przez start krok po kroku.
 :::
+
+---
+
+## Z czego składa się instalacja
+
+| Element | Do czego służy |
+|---|---|
+| **Serwer Home Assistant** (np. Home Assistant Green, Raspberry Pi, mini-PC) | Serce systemu: panel w przeglądarce, integracje, automatyzacje, historia. Stoi w domu przy routerze – działa lokalnie. |
+| **ESPHome Device Builder** (dodatek w Home Assistant) | Edytor plików YAML: zamienia konfigurację sterownika na program (firmware) i wgrywa go – pierwszy raz kablem USB-C, potem bez kabla (OTA). |
+| **Sterownik SMARTBOB** z programem ESPHome | Wykonuje polecenia: przekaźniki / wyjścia LED, wejścia z przycisków i czujników, pomiary. Łączy się z Home Assistant przez szyfrowane **API ESPHome**. |
+| **Aplikacja Home Assistant** (Android / iOS) | Sterowanie z telefonu – w domu i (po skonfigurowaniu dostępu zdalnego) spoza domu. |
+
+---
 
 ## SMARTBOB + Home Assistant
 
-SMARTBOB został zaprojektowany tak, aby możliwa była łatwa integracja z Home Assistant.
-Integracja realizowana jest za pomocą projektu **ESPHome**, który jest natywnie wspierany przez Home Assistant.
-Dla sterowników SMARTBOB przygotowaliśmy gotowe szablony konfiguracji ESPHome,
-dzięki którym uruchomienie urządzenia jest szybkie i nie wymaga tworzenia konfiguracji od podstaw.
+Integracja odbywa się przez projekt **ESPHome**, natywnie wspierany przez Home Assistant.
+Dla sterowników SMARTBOB przygotowaliśmy **gotowe szablony ESPHome** – uruchomienie nie wymaga pisania konfiguracji od zera.
 
-Proces integracji wygląda zazwyczaj następująco:
+W skrócie:
 
-1. Pobierz odpowiedni szablon dla swojego sterownika SMARTBOB i dodaj go do ESPHOME BUILDER.
-2. Uzupełnij podstawowe ustawienia sieciowe, oraz dopasuj go do swoich potrzeb.
-3. Skompiluj i wgraj na sterownik przez USB lub OTA.
-4. Dodaj sterownik do HOME ASSISTANT poprzez integrację ESPHOME.
+1. **Sprawdź sterownik** – fabryczny program testowy działa po kablu LAN; stronę sterownika otwierasz pod adresem IP z ekranu OLED.
+2. **Przygotuj serwer** Home Assistant i zainstaluj dodatek **ESPHome Device Builder**.
+3. **Utwórz urządzenie** w Builderze i wklej do niego **szablon SMARTBOB** z GitHuba (zostaw własny klucz API).
+4. **Wgraj program** – pierwszy raz kablem **USB-C**, kolejne zmiany **bez kabla (OTA)**.
+5. **Dodaj sterownik** w Home Assistant (wykrywa się sam) i steruj z panelu oraz aplikacji.
+
+Szczegóły znajdziesz na kolejnych stronach:
+
+- [**Pierwsze uruchomienie krok po kroku**](./Pierwsze%20uruchomienie%20krok%20po%20kroku.mdx) – cały proces konfiguracji opisany słownie, krok w krok jak w samouczku.
+- [**Serwer Home Assistant**](./Serwer%20Home%20Assistant.mdx) – jaki serwer wybrać, instalacja, pierwsze uruchomienie, dostęp i kopie zapasowe.
+- [**ESPHome**](./ESPHome.mdx) – jak działa ESPHome, podstawy YAML, bloki szablonu SMARTBOB, wgrywanie przez USB i OTA, przykłady.
 
 ### Szablony ESPHOME
 Wszystkie aktualne szablony, przykłady projektów oraz dokumentacja techniczna dostępne są w naszym repozytorium GitHub:
 
-**SMARTBOB GitHub**
-https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT
-
+**SMARTBOB GitHub** – https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME

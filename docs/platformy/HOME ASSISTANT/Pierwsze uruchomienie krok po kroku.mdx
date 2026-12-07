@@ -1,0 +1,140 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Pierwsze uruchomienie krok po kroku
+
+Ta strona opisuje słownie ten sam proces co [samouczek Home Assistant w Asystencie 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha) – możesz czytać i równocześnie klikać w samouczku.
+Przykład dotyczy **SM-LITE-1616R**, ale kroki są takie same dla każdego sterownika SMARTBOB (różni się tylko szablon YAML).
+
+:::info Co będzie potrzebne
+- sterownik SMARTBOB i **zasilacz 24 V DC**,
+- **router** w domu (DHCP) i kabel **LAN**,
+- **serwer Home Assistant** – np. Home Assistant Green, Raspberry Pi albo mini-PC (zobacz [Serwer Home Assistant](./Serwer%20Home%20Assistant.mdx)),
+- **laptop** z przeglądarką **Chrome lub Edge** i kabel **USB-C**,
+- telefon z aplikacją **Home Assistant** (opcjonalnie).
+:::
+
+---
+
+## 1. Sterownik i zasilacz na stole
+
+Pierwszą konfigurację zrób na biurku. Połóż obok siebie sterownik i zasilacz 24 V DC. Podłącz **+V → +24V** i **−V → GND** na złączu zasilania sterownika.
+
+:::warning
+Sterownik zasilaj **zawsze z zasilacza 24 V DC** – także podczas wgrywania programu przez USB. Sam kabel USB nie wystarczy.
+W **SM-GATE-0202R** zasilanie podłączasz do dolnego złącza: przy DC plus na jeden z zacisków **AC**, minus na **GND**.
+:::
+
+## 2. Włącz zasilanie – LAN czy Wi-Fi?
+
+Po włączeniu na ekranie OLED na chwilę pojawia się **SMARTBOB**, a potem model, adres IP i temperatura.
+Sterownik może mieć wgrany **testowy program ESPHome** albo być pusty. Program testowy działa **zawsze tylko po kablu LAN** – podłącz kabel z routera do gniazda LAN sterownika.
+Docelowo możesz pracować po LAN albo po Wi-Fi – wybierasz to później w szablonie YAML (blok `ethernet` albo `wifi`).
+
+## 3. Test fabrycznego oprogramowania
+
+Na laptopie (w tej samej sieci) wpisz w przeglądarce **adres IP podany na ekranie OLED** sterownika, np. `http://192.168.0.36`.
+Otworzy się strona programu testowego: przełączniki wyjść (RELAY-01…), stany wejść (INPUT-01…), wejście ADC i temperatura.
+Kliknij przełącznik – na sterowniku zaświeci dioda wyjścia. Tak sprawdzisz, że sterownik działa, zanim zaczniesz konfigurację.
+
+:::note
+Program testowy **nie ma klucza szyfrowania API** – służy tylko do sprawdzenia sterownika. Do Home Assistant wgrywasz **własny program** (krok 8).
+:::
+
+## 4. Serwer Home Assistant
+
+Podłącz serwer Home Assistant kablem LAN do routera i włącz zasilanie. Po kilku minutach otwórz na laptopie `http://homeassistant.local:8123`
+i przejdź pierwsze uruchomienie: nazwa i lokalizacja domu, konto administratora. Na koniec zobaczysz pusty **Przegląd**.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-serwer.webp')} alt="Serwer Home Assistant w samouczku – konto założone, panel Przegląd" style={{ width: '100%', borderRadius: '8px' }} />
+
+Więcej o wyborze i instalacji serwera: [Serwer Home Assistant](./Serwer%20Home%20Assistant.mdx).
+
+## 5. Dodatek ESPHome Device Builder
+
+W Home Assistant wejdź w **Ustawienia → Dodatki → Sklep z dodatkami**, wyszukaj **ESPHome Device Builder**, kliknij **Zainstaluj**, potem **Uruchom** i włącz **Pokaż na pasku bocznym**.
+Builder kompiluje programy ESPHome i wgrywa je na sterowniki – działa w tym samym Home Assistant.
+
+## 6. Nowe urządzenie z szablonu SMARTBOB
+
+1. W ESPHome Builder kliknij **+ Utwórz urządzenie**, wpisz nazwę (np. `sm-lite-1616r`) i wybierz **ESP32**.
+2. Builder utworzy **pusty plik YAML** z wygenerowanym **kluczem szyfrującym API** – kliknij **Edytuj**.
+3. Otwórz szablon dla swojego modelu w repozytorium SMARTBOB i **skopiuj całą zawartość** do tego pustego pliku:
+
+| Sterownik | Szablon |
+|---|---|
+| SM-LITE-1616R (V18) | [ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1616R-V18/sm-lite-1616r-v18-basic.yaml) (są też warianty: rolety, rolety klasyczne, żaluzje fasadowe) |
+| SM-LITE-1616R (V19 CAN) | [ESPHOME/SM-LITE-1616R-V19-CAN](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V19-CAN) |
+| SM-MINI-0808R (V17/V18) | [ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-MINI-0808R-V17V18/sm-mini-0808r-v17-basic.yaml) |
+| SM-MINI-0808R (V15/V16) | [ESPHOME/SM-MINI-0808R-V15V16](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V15V16) |
+| SM-LITE-1624D | [ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-LITE-1624D-V15V16/sm-lite-1624d-v15v16.yaml) |
+| SM-PRO-3236D | [ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-PRO-3236D-V12/sm-pro-3236d-v12.yaml) |
+| SM-GATE-0202R | [ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/blob/main/ESPHOME/SM-GATE-0202R/sm-gate-0202r-no-radio.yaml) |
+
+4. W szablonie w linii `key:` jest `!secret api_encryption_key` – **wpisz tam swój klucz** z pustego pliku (albo dodaj go w Builderze w **Secrets** jako `api_encryption_key`).
+5. Wybierz sieć: zostaw blok `ethernet` (LAN) albo włącz blok `wifi` z `!secret wifi_ssid` / `wifi_password`.
+6. Kliknij **Zapisz**.
+
+:::tip
+Szablony SMARTBOB **nie zawierają żadnych kluczy ani haseł** – to publiczne przykłady. Klucz API, hasło OTA i dane Wi-Fi trzymaj w pliku `secrets.yaml` w Builderze.
+:::
+
+## 7. Jak działa ESPHome – podstawy YAML
+
+Szablon jest wklejony – warto wiedzieć, z czego się składa. ESPHome Device Builder zamienia (kompiluje) plik YAML na program dla procesora ESP32 w sterowniku.
+Plik składa się z **bloków**: `esphome` i `esp32` (urządzenie), `api` (połączenie z Home Assistant), `ota` (aktualizacje bez kabla), `ethernet` / `wifi` (sieć),
+`i2c`, `mcp23017` (ekspandery), `switch` (przekaźniki) albo `light` (taśmy LED), `binary_sensor` (wejścia), `sensor` (pomiary), `display` (OLED), `web_server`.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Samouczek – bloki szablonu YAML i podświetlona część płytki" style={{ width: '100%', borderRadius: '8px' }} />
+
+Zasady YAML, opis każdego bloku i przykłady (wejście → przekaźnik, roleta, taśma RGB) znajdziesz na stronie [ESPHome](./ESPHome.mdx).
+
+## 8. Pierwsze wgranie przez USB-C
+
+1. Podłącz sterownik kablem **USB-C** do laptopa (zasilanie 24 V zostaje podłączone).
+2. W edytorze kliknij **Zainstaluj → Podłącz do tego komputera**.
+3. Wybierz port, np. **USB-SERIAL CH340 (COM5)**, i kliknij **Połącz**.
+4. Pierwsza kompilacja trwa 1–3 minuty, potem program wgrywa się na sterownik.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-usb.webp')} alt="Samouczek – pierwsze wgranie programu przez USB-C" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Port się nie pojawia?
+Zainstaluj sterownik USB **CH340**: [sterownik CH340 / CH34x (Windows, macOS, Linux)](https://www.deshide.com/News-detail_WCH34xDriver.html) i podłącz kabel ponownie.
+Wgrywanie przez przeglądarkę (WebSerial) wymaga **Chrome / Edge** i połączenia **HTTPS** z Home Assistant. Gdy Home Assistant działa po `http`,
+wybierz **Pobierz ręcznie** i wgraj pobrany plik na stronie **web.esphome.io**.
+:::
+
+Po wgraniu ekran OLED pokazuje nową nazwę urządzenia i adres IP. Kabel USB możesz odłączyć – kolejne zmiany pójdą bez kabla.
+
+## 9. Home Assistant wykrywa sterownik
+
+Po chwili w Home Assistant pojawi się powiadomienie **Wykryto nowe urządzenie** (ESPHome). Wejdź w **Ustawienia → Urządzenia i usługi**,
+kliknij **Skonfiguruj** przy wykrytym sterowniku i potwierdź. Na koniec wybierz pomieszczenie (np. Salon).
+Na stronie urządzenia zobaczysz **Sterowanie** (RELAY-01… albo LEDY1…), **Czujniki** (INPUT-01…, temperatura, ADC) i **Diagnostykę**.
+
+## 10. Panel i telefon
+
+Encje sterownika trafiają do **Przeglądu** na laptopie i do **aplikacji Home Assistant** na telefonie (Google Play / App Store – sama znajdzie serwer w sieci).
+Przełącz **RELAY-01** – na sterowniku zaświeci dioda wyjścia, a podłączona lampa się zapali. Zmiana z telefonu od razu widać na laptopie i odwrotnie.
+W sterownikach z wyjściami LED (SM-LITE-1624D, SM-PRO-3236D) encje **LEDY1…** mają suwak jasności.
+
+## 11. Test na stole: lampy i przyciski
+
+W szablonie SMARTBOB każde wejście przełącza swoje wyjście **lokalnie w sterowniku** (`on_press → switch.toggle`) – działa nawet bez Home Assistant.
+Podłącz przycisk do wejścia IN 01 i naciśnij – lampa na wyjściu R1 się zapali, a Home Assistant od razu pokaże zmianę.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-test-stol.webp')} alt="Samouczek – test na stole: lampy 230 V i przyciski" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Przyciski domyślnie zwierają wejście do **GND**. Wejścia mogą reagować na **minus albo plus** – w Home Assistant włączasz przełączniki **SIGNAL GND POSITIVE REACTION** (minus, domyślnie) lub **SIGNAL VCC POSITIVE REACTION** (plus, +24 V).
+- **SM-GATE-0202R** ma wejścia **izolowane (transoptory) bez podciągnięcia** – trzeba je zasilić samemu: IN 1A / IN 2A na stałe do +24 V, przycisk między 0 V a IN 1B / IN 2B.
+- Taśmy LED (sterowniki z wyjściami MOSFET): plus taśmy do **+24 V**, minus do wyjścia **OUT**, a zaciski **GND wyjść** do wspólnego minusa zasilacza.
+- Stronę **230 V** (faza L → COM przekaźnika, NO → lampa, N do lampy) podłącza **elektryk z uprawnieniami**.
+
+## 12. Zmiany później bez kabla (OTA)
+
+Każdą kolejną zmianę (nazwy, nowe automatyki, rolety) robisz w ESPHome Builder: **Edytuj → Zapisz → Zainstaluj → Bezprzewodowo**.
+Program kompiluje się i wgrywa przez sieć – sterownik może już wisieć w rozdzielnicy.
+Na koniec przenieś sterownik do rozdzielnicy (szyna TH35, zasilacz 24 V DC rozdzielnicy) – konfiguracja zostaje w sterowniku.

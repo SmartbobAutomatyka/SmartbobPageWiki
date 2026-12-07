@@ -1,0 +1,143 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# ESPHome
+
+**ESPHome** è un progetto aperto che, da un semplice file di configurazione **YAML**, crea un programma (firmware) per il processore **ESP32**.
+I controller SMARTBOB hanno un ESP32 a bordo, quindi con ESPHome diventano dispositivi Home Assistant completamente locali – senza cloud e senza scrivere codice.
+
+```
+file YAML ──► ESPHome Device Builder (compilazione) ──► firmware ──► ESP32 nel controller ◄──► Home Assistant (API + chiave)
+                                                          USB-C / OTA
+```
+
+- **Primo caricamento** – via cavo **USB-C** (controller alimentato a 24 V DC).
+- **Modifiche successive** – **senza cavo (OTA)**, tramite la rete.
+- **Collegamento con Home Assistant** – **API ESPHome** nativa, cifrata con una chiave generata dal Builder.
+- **Logica locale** – ad es. un pulsante commuta un relè direttamente nel controller, anche quando il server è spento.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Tutorial – blocchi del modello YAML SMARTBOB" style={{ width: '100%', borderRadius: '8px' }} />
+
+*Nel [tutorial Home Assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha&lang=it) (passo 7) fai clic sui blocchi del modello – vedrai la descrizione e la parte della scheda a cui si riferiscono, evidenziata.*
+
+---
+
+## Basi di YAML
+
+| Regola | Esempio |
+|---|---|
+| **Rientro: 2 spazi** (mai la tabulazione) – il rientro indica cosa appartiene a cosa | `esphome:` → `  name: sm-lite-1616r` |
+| `chiave: valore` | `board: esp32dev` |
+| Un elemento di elenco inizia con `- ` | `  - platform: gpio` |
+| `id:` – nome interno per i riferimenti nel YAML | `id: relay_01` |
+| `name:` – nome dell’entità visibile in Home Assistant | `name: "RELAY-01"` |
+| Commento dopo `#` | `# uscita 1 – soggiorno` |
+| Password e chiavi tramite `!secret` (file `secrets.yaml`) | `key: !secret api_encryption_key` |
+
+---
+
+## Blocchi del modello SMARTBOB
+
+| Blocco | A cosa serve |
+|---|---|
+| `substitutions` | Nomi usati in tutto il file (`name`, `friendly_name`) – li modifichi in un solo punto. |
+| `esphome`, `esp32` | Nome del dispositivo, progetto, tipo di processore (`esp32dev`). |
+| `api` | Collegamento con Home Assistant – **chiave di cifratura** (`encryption: key:`). |
+| `ota` | Aggiornamenti senza cavo (opzionalmente con password `!secret ota_password`). |
+| `ethernet` **oppure** `wifi` | Rete: LAN (chip LAN8720, `clk: mode: CLK_OUT, pin: GPIO17`) oppure Wi-Fi 2,4 GHz da `secrets.yaml`. Se ne usa uno solo. |
+| `i2c` | Due bus I²C – tramite questi l’ESP32 comunica con gli espansori, i sensori di temperatura e il display OLED. |
+| `mcp23017` | Espansori MCP23017 – pin aggiuntivi: ingressi IN e (nei modelli a relè) relè. |
+| `pca9685` + `output` | Modelli con uscite MOSFET (1624D, 3236D): chip PWM a 1 kHz che pilotano le uscite OUT. |
+| `switch` | Relè (`RELAY-01…`) – ognuno è un interruttore su un pin dell’espansore. |
+| `light` | Strisce LED (`LEDY1…`): `monochromatic` con luminosità; con più uscite anche `cwww` (CCT), `rgb`, `rgbw`. |
+| `binary_sensor` | Ingressi IN (`INPUT-01…`) – con reazione `on_press` direttamente nel controller. |
+| `sensor` | Misure: ingresso analogico ADC (0–10 V, `calibrate_linear`), temperatura della scheda TMP102 (protezione dal surriscaldamento). |
+| `display` | Display OLED 0,96" – nome, indirizzo IP, tempo di funzionamento, temperatura. |
+| `web_server` | Pagina web del controller sulla porta 80 – visualizzazione e commutazione delle entità dal browser. |
+
+---
+
+## Esempi
+
+### Ingresso → relè
+
+```yaml
+binary_sensor:
+  - platform: gpio
+    name: "INPUT-01"
+    id: input_01
+    pin:
+      mcp23xxx: mcp23017_hub_2
+      number: 4
+      inverted: true
+    on_press:                 # pressione del pulsante
+      then:
+        - switch.toggle: relay_01   # id del relè, non name
+```
+
+L’ingresso non “sa” quale relè commutare – lo indichi in `on_press` tramite l’**id**. Al posto di `switch.toggle` puoi usare `switch.turn_on` / `turn_off`
+oppure le reazioni `on_click` / `on_double_click`.
+
+### Tapparella con due relè
+
+```yaml
+switch:
+  - platform: gpio
+    id: relay_01             # su
+    interlock: [relay_01, relay_02]
+    # … pin come nel modello
+  - platform: gpio
+    id: relay_02             # giù
+    interlock: [relay_01, relay_02]
+
+cover:
+  - platform: time_based
+    name: "Roleta Salon"
+    open_action:
+      - switch.turn_on: relay_01
+    open_duration: 25s
+    close_action:
+      - switch.turn_on: relay_02
+    close_duration: 24s
+    stop_action:
+      - switch.turn_off: relay_01
+      - switch.turn_off: relay_02
+```
+
+`time_based` calcola la posizione della tapparella dal tempo di corsa, mentre `interlock` impedisce di attivare entrambe le direzioni contemporaneamente. Varianti pronte con tapparelle e frangisole
+si trovano nei modelli SMARTBOB (ad es. `sm-lite-1616r-v18-rolety.yaml`, `-fasadowe.yaml`).
+
+### Striscia RGB su tre uscite (1624D, 3236D)
+
+```yaml
+light:
+  - platform: rgb
+    name: "Pasek RGB"
+    id: LED_RGB
+    red: pwm03             # OUT 3
+    green: pwm04           # OUT 4
+    blue: pwm05            # OUT 5
+    default_transition_length: 1s
+# in questo caso rimuovi le singole luci LEDY3, LEDY4, LEDY5
+```
+
+In Home Assistant comparirà un’unica entità con ruota dei colori e luminosità. Allo stesso modo combini `cwww` (striscia CCT, 2 uscite) e `rgbw` (4 uscite).
+Collegamento: positivo della striscia a **+24 V**, fili R / G / B alle uscite **OUT**, morsetti **GND delle uscite** al negativo comune dell’alimentatore.
+
+---
+
+## Caricamento del programma
+
+- **La prima volta – USB-C:** Builder → **Install → Plug into this computer** → porta (ad es. **USB-SERIAL CH340**) → **Connect**.
+  La porta non c’è? Installa il [driver CH340 / CH34x](https://www.deshide.com/News-detail_WCH34xDriver.html).
+  Browser: **Chrome / Edge**, connessione a Home Assistant in **HTTPS** – con `http` scegli **Manual download** e carica il file su **web.esphome.io**.
+- **In seguito – OTA:** **Install → Wirelessly** – il controller può già trovarsi nel quadro elettrico.
+- **Log:** nel Builder, **Logs** mostra in tempo reale cosa fa il controller (pressioni degli ingressi, commutazioni, errori di connessione).
+
+:::tip
+I modelli SMARTBOB sono verificati con la versione attuale di ESPHome. Se dopo un aggiornamento di ESPHome la compilazione segnala un errore, consulta il file **CHANGES.md**
+nel [repository dei modelli](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME) – lì descriviamo le modifiche alla sintassi.
+:::

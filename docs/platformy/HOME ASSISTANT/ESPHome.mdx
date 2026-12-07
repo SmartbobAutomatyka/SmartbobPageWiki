@@ -1,0 +1,143 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# ESPHome
+
+**ESPHome** to otwarty projekt, który z prostego pliku konfiguracyjnego **YAML** tworzy program (firmware) dla procesora **ESP32**.
+Sterowniki SMARTBOB mają ESP32 na pokładzie, więc z ESPHome stają się w pełni lokalnymi urządzeniami Home Assistant – bez chmury i bez pisania kodu.
+
+```
+plik YAML ──► ESPHome Device Builder (kompilacja) ──► firmware ──► ESP32 w sterowniku ◄──► Home Assistant (API + klucz)
+                                                       USB-C / OTA
+```
+
+- **Pierwsze wgranie** – kablem **USB-C** (sterownik zasilany z 24 V DC).
+- **Kolejne zmiany** – **bez kabla (OTA)**, przez sieć.
+- **Połączenie z Home Assistant** – natywne **API ESPHome**, szyfrowane kluczem generowanym przez Builder.
+- **Logika lokalna** – np. przycisk przełącza przekaźnik w samym sterowniku, nawet gdy serwer jest wyłączony.
+
+<img src={useBaseUrl('/img/asystent-3d/ha/ha-esphome-yaml.webp')} alt="Samouczek – bloki szablonu YAML SMARTBOB" style={{ width: '100%', borderRadius: '8px' }} />
+
+*W [samouczku Home Assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ha) (krok 7) klikasz bloki szablonu – zobaczysz opis i podświetloną część płytki, której dotyczą.*
+
+---
+
+## Podstawy YAML
+
+| Zasada | Przykład |
+|---|---|
+| **Wcięcia: 2 spacje** (nigdy tabulator) – wcięcie mówi, co do czego należy | `esphome:` → `  name: sm-lite-1616r` |
+| `klucz: wartość` | `board: esp32dev` |
+| Element listy zaczyna się od `- ` | `  - platform: gpio` |
+| `id:` – nazwa wewnętrzna do odwołań w YAML | `id: relay_01` |
+| `name:` – nazwa encji widoczna w Home Assistant | `name: "RELAY-01"` |
+| Komentarz od `#` | `# wyjście 1 – salon` |
+| Hasła i klucze przez `!secret` (plik `secrets.yaml`) | `key: !secret api_encryption_key` |
+
+---
+
+## Bloki szablonu SMARTBOB
+
+| Blok | Do czego służy |
+|---|---|
+| `substitutions` | Nazwy używane w całym pliku (`name`, `friendly_name`) – zmieniasz w jednym miejscu. |
+| `esphome`, `esp32` | Nazwa urządzenia, projekt, typ procesora (`esp32dev`). |
+| `api` | Połączenie z Home Assistant – **klucz szyfrowania** (`encryption: key:`). |
+| `ota` | Aktualizacje bez kabla (opcjonalnie z hasłem `!secret ota_password`). |
+| `ethernet` **albo** `wifi` | Sieć: LAN (układ LAN8720, `clk: mode: CLK_OUT, pin: GPIO17`) albo Wi-Fi 2,4 GHz z `secrets.yaml`. Używasz jednego z nich. |
+| `i2c` | Dwie magistrale I²C – po nich ESP32 rozmawia z ekspanderami, czujnikami temperatury i OLED-em. |
+| `mcp23017` | Ekspandery MCP23017 – dodatkowe piny: wejścia IN i (w modelach przekaźnikowych) przekaźniki. |
+| `pca9685` + `output` | Modele z wyjściami MOSFET (1624D, 3236D): układy PWM 1 kHz sterujące wyjściami OUT. |
+| `switch` | Przekaźniki (`RELAY-01…`) – każdy to przełącznik na pinie ekspandera. |
+| `light` | Taśmy LED (`LEDY1…`): `monochromatic` z jasnością; z kilku wyjść także `cwww` (CCT), `rgb`, `rgbw`. |
+| `binary_sensor` | Wejścia IN (`INPUT-01…`) – z reakcją `on_press` w samym sterowniku. |
+| `sensor` | Pomiary: wejście analogowe ADC (0–10 V, `calibrate_linear`), temperatura płytki TMP102 (zabezpieczenie przed przegrzaniem). |
+| `display` | Ekran OLED 0,96" – nazwa, adres IP, czas pracy, temperatura. |
+| `web_server` | Strona WWW sterownika na porcie 80 – podgląd i przełączanie encji z przeglądarki. |
+
+---
+
+## Przykłady
+
+### Wejście → przekaźnik
+
+```yaml
+binary_sensor:
+  - platform: gpio
+    name: "INPUT-01"
+    id: input_01
+    pin:
+      mcp23xxx: mcp23017_hub_2
+      number: 4
+      inverted: true
+    on_press:                 # naciśnięcie przycisku
+      then:
+        - switch.toggle: relay_01   # id przekaźnika, nie name
+```
+
+Wejście nie „wie”, który przekaźnik przełączyć – wskazujesz go w `on_press` przez **id**. Zamiast `switch.toggle` możesz użyć `switch.turn_on` / `turn_off`
+albo reakcji `on_click` / `on_double_click`.
+
+### Roleta z dwóch przekaźników
+
+```yaml
+switch:
+  - platform: gpio
+    id: relay_01             # góra
+    interlock: [relay_01, relay_02]
+    # … pin jak w szablonie
+  - platform: gpio
+    id: relay_02             # dół
+    interlock: [relay_01, relay_02]
+
+cover:
+  - platform: time_based
+    name: "Roleta Salon"
+    open_action:
+      - switch.turn_on: relay_01
+    open_duration: 25s
+    close_action:
+      - switch.turn_on: relay_02
+    close_duration: 24s
+    stop_action:
+      - switch.turn_off: relay_01
+      - switch.turn_off: relay_02
+```
+
+`time_based` liczy położenie rolety z czasu przejazdu, a `interlock` nie pozwala włączyć obu kierunków naraz. Gotowe warianty z roletami i żaluzjami fasadowymi
+są w szablonach SMARTBOB (np. `sm-lite-1616r-v18-rolety.yaml`, `-fasadowe.yaml`).
+
+### Taśma RGB z trzech wyjść (1624D, 3236D)
+
+```yaml
+light:
+  - platform: rgb
+    name: "Pasek RGB"
+    id: LED_RGB
+    red: pwm03             # OUT 3
+    green: pwm04           # OUT 4
+    blue: pwm05            # OUT 5
+    default_transition_length: 1s
+# usuń wtedy pojedyncze światła LEDY3, LEDY4, LEDY5
+```
+
+W Home Assistant pojawi się jedna encja z kołem barw i jasnością. Tak samo łączysz `cwww` (taśma CCT, 2 wyjścia) i `rgbw` (4 wyjścia).
+Podłączenie: plus taśmy do **+24 V**, przewody R / G / B do wyjść **OUT**, zaciski **GND wyjść** do wspólnego minusa zasilacza.
+
+---
+
+## Wgrywanie programu
+
+- **Pierwszy raz – USB-C:** Builder → **Zainstaluj → Podłącz do tego komputera** → port (np. **USB-SERIAL CH340**) → **Połącz**.
+  Brak portu? Zainstaluj [sterownik CH340 / CH34x](https://www.deshide.com/News-detail_WCH34xDriver.html).
+  Przeglądarka: **Chrome / Edge**, połączenie z Home Assistant przez **HTTPS** – przy `http` wybierz **Pobierz ręcznie** i wgraj plik na **web.esphome.io**.
+- **Później – OTA:** **Zainstaluj → Bezprzewodowo** – sterownik może już być w rozdzielnicy.
+- **Logi:** w Builderze **Logi** pokazują na żywo, co robi sterownik (naciśnięcia wejść, przełączenia, błędy połączenia).
+
+:::tip
+Szablony SMARTBOB są sprawdzone na aktualnej wersji ESPHome. Jeśli kompilacja zgłosi błąd po aktualizacji ESPHome, sprawdź plik **CHANGES.md**
+w [repozytorium szablonów](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME) – opisujemy tam zmiany składni.
+:::
