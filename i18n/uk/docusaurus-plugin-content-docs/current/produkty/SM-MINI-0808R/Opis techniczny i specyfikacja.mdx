@@ -139,6 +139,24 @@ SM-MINI-0808R – компактний контролер у 7 модулях DI
 | USB-C | Програмування і сервіс |
 
 ---
+{/* esp32-pinout */}
+## Розпіновка процесора ESP32
+
+Версія плати: V17 / V18 · за шаблоном ESPHome
+
+| Функція | ESP32 (GPIO / адреса I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Внутрішня I2C | SDA GPIO15 · SCL GPIO5 → MCP23017 (0x20), TMP102 (0x49), OLED SSD1306 (0x3C) |
+| Зовнішня I2C (роз’єм I2C) | SDA GPIO16 · SCL GPIO32 → MCP23017 (0x22) |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Вимірювання напруги живлення | GPIO39 |
+| Реакція входів (VCC / GND) | GPIO12 · GPIO4 |
+
+:::tip[Порада]
+Готовий шаблон YAML для цього контролера: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V17V18" target="_blank">**GitHub – ESPHOME**</a>. Як його завантажити й налаштувати: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Програмне забезпечення
 
 Контролер SMARTBOB – це універсальна платформа: встановлене ПЗ вказане на упаковці, на корпусі або в замовленні.

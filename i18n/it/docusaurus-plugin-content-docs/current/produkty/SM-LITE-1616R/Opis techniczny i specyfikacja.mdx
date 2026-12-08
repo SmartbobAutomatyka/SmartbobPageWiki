@@ -140,6 +140,28 @@ Con alimentazione solo da USB ingressi e uscite non funzionano – il controllor
 | USB-C | Programmazione e assistenza |
 
 ---
+{/* esp32-pinout */}
+## Pinout del processore ESP32
+
+Versione della scheda: V18 · in base al modello ESPHome
+
+| Funzione | ESP32 (GPIO / indirizzo I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| I2C interno | SDA GPIO15 · SCL GPIO5 → MCP23017 (0x20, 0x21), TMP102 (0x48, 0x49), OLED SSD1306 (0x3C) |
+| I2C esterno (connettore I2C) | SDA GPIO16 · SCL GPIO14 |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Wejścia ADC | ADC1 GPIO35 · ADC2 GPIO34 |
+| Misura della tensione di alimentazione | GPIO36 |
+| Reazione degli ingressi (VCC / GND) | GPIO12 · GPIO4 |
+
+**Scheda V19 (CAN)**: RS485: RX GPIO13 · TX GPIO4 · DE/RE GPIO2 · CAN (TWAI): TX GPIO33 · RX GPIO39 – <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V19-CAN" target="_blank">YAML</a>
+
+:::tip[Suggerimento]
+Modello YAML pronto per questo controller: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V18" target="_blank">**GitHub – ESPHOME**</a>. Come caricarlo e adattarlo: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 Il controllore SMARTBOB è una piattaforma universale – il software installato è indicato sulla confezione, sul contenitore o nell’ordine.

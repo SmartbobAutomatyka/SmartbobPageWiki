@@ -140,6 +140,24 @@ Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza
 | USB-C | Programmierung und Service |
 
 ---
+{/* esp32-pinout */}
+## Pinbelegung des ESP32-Prozessors
+
+Platinenversion: V15 / V16 · gemäß ESPHome-Vorlage
+
+| Funktion | ESP32 (GPIO / I2C-Adresse) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Internes I2C | SDA GPIO5 · SCL GPIO15 → MCP23017 (0x20), PCA9685 (0x40, 0x41), TMP102 (0x48, 0x49), RTC DS1307 (0x68), OLED SSD1306 (0x3C) |
+| Externes I2C (I2C-Anschluss) | SDA GPIO16 · SCL GPIO14 → BME280 (0x76) |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Wejścia ADC | ADC1 GPIO34 |
+
+:::tip[Tipp]
+Fertige YAML-Vorlage für diese Steuerung: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1624D-V15V16" target="_blank">**GitHub – ESPHOME**</a>. So wird sie aufgespielt und angepasst: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 Die SMARTBOB-Steuerung ist eine universelle Plattform – die installierte Software ist auf der Verpackung, auf dem Gehäuse oder in der Bestellung angegeben.

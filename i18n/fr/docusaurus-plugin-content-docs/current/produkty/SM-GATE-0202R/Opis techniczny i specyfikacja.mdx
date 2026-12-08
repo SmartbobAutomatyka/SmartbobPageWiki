@@ -101,6 +101,25 @@ Plusieurs contrôleurs SMARTBOB d’une même installation peuvent partager une 
 :::
 
 ---
+{/* esp32-pinout */}
+## Brochage du processeur ESP32
+
+d’après le modèle ESPHome
+
+| Fonction | ESP32 (GPIO / adresse I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| I2C interne | SDA GPIO15 · SCL GPIO5 → TMP102 (0x49), OLED SSD1306 (0x3C) |
+| I2C externe (connecteur I2C) | SDA GPIO33 · SCL GPIO0 |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO13 · TX GPIO14 |
+| Entrées IN1 / IN2 | GPIO39 · GPIO36 |
+| Relais R1 / R2 | GPIO2 · GPIO4 |
+
+:::tip[Astuce]
+Modèle YAML prêt à l’emploi pour ce contrôleur: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-GATE-0202R" target="_blank">**GitHub – ESPHOME**</a>. Comment le téléverser et l’adapter: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Logiciel
 
 Le contrôleur SMARTBOB est une plateforme universelle – le logiciel installé est indiqué sur l’emballage, sur le boîtier ou dans la commande.

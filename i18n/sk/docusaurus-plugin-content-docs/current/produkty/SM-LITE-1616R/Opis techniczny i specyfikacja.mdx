@@ -140,6 +140,28 @@ Pri napájaní iba z USB vstupy a výstupy nefungujú – jednotka sa spustí a 
 | USB-C | Programovanie a servis |
 
 ---
+{/* esp32-pinout */}
+## Zapojenie vývodov procesora ESP32
+
+Verzia dosky: V18 · podľa šablóny ESPHome
+
+| Funkcia | ESP32 (GPIO / adresa I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Interná I2C | SDA GPIO15 · SCL GPIO5 → MCP23017 (0x20, 0x21), TMP102 (0x48, 0x49), OLED SSD1306 (0x3C) |
+| Externá I2C (konektor I2C) | SDA GPIO16 · SCL GPIO14 |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Wejścia ADC | ADC1 GPIO35 · ADC2 GPIO34 |
+| Meranie napájacieho napätia | GPIO36 |
+| Reakcia vstupov (VCC / GND) | GPIO12 · GPIO4 |
+
+**Doska V19 (CAN)**: RS485: RX GPIO13 · TX GPIO4 · DE/RE GPIO2 · CAN (TWAI): TX GPIO33 · RX GPIO39 – <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V19-CAN" target="_blank">YAML</a>
+
+:::tip[Tip]
+Hotová šablóna YAML pre túto riadiacu jednotku: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1616R-V18" target="_blank">**GitHub – ESPHOME**</a>. Ako ju nahrať a upraviť: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Softvér
 
 Riadiaca jednotka SMARTBOB je univerzálna platforma – nainštalovaný softvér je uvedený na obale, na kryte alebo v objednávke.

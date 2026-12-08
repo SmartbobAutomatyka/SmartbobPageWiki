@@ -140,6 +140,24 @@ Odbiorniki (taśmy LED, wentylatory, elektrozawory) zasilaj z osobnego zasilacza
 | USB-C | Programování a servis |
 
 ---
+{/* esp32-pinout */}
+## Zapojení vývodů procesoru ESP32
+
+Verze desky: V15 / V16 · podle šablony ESPHome
+
+| Funkce | ESP32 (GPIO / adresa I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Interní I2C | SDA GPIO5 · SCL GPIO15 → MCP23017 (0x20), PCA9685 (0x40, 0x41), TMP102 (0x48, 0x49), RTC DS1307 (0x68), OLED SSD1306 (0x3C) |
+| Externí I2C (konektor I2C) | SDA GPIO16 · SCL GPIO14 → BME280 (0x76) |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Wejścia ADC | ADC1 GPIO34 |
+
+:::tip[Tip]
+Hotová šablona YAML pro tuto řídicí jednotku: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-LITE-1624D-V15V16" target="_blank">**GitHub – ESPHOME**</a>. Jak ji nahrát a upravit: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 Řídicí jednotka SMARTBOB je univerzální platforma – nainstalovaný software je uveden na obalu, na krytu nebo v objednávce.

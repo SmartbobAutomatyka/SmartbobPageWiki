@@ -103,6 +103,24 @@ Several SMARTBOB controllers in one installation can share one power supply with
 :::
 
 ---
+{/* esp32-pinout */}
+## ESP32 processor pinout
+
+Board version: V12 · based on the ESPHome template
+
+| Function | ESP32 (GPIO / I2C address) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Internal I2C | SDA GPIO15 · SCL GPIO33 → MCP23017 (0x20, 0x21), PCA9685 (0x40, 0x41), TMP102 (0x48, 0x49), RTC DS1307 (0x68), OLED SSD1306 (0x3C) |
+| External I2C (I2C connector) | SDA GPIO5 · SCL GPIO0 |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO39 · TX GPIO14 |
+| Outputs OUT33–OUT36 (PWM from the ESP32) | GPIO16 · GPIO4 · GPIO2 · GPIO12 |
+
+:::tip[Tip]
+Ready-made YAML template for this controller: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-PRO-3236D-V12" target="_blank">**GitHub – ESPHOME**</a>. How to flash and adapt it: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 The SMARTBOB controller is a universal platform – the installed software is stated on the packaging, on the housing or in the order.

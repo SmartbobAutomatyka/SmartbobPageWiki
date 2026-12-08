@@ -139,6 +139,24 @@ Bei Versorgung nur über USB funktionieren Ein- und Ausgänge nicht – die Steu
 | USB-C | Programmierung und Service |
 
 ---
+{/* esp32-pinout */}
+## Pinbelegung des ESP32-Prozessors
+
+Platinenversion: V17 / V18 · gemäß ESPHome-Vorlage
+
+| Funktion | ESP32 (GPIO / I2C-Adresse) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Internes I2C | SDA GPIO15 · SCL GPIO5 → MCP23017 (0x20), TMP102 (0x49), OLED SSD1306 (0x3C) |
+| Externes I2C (I2C-Anschluss) | SDA GPIO16 · SCL GPIO32 → MCP23017 (0x22) |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Versorgungsspannungsmessung | GPIO39 |
+| Eingangsreaktion (VCC / GND) | GPIO12 · GPIO4 |
+
+:::tip[Tipp]
+Fertige YAML-Vorlage für diese Steuerung: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V17V18" target="_blank">**GitHub – ESPHOME**</a>. So wird sie aufgespielt und angepasst: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 Die SMARTBOB-Steuerung ist eine universelle Plattform – die installierte Software ist auf der Verpackung, auf dem Gehäuse oder in der Bestellung angegeben.

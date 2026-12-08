@@ -101,6 +101,25 @@ Několik řídicích jednotek SMARTBOB v jedné instalaci může sdílet jeden z
 :::
 
 ---
+{/* esp32-pinout */}
+## Zapojení vývodů procesoru ESP32
+
+podle šablony ESPHome
+
+| Funkce | ESP32 (GPIO / adresa I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Interní I2C | SDA GPIO15 · SCL GPIO5 → TMP102 (0x49), OLED SSD1306 (0x3C) |
+| Externí I2C (konektor I2C) | SDA GPIO33 · SCL GPIO0 |
+| 1-Wire | GPIO32 |
+| RS485 (UART) | RX GPIO13 · TX GPIO14 |
+| Vstupy IN1 / IN2 | GPIO39 · GPIO36 |
+| Relé R1 / R2 | GPIO2 · GPIO4 |
+
+:::tip[Tip]
+Hotová šablona YAML pro tuto řídicí jednotku: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-GATE-0202R" target="_blank">**GitHub – ESPHOME**</a>. Jak ji nahrát a upravit: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 Řídicí jednotka SMARTBOB je univerzální platforma – nainstalovaný software je uveden na obalu, na krytu nebo v objednávce.

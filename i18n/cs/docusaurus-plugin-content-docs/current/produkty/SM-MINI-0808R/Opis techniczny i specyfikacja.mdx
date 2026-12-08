@@ -139,6 +139,24 @@ Při napájení pouze z USB vstupy a výstupy nefungují – řídicí jednotka 
 | USB-C | Programování a servis |
 
 ---
+{/* esp32-pinout */}
+## Zapojení vývodů procesoru ESP32
+
+Verze desky: V17 / V18 · podle šablony ESPHome
+
+| Funkce | ESP32 (GPIO / adresa I2C) |
+|---|---|
+| Ethernet LAN8720 | MDC GPIO23 · MDIO GPIO18 · CLK GPIO17 (CLK_OUT, 50 MHz) · PHY 1 |
+| Interní I2C | SDA GPIO15 · SCL GPIO5 → MCP23017 (0x20), TMP102 (0x49), OLED SSD1306 (0x3C) |
+| Externí I2C (konektor I2C) | SDA GPIO16 · SCL GPIO32 → MCP23017 (0x22) |
+| RS485 (UART) | RX GPIO13 · TX GPIO33 |
+| Měření napájecího napětí | GPIO39 |
+| Reakce vstupů (VCC / GND) | GPIO12 · GPIO4 |
+
+:::tip[Tip]
+Hotová šablona YAML pro tuto řídicí jednotku: <a href="https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/ESPHOME/SM-MINI-0808R-V17V18" target="_blank">**GitHub – ESPHOME**</a>. Jak ji nahrát a upravit: [ESPHome](/platformy/HOME%20ASSISTANT/ESPHome).
+:::
+
 ## Software
 
 Řídicí jednotka SMARTBOB je univerzální platforma – nainstalovaný software je uveden na obalu, na krytu nebo v objednávce.
