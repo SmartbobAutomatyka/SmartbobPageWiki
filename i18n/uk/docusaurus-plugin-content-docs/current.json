@@ -83,13 +83,13 @@
     "message": "SUPLA – проста польська платформа, яку підтримує багато виробників, без потреби в додатковому сервері",
     "description": "The generated-index page description for category 'SUPLA' in sidebar 'tutorialSidebar'"
   },
-  "sidebar.tutorialSidebar.category.LOXONE": {
-    "message": "LOXONE",
-    "description": "The label for category 'LOXONE' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.category.LOX": {
+    "message": "LOX",
+    "description": "The label for category 'LOX' in sidebar 'tutorialSidebar'"
   },
-  "sidebar.tutorialSidebar.category.LOXONE.link.generated-index.description": {
-    "message": "LOXONE – розвинена австрійська платформа преміум-класу з багатьма інтеграціями, потребує сервера та навчання",
-    "description": "The generated-index page description for category 'LOXONE' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.category.LOX.link.generated-index.description": {
+    "message": "LOX – розвинена австрійська платформа преміум-класу з багатьма інтеграціями, потребує сервера та навчання",
+    "description": "The generated-index page description for category 'LOX' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.HOME ASSISTANT": {
     "message": "HOME ASSISTANT",
@@ -99,13 +99,13 @@
     "message": "HOME ASSISTANT – найвідоміша у світі відкрита платформа, потребує сервера та вивчення системи",
     "description": "The generated-index page description for category 'HOME ASSISTANT' in sidebar 'tutorialSidebar'"
   },
-  "sidebar.tutorialSidebar.category.AMPIO": {
-    "message": "AMPIO",
-    "description": "The label for category 'AMPIO' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.category.AMP": {
+    "message": "AMP",
+    "description": "The label for category 'AMP' in sidebar 'tutorialSidebar'"
   },
-  "sidebar.tutorialSidebar.category.AMPIO.link.generated-index.description": {
-    "message": "AMPIO – польська платформа автоматизації будівель на основі шини CAN, потребує контролера AMPIO",
-    "description": "The generated-index page description for category 'AMPIO' in sidebar 'tutorialSidebar'"
+  "sidebar.tutorialSidebar.category.AMP.link.generated-index.description": {
+    "message": "AMP – польська платформа автоматизації будівель на основі шини CAN, потребує контролера AMP",
+    "description": "The generated-index page description for category 'AMP' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.Instrukcje i linki": {
     "message": "Інструкції та посилання",

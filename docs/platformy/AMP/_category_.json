@@ -1,0 +1,8 @@
+{
+  "label": "AMP",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "description": "AMP Polska platforma automatyki budynkowej oparta o magistralę CAN, wymaga sterownika AMP"
+  }
+}
