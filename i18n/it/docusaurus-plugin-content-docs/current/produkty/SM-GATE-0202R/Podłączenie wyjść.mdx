@@ -1,0 +1,49 @@
+---
+sidebar_position: 4
+sidebar_label: Collegamento delle uscite
+title: Collegamento delle uscite
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Collegamento delle uscite
+Istruzioni per il collegamento dell'automatismo del cancello, dell'elettroserratura del cancelletto e di altri carichi alle uscite a relè dell'SM-GATE-0202R.
+
+---
+## Uscite a relè R1 e R2
+
+L'SM-GATE-0202R dispone di **2 relè indipendenti da 10 A** con contatti puliti:
+- **R1** – morsetti **COM** e **NC** (contatto normalmente chiuso),
+- **R2** – morsetti **COM** e **NO** (contatto normalmente aperto).
+
+| Parametro | Valore |
+|----------|---------|
+| Tipo di uscita | contatto pulito (privo di potenziale) |
+| Tensione AC massima | 250 V AC |
+| Tensione DC massima | 30 V DC |
+| Corrente massima | 10 A |
+| Potenza | AC1 2500 W, AC3 1500 W, somma dei canali max. 2500 W |
+
+---
+## Esempio – comando dell'automatismo del cancello (contatto pulito)
+La maggior parte degli automatismi per cancelli ha un ingresso di comando per il **pulsante passo-passo** (ad es. **COM / PB**, „passo-passo”, „START”). Collegarvi il contatto **R2 (COM, NO)** – il relè fornisce un breve impulso come un pulsante.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} alt="Schema di collegamento dell'SM-GATE-0202R con l'automatismo del cancello: R2 → PB, pulsante e contatto reed sugli ingressi" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/podlaczenie-brama-styk-bezpotencjalowy.webp')} alt="SM-GATE-0202R – contatto pulito R2 verso l'ingresso di comando del cancello" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip
+Nel programma impostare l'uscita come **impulso breve** – così funziona il pulsante dell'automatismo del cancello. Lo stato del cancello (aperto / in movimento) si legge sull'ingresso IN – vedere [Collegamento degli ingressi](./Podłączenie%20wejść.mdx).
+:::
+
+---
+## Altre applicazioni
+- **elettroserratura del cancelletto** – alimentata da un alimentatore separato tramite il contatto R2 (NO),
+- **illuminazione del vialetto** – fase 230 V tramite il contatto del relè (collegamento a cura di un elettricista abilitato),
+- **R1 (NC)** – circuiti che a riposo devono essere chiusi e che il controller apre.
+
+:::warning
+I circuiti 230 V devono essere collegati esclusivamente da un elettricista abilitato. Non superare la potenza complessiva di 2500 W su entrambi i canali.
+:::

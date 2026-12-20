@@ -1,0 +1,105 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Podłączenie sterownika
+Zasilanie, sieć i przewody sterownika SM-GATE-0202R – sterownika do bram, furtek i małych, niezależnych punktów sterowania.
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/wyglad.webp')} alt="SM-GATE-0202R" style={{ width: '100%', height: '420px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Sterownik montuje się na szynie TH35 w rozdzielnicy albo w skrzynce przy bramie (4 moduły DIN). Wszystkie złącza możesz obejrzeć z bliska w [Asystencie technicznym 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=0202R).
+
+---
+## Zasilanie 24 V AC albo DC
+
+SM-GATE-0202R ma na wejściu zasilania **mostek prostowniczy** – możesz go zasilić napięciem **stałym (DC) albo przemiennym (AC)**, w dowolnej polaryzacji.
+Złącze zasilania ma trzy zaciski: **AC, AC, GND**.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} alt="Zasilanie SM-GATE-0202R – 24 V DC z zasilacza albo 24 V AC z bramy" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+### Przykład A – zasilacz 24 V DC
+- **plus (+)** zasilacza → jeden z zacisków **AC**,
+- **minus (−)** zasilacza → **GND**.
+
+
+### Przykład B – 24 V AC prosto z centrali bramowej
+Wiele napędów bram ma wyjście **24 V AC** do zasilania akcesoriów (fotokomórek, odbiorników). Możesz z niego zasilić sterownik bez osobnego zasilacza:
+- oba przewody 24 V AC z centrali bramowej → zaciski **AC** i **AC** (kolejność bez znaczenia),
+- zacisk **GND** zostaje **wolny**.
+
+| Parametr | Wartość |
+|----------|---------|
+| Napięcie zasilania | 24 V AC/DC (zakres 20–30 V AC/DC) |
+| Pobór mocy | 3,6 W (ok. 0,15 A przy 24 V) |
+| Zasilacz | min. 3,6 W – jeden zasilacz może zasilać kilka sterowników |
+| Przewód | LgY 1 mm² |
+
+:::warning
+Sprawdź, czy wyjście akcesoriów napędu bramy ma wystarczającą moc (min. 3,6 W) obok fotokomórek i innych odbiorników, które już zasila.
+:::
+
+---
+## Sieć – LAN albo Wi-Fi
+Sterownik wymaga dostępu do sieci lokalnej w celu konfiguracji oraz komunikacji z systemem.
+
+### Opcja 1: LAN (zalecana)
+- Połączenie przewodowe Ethernet
+- Stabilna i niezawodna komunikacja
+- Rekomendowane rozwiązanie dla instalacji stałych
+
+### Opcja 2: Wi-Fi
+- Bezprzewodowe połączenie z siecią lokalną
+- Wygodne przy bramie, do której nie dociągnięto kabla LAN
+- Wymaga dobrego zasięgu sieci Wi-Fi – skrzynka przy bramie bywa metalowa, sprawdź zasięg na miejscu
+
+---
+## Rodzaje przewodów, okablowanie i szybkozłącza
+
+Sterownik SMARTBOB posiada na wejściach i wyjściach **szybkozłącza**, które pozwalają na demontaż urządzenia
+bez konieczności odpinania pojedynczych przewodów. Końcówki przewodów należy odpowiednio zarobić przed montażem,
+zgodnie z wymaganiami przekrojów i długości odizolowania.
+
+### Tabela zalecanych przekrojów i siły dokręcenia zacisków przewodów:
+| Typ gniazda | Przekrój przewodu | Długość odizolowania | Siła dokręcenia |
+|------------|-------------------|----------------------|-----------------|
+| Gniazdo przekaźnika | 0.4–2.5 mm² | 7–8 mm | 0.4 Nm |
+| Gniazdo wejść | 0.4–2.5 mm² | 7–8 mm | 0.4 Nm |
+| Gniazdo zasilania | 0.4–2.5 mm² | 7–8 mm | 0.4 Nm |
+| Gniazdo pomiaru napięcia | 0.4–1.5 mm² | 5–6 mm | 0.2 Nm |
+| RS485 | 0.3–1 mm² | 5–6 mm | 0.2 Nm |
+| 1-WIRE / I2C | 0.3–1 mm² | 5–6 mm | 0.2 Nm |
+
+Zalecenia montażowe:
+- końcówki gniazd **nie mogą być wypinane pod napięciem**,
+- wszystkie luźne przewody muszą być zabezpieczone przed przypadkowym zwarciem lub uszkodzeniem,
+- w przypadku uszkodzenia końcówki lub gniazda należy je **natychmiast wymienić**,
+
+Do podłączenia urządzenia należy stosować przewody dopasowane do warunków instalacji.
+
+### Tabela typu przewodów i zalecanych odległości:
+| Typ gniazda | Zalecany rodzaj przewodu | Zalecana odległość |
+|------------|--------------------------|----------------------|
+| Gniazdo przekaźnika | YDY + LgY w rozdzielnicy | Brak uwag, zgodnie z projektem |
+| Gniazdo wejść | YDY + (LgY lub skrętka Cat5/6/7 / przewód alarmowy) | Brak uwag, zgodnie z projektem |
+| Gniazdo zasilania | LgY | do 5 m |
+| Gniazdo pomiaru napięcia | LgY / skrętka Cat5/6/7 / przewód alarmowy | do 5 m |
+| RS485 | skrętka Cat5/6/7 lub przewód magistralny | do 50 m |
+| 1-WIRE | skrętka Cat5/6/7 lub przewód alarmowy | do 10 m |
+| I2C | skrętka Cat5/6/7 lub przewód alarmowy | do 2 m |
+
+Zalecenia układania instalacji:
+- separować przewody sygnałowe od przewodów 230V,
+- unikać prowadzenia kabli sygnałowych równolegle do przewodów zasilających,
+- planować trasy przewodów już na etapie projektu instalacji,
+- stosować osobne prowadnice lub peszle dla różnych typów sygnałów
+
+:::info
+Nieprawidłowe prowadzenie okablowania może skutkować:
+- zakłóceniami transmisji,
+- błędnymi odczytami,
+- niestabilną pracą sterownika.
+:::

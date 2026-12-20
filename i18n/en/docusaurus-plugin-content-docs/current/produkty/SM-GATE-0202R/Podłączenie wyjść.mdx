@@ -1,0 +1,49 @@
+---
+sidebar_position: 4
+sidebar_label: Connecting outputs
+title: Connecting outputs
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Connecting outputs
+Instructions for connecting a gate operator, a wicket gate electric strike and other loads to the relay outputs of the SM-GATE-0202R.
+
+---
+## Relay outputs R1 and R2
+
+The SM-GATE-0202R has **2 independent 10 A relays** with potential-free contacts:
+- **R1** – terminals **COM** and **NC** (normally closed contact),
+- **R2** – terminals **COM** and **NO** (normally open contact).
+
+| Parameter | Value |
+|----------|---------|
+| Output type | potential-free (dry contact) |
+| Maximum AC voltage | 250 V AC |
+| Maximum DC voltage | 30 V DC |
+| Maximum current | 10 A |
+| Power | AC1 2500 W, AC3 1500 W, total of channels max. 2500 W |
+
+---
+## Example – controlling a gate operator (potential-free contact)
+Most gate operators have a **step-by-step button** control input (e.g. **COM / PB**, "step by step", "START"). Connect the **R2 (COM, NO)** contact to it – the relay gives a short pulse just like a button.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} alt="Wiring diagram of the SM-GATE-0202R with a gate operator: R2 → PB, button and reed switch on the inputs" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/podlaczenie-brama-styk-bezpotencjalowy.webp')} alt="SM-GATE-0202R – potential-free contact R2 to the gate control input" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip
+Set the output in the software as a **short pulse** – this is how the button on the gate operator works. You can read the gate state (open / moving) on an IN input – see [Connecting inputs](./Podłączenie%20wejść.mdx).
+:::
+
+---
+## Other applications
+- **wicket gate electric strike** – powered from a separate power supply through the R2 (NO) contact,
+- **driveway lighting** – 230 V phase through the relay contact (to be connected by a qualified electrician),
+- **R1 (NC)** – circuits that should be closed at rest and are disconnected by the controller.
+
+:::warning
+230 V circuits must be connected only by a qualified electrician. Do not exceed a total power of 2500 W for both channels.
+:::

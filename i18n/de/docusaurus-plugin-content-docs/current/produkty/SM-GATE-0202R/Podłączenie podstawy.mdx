@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+sidebar_label: Grundanschluss
+title: Grundanschluss
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Anschluss der Steuerung
+Stromversorgung, Netzwerk und Leitungen der Steuerung SM-GATE-0202R – der Steuerung für Tore, Pforten und kleine, unabhängige Steuerpunkte.
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/wyglad.webp')} alt="SM-GATE-0202R" style={{ width: '100%', height: '420px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Die Steuerung wird auf einer TH35-Hutschiene im Verteiler oder in einem Kasten am Tor montiert (4 DIN-Module). Alle Anschlüsse können Sie im [technischen 3D-Assistenten](https://smartbobautomatyka.github.io/SmartBob3D/#dev=0202R) aus der Nähe ansehen.
+
+---
+## Versorgung 24 V AC oder DC
+
+SM-GATE-0202R hat am Versorgungseingang einen **Brückengleichrichter** – Sie können sie mit **Gleichspannung (DC) oder Wechselspannung (AC)** in beliebiger Polarität versorgen.
+Die Versorgungsklemme hat drei Anschlüsse: **AC, AC, GND**.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} alt="Versorgung SM-GATE-0202R – 24 V DC aus dem Netzteil oder 24 V AC vom Tor" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+### Beispiel A – Netzteil 24 V DC
+- **Plus (+)** des Netzteils → einer der Anschlüsse **AC**,
+- **Minus (−)** des Netzteils → **GND**.
+
+
+### Beispiel B – 24 V AC direkt von der Torsteuerung
+Viele Torantriebe haben einen **24-V-AC**-Ausgang zur Versorgung von Zubehör (Lichtschranken, Empfänger). Daraus können Sie die Steuerung ohne separates Netzteil versorgen:
+- beide 24-V-AC-Leitungen der Torsteuerung → Anschlüsse **AC** und **AC** (Reihenfolge beliebig),
+- der Anschluss **GND** bleibt **frei**.
+
+| Parameter | Wert |
+|----------|---------|
+| Versorgungsspannung | 24 V AC/DC (Bereich 20–30 V AC/DC) |
+| Leistungsaufnahme | 3,6 W (ca. 0,15 A bei 24 V) |
+| Netzteil | min. 3,6 W – ein Netzteil kann mehrere Steuerungen versorgen |
+| Leitung | LgY 1 mm² |
+
+:::warning
+Prüfen Sie, ob der Zubehörausgang des Torantriebs neben den Lichtschranken und anderen bereits versorgten Verbrauchern genügend Leistung (min. 3,6 W) hat.
+:::
+
+---
+## Netzwerk – LAN oder Wi-Fi
+Die Steuerung benötigt Zugang zum lokalen Netzwerk für die Konfiguration und die Kommunikation mit dem System.
+
+### Option 1: LAN (empfohlen)
+- Kabelgebundene Ethernet-Verbindung
+- Stabile und zuverlässige Kommunikation
+- Empfohlene Lösung für feste Installationen
+
+### Option 2: Wi-Fi
+- Drahtlose Verbindung mit dem lokalen Netzwerk
+- Praktisch am Tor, wenn dorthin kein LAN-Kabel verlegt wurde
+- Erfordert eine gute Wi-Fi-Abdeckung – der Kasten am Tor ist oft aus Metall, prüfen Sie die Reichweite vor Ort
+
+---
+## Leitungsarten, Verkabelung und Steckklemmen
+
+Die SMARTBOB-Steuerung hat an den Ein- und Ausgängen **Steckklemmen**, mit denen das Gerät
+ohne Abklemmen einzelner Leitungen demontiert werden kann. Die Leitungsenden müssen vor der Montage
+entsprechend den geforderten Querschnitten und Abisolierlängen vorbereitet werden.
+
+### Empfohlene Leitungsquerschnitte und Anzugsmomente der Klemmen:
+| Buchsentyp | Leitungsquerschnitt | Abisolierlänge | Anzugsmoment |
+|------------|-------------------|----------------------|-----------------|
+| Relaisbuchse | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Eingangsbuchse | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Versorgungsbuchse | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Buchse Spannungsmessung | 0,4–1,5 mm² | 5–6 mm | 0,2 Nm |
+| RS485 | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+| 1-WIRE / I2C | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+
+Montagehinweise:
+- die Stecker **dürfen nicht unter Spannung abgezogen werden**,
+- alle losen Leitungen müssen gegen versehentlichen Kurzschluss oder Beschädigung gesichert sein,
+- ein beschädigter Stecker oder eine beschädigte Buchse ist **sofort auszutauschen**.
+
+Für den Anschluss des Geräts sind Leitungen zu verwenden, die den Installationsbedingungen entsprechen.
+
+### Leitungsarten und empfohlene Entfernungen:
+| Buchsentyp | Empfohlene Leitungsart | Empfohlene Entfernung |
+|------------|--------------------------|----------------------|
+| Relaisbuchse | YDY + LgY im Verteiler | Keine Hinweise, gemäß Planung |
+| Eingangsbuchse | YDY + (LgY oder Cat5/6/7-Kabel / Alarmkabel) | Keine Hinweise, gemäß Planung |
+| Versorgungsbuchse | LgY | bis 5 m |
+| Buchse Spannungsmessung | LgY / Cat5/6/7-Kabel / Alarmkabel | bis 5 m |
+| RS485 | Cat5/6/7-Kabel oder Busleitung | bis 50 m |
+| 1-WIRE | Cat5/6/7-Kabel oder Alarmkabel | bis 10 m |
+| I2C | Cat5/6/7-Kabel oder Alarmkabel | bis 2 m |
+
+Hinweise zur Verlegung:
+- Signalleitungen von 230V-Leitungen trennen,
+- Signalleitungen nicht parallel zu Versorgungsleitungen führen,
+- Leitungswege bereits bei der Planung der Installation festlegen,
+- für verschiedene Signalarten getrennte Kanäle oder Rohre verwenden
+
+:::info
+Eine falsche Verkabelung kann führen zu:
+- Übertragungsstörungen,
+- fehlerhaften Messwerten,
+- instabilem Betrieb der Steuerung.
+:::

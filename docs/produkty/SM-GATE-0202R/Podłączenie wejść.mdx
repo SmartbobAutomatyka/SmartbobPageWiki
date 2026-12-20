@@ -1,0 +1,55 @@
+---
+sidebar_position: 3
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Wejścia izolowane IN 1 i IN 2
+Instrukcja podłączenia przycisków, kontaktronów, krańcówek i sygnałów z napędu bramy do wejść sterownika SM-GATE-0202R.
+
+---
+## Jak działają wejścia
+SM-GATE-0202R ma **2 wejścia w pełni izolowane galwanicznie** (transoptory): **IN 1A / IN 1B** i **IN 2A / IN 2B**.
+Każde wejście to dwa zaciski – wejście jest aktywne (= 1), gdy między **A** i **B** pojawi się napięcie **12–24 V AC lub DC**.
+
+- Wejścia **nie mają podciągnięcia** – napięcie musisz podać sam (z zasilacza albo z innego urządzenia).
+- Dzięki pełnej izolacji możesz podać na wejście **sygnał bezpośrednio z napędu bramy, centrali alarmowej albo innego systemu** – bez łączenia mas z SmartBobem.
+- Wejścia przyjmują zarówno napięcie stałe, jak i przemienne (np. 24 V AC z lampy ostrzegawczej bramy).
+
+---
+## Przykład 1 – przycisk, kontaktron, krańcówka
+Zacisk **A** podłącz na stałe do **+24 V**, a przycisk (albo kontaktron) wstaw między **0 V** zasilacza a zacisk **B**.
+Wciśnięcie przycisku zamyka obwód – wejście = 1.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} alt="Wejścia GATE – stały +24 V na A, minus przez klawisz na B" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+Można też odwrotnie: stały minus na **B**, a plus przez styk na **A**.
+
+---
+## Przykład 2 – sygnał prosto z bramy albo innego systemu
+Wejścia są w pełni izolowane, więc możesz podłączyć **bezpośrednio napięcie z napędu bramy** – np. wyjście lampy ostrzegawczej albo wyjście 24 V AC „brama w ruchu” / „brama otwarta”.
+Podłącz oba przewody sygnału do zacisków **A** i **B** wybranego wejścia. Tak samo podłączysz wyjście 12 V DC z centrali alarmowej.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} alt="Wejścia GATE – sygnał napięciowy z napędu bramy albo centrali alarmowej, bez łączenia mas" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+Sygnał z napędu bramy na wejściu IN pozwala pokazać w aplikacji, czy brama jest w ruchu albo otwarta – bez dodatkowych czujników.
+:::
+
+---
+## Elementy, które możesz podłączyć
+- przyciski i klawisze dzwonkowe (monostabilne),
+- kontaktrony i krańcówki bramy lub furtki,
+- fotokomórki z wyjściem przekaźnikowym albo napięciowym,
+- wyjścia napięciowe 12–24 V AC/DC z napędów bram, central alarmowych i innych sterowników.
+
+| Parametr | Wartość |
+|----------|---------|
+| Liczba wejść | 2 (IN 1, IN 2) |
+| Typ | izolowane galwanicznie (transoptor) |
+| Napięcie sygnału | 12–24 V AC/DC |
+| Podciągnięcie | brak – napięcie podaje się z zewnątrz |

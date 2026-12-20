@@ -1,0 +1,106 @@
+---
+sidebar_position: 2
+sidebar_label: Základné zapojenie
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Zapojenie riadiacej jednotky
+Napájanie, sieť a vodiče riadiacej jednotky SM-GATE-0202R – riadiacej jednotky pre brány, bránky a malé, nezávislé miesta ovládania.
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/wyglad.webp')} alt="SM-GATE-0202R" style={{ width: '100%', height: '420px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Riadiaca jednotka sa montuje na lištu TH35 v rozvádzači alebo v skrinke pri bráne (4 moduly DIN). Všetky konektory si môžete pozrieť zblízka v [technickom 3D asistentovi](https://smartbobautomatyka.github.io/SmartBob3D/#dev=0202R).
+
+---
+## Napájanie 24 V AC alebo DC
+
+SM-GATE-0202R má na vstupe napájania **usmerňovací mostík** – môžete ju napájať **jednosmerným (DC) alebo striedavým (AC)** napätím, v ľubovoľnej polarite.
+Konektor napájania má tri svorky: **AC, AC, GND**.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} alt="Napájanie SM-GATE-0202R – 24 V DC zo zdroja alebo 24 V AC z brány" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+### Príklad A – zdroj 24 V DC
+- **plus (+)** zdroja → jedna zo svoriek **AC**,
+- **mínus (−)** zdroja → **GND**.
+
+
+### Príklad B – 24 V AC priamo z riadiacej jednotky brány
+Mnohé pohony brán majú výstup **24 V AC** na napájanie príslušenstva (fotobuniek, prijímačov). Môžete z neho napájať riadiacu jednotku bez samostatného zdroja:
+- oba vodiče 24 V AC z riadiacej jednotky brány → svorky **AC** a **AC** (na poradí nezáleží),
+- svorka **GND** zostáva **voľná**.
+
+| Parameter | Hodnota |
+|----------|---------|
+| Napájacie napätie | 24 V AC/DC (rozsah 20–30 V AC/DC) |
+| Príkon | 3,6 W (cca 0,15 A pri 24 V) |
+| Zdroj | min. 3,6 W – jeden zdroj môže napájať niekoľko riadiacich jednotiek |
+| Vodič | LgY 1 mm² |
+
+:::warning
+Skontrolujte, či má výstup príslušenstva pohonu brány dostatočný výkon (min. 3,6 W) popri fotobunkách a ďalších spotrebičoch, ktoré už napája.
+:::
+
+---
+## Sieť – LAN alebo Wi-Fi
+Riadiaca jednotka potrebuje prístup k lokálnej sieti kvôli konfigurácii a komunikácii so systémom.
+
+### Možnosť 1: LAN (odporúčané)
+- Káblové pripojenie Ethernet
+- Stabilná a spoľahlivá komunikácia
+- Odporúčané riešenie pre pevné inštalácie
+
+### Možnosť 2: Wi-Fi
+- Bezdrôtové pripojenie k lokálnej sieti
+- Pohodlné pri bráne, ku ktorej nie je dotiahnutý kábel LAN
+- Vyžaduje dobrý signál Wi-Fi – skrinka pri bráne býva kovová, signál overte na mieste
+
+---
+## Typy vodičov, kabeláž a konektory
+
+Riadiaca jednotka SMARTBOB má na vstupoch a výstupoch **odnímateľné konektory**, ktoré umožňujú demontáž zariadenia
+bez odpájania jednotlivých vodičov. Konce vodičov treba pred montážou správne pripraviť
+podľa požadovaných prierezov a dĺžok odizolovania.
+
+### Odporúčané prierezy vodičov a uťahovacie momenty svoriek:
+| Typ svorky | Prierez vodiča | Dĺžka odizolovania | Uťahovací moment |
+|------------|-------------------|----------------------|-----------------|
+| Svorka relé | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Svorka vstupov | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Svorka napájania | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Svorka merania napätia | 0,4–1,5 mm² | 5–6 mm | 0,2 Nm |
+| RS485 | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+| 1-WIRE / I2C | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+
+Odporúčania pre montáž:
+- konektory **sa nesmú odpájať pod napätím**,
+- všetky voľné vodiče musia byť chránené pred náhodným skratom alebo poškodením,
+- poškodený konektor alebo svorku je nutné **okamžite vymeniť**.
+
+Na pripojenie zariadenia používajte vodiče zodpovedajúce podmienkam inštalácie.
+
+### Typy vodičov a odporúčané vzdialenosti:
+| Typ svorky | Odporúčaný typ vodiča | Odporúčaná vzdialenosť |
+|------------|--------------------------|----------------------|
+| Svorka relé | YDY + LgY v rozvádzači | Bez poznámok, podľa projektu |
+| Svorka vstupov | YDY + (LgY alebo krútená dvojlinka Cat5/6/7 / alarmový kábel) | Bez poznámok, podľa projektu |
+| Svorka napájania | LgY | do 5 m |
+| Svorka merania napätia | LgY / krútená dvojlinka Cat5/6/7 / alarmový kábel | do 5 m |
+| RS485 | krútená dvojlinka Cat5/6/7 alebo zbernicový kábel | do 50 m |
+| 1-WIRE | krútená dvojlinka Cat5/6/7 alebo alarmový kábel | do 10 m |
+| I2C | krútená dvojlinka Cat5/6/7 alebo alarmový kábel | do 2 m |
+
+Odporúčania pre pokládku:
+- oddeľte signálové vodiče od vodičov 230V,
+- neveďte signálové káble súbežne s napájacími,
+- plánujte trasy vodičov už vo fáze projektu inštalácie,
+- pre rôzne typy signálov používajte samostatné žľaby alebo rúrky
+
+:::info
+Nesprávne vedenie kabeláže môže spôsobiť:
+- rušenie prenosu,
+- chybné odčítania,
+- nestabilnú prevádzku riadiacej jednotky.
+:::

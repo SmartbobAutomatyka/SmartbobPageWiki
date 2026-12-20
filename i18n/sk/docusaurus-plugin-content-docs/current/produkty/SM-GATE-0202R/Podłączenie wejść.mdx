@@ -1,0 +1,56 @@
+---
+sidebar_position: 3
+sidebar_label: Zapojenie vstupov
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Izolované vstupy IN 1 a IN 2
+Návod na pripojenie tlačidiel, jazýčkových kontaktov, koncových spínačov a signálov z pohonu brány k vstupom riadiacej jednotky SM-GATE-0202R.
+
+---
+## Ako fungujú vstupy
+SM-GATE-0202R má **2 plne galvanicky izolované vstupy** (optočleny): **IN 1A / IN 1B** a **IN 2A / IN 2B**.
+Každý vstup tvoria dve svorky – vstup je aktívny (= 1), keď sa medzi **A** a **B** objaví napätie **12–24 V AC alebo DC**.
+
+- Vstupy **nemajú pull-up** – napätie musíte priviesť sami (zo zdroja alebo z iného zariadenia).
+- Vďaka úplnej izolácii môžete na vstup priviesť **signál priamo z pohonu brány, z ústredne alarmu alebo z iného systému** – bez prepájania zemí so SmartBobom.
+- Vstupy prijímajú jednosmerné aj striedavé napätie (napr. 24 V AC z výstražnej lampy brány).
+
+---
+## Príklad 1 – tlačidlo, jazýčkový kontakt, koncový spínač
+Svorku **A** pripojte natrvalo na **+24 V** a tlačidlo (alebo jazýčkový kontakt) zapojte medzi **0 V** zdroja a svorku **B**.
+Stlačenie tlačidla uzavrie obvod – vstup = 1.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} alt="Vstupy GATE – trvalé +24 V na A, mínus cez tlačidlo na B" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+Dá sa to aj naopak: trvalý mínus na **B** a plus cez kontakt na **A**.
+
+---
+## Príklad 2 – signál priamo z brány alebo iného systému
+Vstupy sú plne izolované, takže môžete pripojiť **priamo napätie z pohonu brány** – napr. výstup výstražnej lampy alebo výstup 24 V AC „brána v pohybe“ / „brána otvorená“.
+Pripojte oba vodiče signálu k svorkám **A** a **B** zvoleného vstupu. Rovnako pripojíte výstup 12 V DC z ústredne alarmu.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} alt="Vstupy GATE – napäťový signál z pohonu brány alebo z ústredne alarmu, bez prepájania zemí" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+Signál z pohonu brány na vstupe IN umožňuje zobraziť v aplikácii, či je brána v pohybe alebo otvorená – bez ďalších snímačov.
+:::
+
+---
+## Prvky, ktoré môžete pripojiť
+- tlačidlá a zvončekové tlačidlá (monostabilné),
+- jazýčkové kontakty a koncové spínače brány alebo bránky,
+- fotobunky s reléovým alebo napäťovým výstupom,
+- napäťové výstupy 12–24 V AC/DC z pohonov brán, ústrední alarmu a iných riadiacich jednotiek.
+
+| Parameter | Hodnota |
+|----------|---------|
+| Počet vstupov | 2 (IN 1, IN 2) |
+| Typ | galvanicky izolované (optočlen) |
+| Napätie signálu | 12–24 V AC/DC |
+| Pull-up | žiadny – napätie sa privádza zvonka |

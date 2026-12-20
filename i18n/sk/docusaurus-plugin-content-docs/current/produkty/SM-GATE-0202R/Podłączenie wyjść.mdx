@@ -1,0 +1,48 @@
+---
+sidebar_position: 4
+sidebar_label: Zapojenie výstupov
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Zapojenie výstupov
+Návod na pripojenie pohonu brány, elektrického zámku bránky a ďalších spotrebičov k reléovým výstupom SM-GATE-0202R.
+
+---
+## Reléové výstupy R1 a R2
+
+SM-GATE-0202R má **2 nezávislé relé 10 A** s bezpotenciálovými kontaktmi:
+- **R1** – svorky **COM** a **NC** (rozpínací kontakt),
+- **R2** – svorky **COM** a **NO** (spínací kontakt).
+
+| Parameter | Hodnota |
+|----------|---------|
+| Typ výstupu | bezpotenciálový (suchý kontakt) |
+| Maximálne napätie AC | 250 V AC |
+| Maximálne napätie DC | 30 V DC |
+| Maximálny prúd | 10 A |
+| Výkon | AC1 2500 W, AC3 1500 W, súčet kanálov max. 2500 W |
+
+---
+## Príklad – ovládanie pohonu brány (bezpotenciálový kontakt)
+Väčšina pohonov brán má riadiaci vstup **krokového tlačidla** (napr. **COM / PB**, „krok za krokom“, „START“). Pripojte k nemu kontakt **R2 (COM, NO)** – relé dá krátky impulz ako tlačidlo.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} alt="Schéma zapojenia SM-GATE-0202R s pohonom brány: R2 → PB, tlačidlo a jazýčkový kontakt na vstupoch" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/podlaczenie-brama-styk-bezpotencjalowy.webp')} alt="SM-GATE-0202R – bezpotenciálový kontakt R2 k riadiacemu vstupu brány" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip
+Výstup nastavte v programe ako **krátky impulz** – tak funguje tlačidlo na pohone brány. Stav brány (otvorená / v pohybe) prečítate na vstupe IN – pozrite [Zapojenie vstupov](./Podłączenie%20wejść.mdx).
+:::
+
+---
+## Ďalšie použitie
+- **elektrický zámok bránky** – napájaný zo samostatného zdroja cez kontakt R2 (NO),
+- **osvetlenie príjazdovej cesty** – fáza 230 V cez kontakt relé (zapája elektrikár s oprávnením),
+- **R1 (NC)** – obvody, ktoré majú byť v pokoji zopnuté a riadiaca jednotka ich rozpojí.
+
+:::warning
+Obvody 230 V zapája výhradne elektrikár s oprávnením. Neprekračujte celkový výkon 2500 W na oba kanály.
+:::

@@ -1,0 +1,57 @@
+---
+sidebar_position: 3
+sidebar_label: Anschluss der Eingänge
+title: Anschluss der Eingänge
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Isolierte Eingänge IN 1 und IN 2
+Anleitung zum Anschluss von Tastern, Reedkontakten, Endschaltern und Signalen des Torantriebs an die Eingänge der Steuerung SM-GATE-0202R.
+
+---
+## So funktionieren die Eingänge
+SM-GATE-0202R hat **2 vollständig galvanisch getrennte Eingänge** (Optokoppler): **IN 1A / IN 1B** und **IN 2A / IN 2B**.
+Jeder Eingang besteht aus zwei Anschlüssen – der Eingang ist aktiv (= 1), wenn zwischen **A** und **B** eine Spannung von **12–24 V AC oder DC** anliegt.
+
+- Die Eingänge haben **keinen Pull-up** – die Spannung müssen Sie selbst anlegen (aus einem Netzteil oder von einem anderen Gerät).
+- Dank der vollständigen Isolation können Sie **ein Signal direkt vom Torantrieb, von einer Alarmzentrale oder einem anderen System** an den Eingang legen – ohne die Massen mit dem SmartBob zu verbinden.
+- Die Eingänge akzeptieren sowohl Gleich- als auch Wechselspannung (z. B. 24 V AC von der Warnleuchte des Tors).
+
+---
+## Beispiel 1 – Taster, Reedkontakt, Endschalter
+Schließen Sie den Anschluss **A** fest an **+24 V** an und setzen Sie den Taster (oder Reedkontakt) zwischen **0 V** des Netzteils und den Anschluss **B**.
+Das Drücken des Tasters schließt den Stromkreis – Eingang = 1.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} alt="GATE-Eingänge – fester +24 V an A, Minus über den Taster an B" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+Es geht auch umgekehrt: fester Minus an **B** und Plus über den Kontakt an **A**.
+
+---
+## Beispiel 2 – Signal direkt vom Tor oder einem anderen System
+Die Eingänge sind vollständig isoliert, daher können Sie **die Spannung direkt vom Torantrieb** anschließen – z. B. den Warnleuchtenausgang oder einen 24-V-AC-Ausgang „Tor in Bewegung“ / „Tor offen“.
+Schließen Sie beide Signalleitungen an die Anschlüsse **A** und **B** des gewählten Eingangs an. Genauso schließen Sie einen 12-V-DC-Ausgang einer Alarmzentrale an.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} alt="GATE-Eingänge – Spannungssignal vom Torantrieb oder von einer Alarmzentrale, ohne Verbindung der Massen" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+Mit dem Signal des Torantriebs am Eingang IN können Sie in der App anzeigen, ob das Tor in Bewegung oder offen ist – ohne zusätzliche Sensoren.
+:::
+
+---
+## Elemente, die Sie anschließen können
+- Taster und Klingeltaster (monostabil),
+- Reedkontakte und Endschalter von Tor oder Pforte,
+- Lichtschranken mit Relais- oder Spannungsausgang,
+- Spannungsausgänge 12–24 V AC/DC von Torantrieben, Alarmzentralen und anderen Steuerungen.
+
+| Parameter | Wert |
+|----------|---------|
+| Anzahl der Eingänge | 2 (IN 1, IN 2) |
+| Typ | galvanisch getrennt (Optokoppler) |
+| Signalspannung | 12–24 V AC/DC |
+| Pull-up | keiner – die Spannung wird von außen angelegt |

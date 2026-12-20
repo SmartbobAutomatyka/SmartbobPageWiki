@@ -1,0 +1,49 @@
+---
+sidebar_position: 4
+sidebar_label: Raccordement des sorties
+title: Raccordement des sorties
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Raccordement des sorties
+Instructions de raccordement de la motorisation du portail, de la gâche électrique du portillon et d'autres charges aux sorties relais du SM-GATE-0202R.
+
+---
+## Sorties relais R1 et R2
+
+Le SM-GATE-0202R dispose de **2 relais indépendants de 10 A** à contacts libres de potentiel :
+- **R1** – bornes **COM** et **NC** (contact normalement fermé),
+- **R2** – bornes **COM** et **NO** (contact normalement ouvert).
+
+| Paramètre | Valeur |
+|----------|---------|
+| Type de sortie | libre de potentiel (contact sec) |
+| Tension AC maximale | 250 V AC |
+| Tension DC maximale | 30 V DC |
+| Courant maximal | 10 A |
+| Puissance | AC1 2500 W, AC3 1500 W, somme des canaux max. 2500 W |
+
+---
+## Exemple – commande de la motorisation du portail (contact libre de potentiel)
+La plupart des motorisations de portail disposent d'une entrée de commande **pas à pas** (par ex. **COM / PB**, « pas à pas », « START »). Raccordez-y le contact **R2 (COM, NO)** – le relais délivre une brève impulsion comme un bouton-poussoir.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} alt="Schéma de raccordement du SM-GATE-0202R avec la motorisation du portail : R2 → PB, bouton-poussoir et contact reed sur les entrées" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/podlaczenie-brama-styk-bezpotencjalowy.webp')} alt="SM-GATE-0202R – contact libre de potentiel R2 vers l'entrée de commande du portail" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip
+Configurez la sortie dans le programme en **impulsion brève** – c'est ainsi que fonctionne le bouton-poussoir de la motorisation du portail. L'état du portail (ouvert / en mouvement) se lit sur l'entrée IN – voir [Raccordement des entrées](./Podłączenie%20wejść.mdx).
+:::
+
+---
+## Autres applications
+- **gâche électrique du portillon** – alimentée par une alimentation séparée via le contact R2 (NO),
+- **éclairage de l'allée** – phase 230 V via le contact du relais (raccordement par un électricien qualifié),
+- **R1 (NC)** – circuits qui doivent être fermés au repos et que le contrôleur ouvre.
+
+:::warning
+Les circuits 230 V doivent être raccordés exclusivement par un électricien qualifié. Ne dépassez pas une puissance totale de 2500 W sur les deux canaux.
+:::

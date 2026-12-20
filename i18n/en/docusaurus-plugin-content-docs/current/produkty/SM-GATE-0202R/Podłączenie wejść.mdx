@@ -1,0 +1,57 @@
+---
+sidebar_position: 3
+sidebar_label: Connecting inputs
+title: Connecting inputs
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Isolated inputs IN 1 and IN 2
+Instructions for connecting buttons, reed switches, limit switches and signals from the gate operator to the inputs of the SM-GATE-0202R controller.
+
+---
+## How the inputs work
+The SM-GATE-0202R has **2 fully galvanically isolated inputs** (optocouplers): **IN 1A / IN 1B** and **IN 2A / IN 2B**.
+Each input has two terminals – the input is active (= 1) when a voltage of **12–24 V AC or DC** appears between **A** and **B**.
+
+- The inputs **have no pull-up** – you must supply the voltage yourself (from a power supply or from another device).
+- Thanks to full isolation you can feed the input with a **signal directly from the gate operator, an alarm control panel or another system** – without connecting grounds with the SmartBob.
+- The inputs accept both direct and alternating voltage (e.g. 24 V AC from the gate warning lamp).
+
+---
+## Example 1 – button, reed switch, limit switch
+Connect terminal **A** permanently to **+24 V**, and place the button (or reed switch) between the power supply **0 V** and terminal **B**.
+Pressing the button closes the circuit – input = 1.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} alt="GATE inputs – permanent +24 V on A, minus through the button on B" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+It also works the other way round: permanent minus on **B**, and plus through the contact on **A**.
+
+---
+## Example 2 – signal directly from the gate or another system
+The inputs are fully isolated, so you can connect **the voltage from the gate operator directly** – e.g. the warning lamp output or a 24 V AC "gate moving" / "gate open" output.
+Connect both signal wires to terminals **A** and **B** of the selected input. You connect a 12 V DC output from an alarm control panel the same way.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} alt="GATE inputs – voltage signal from the gate operator or alarm control panel, without connecting grounds" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+A signal from the gate operator on an IN input lets you show in the app whether the gate is moving or open – without additional sensors.
+:::
+
+---
+## Elements you can connect
+- buttons and doorbell push buttons (momentary),
+- reed switches and limit switches of the gate or wicket gate,
+- photocells with a relay or voltage output,
+- 12–24 V AC/DC voltage outputs from gate operators, alarm control panels and other controllers.
+
+| Parameter | Value |
+|----------|---------|
+| Number of inputs | 2 (IN 1, IN 2) |
+| Type | galvanically isolated (optocoupler) |
+| Signal voltage | 12–24 V AC/DC |
+| Pull-up | none – the voltage is supplied externally |

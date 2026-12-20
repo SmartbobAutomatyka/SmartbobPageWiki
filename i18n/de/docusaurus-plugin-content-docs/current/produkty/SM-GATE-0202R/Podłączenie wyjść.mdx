@@ -1,0 +1,49 @@
+---
+sidebar_position: 4
+sidebar_label: Anschluss der Ausgänge
+title: Anschluss der Ausgänge
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Anschluss der Ausgänge
+Anleitung zum Anschluss des Torantriebs, des Türöffners der Pforte und anderer Verbraucher an die Relaisausgänge der SM-GATE-0202R.
+
+---
+## Relaisausgänge R1 und R2
+
+SM-GATE-0202R hat **2 unabhängige 10-A-Relais** mit potentialfreien Kontakten:
+- **R1** – Anschlüsse **COM** und **NC** (Öffnerkontakt, normalerweise geschlossen),
+- **R2** – Anschlüsse **COM** und **NO** (Schließerkontakt, normalerweise offen).
+
+| Parameter | Wert |
+|----------|---------|
+| Ausgangstyp | potentialfrei (Trockenkontakt) |
+| Max. Wechselspannung | 250 V AC |
+| Max. Gleichspannung | 30 V DC |
+| Max. Strom | 10 A |
+| Leistung | AC1 2500 W, AC3 1500 W, Summe der Kanäle max. 2500 W |
+
+---
+## Beispiel – Steuerung des Torantriebs (potentialfreier Kontakt)
+Die meisten Torantriebe haben einen Steuereingang für den **Schritttaster** (z. B. **COM / PB**, „Schritt für Schritt“, „START“). Schließen Sie daran den Kontakt **R2 (COM, NO)** an – das Relais gibt wie ein Taster einen kurzen Impuls.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} alt="Anschlussplan SM-GATE-0202R mit Torantrieb: R2 → PB, Taster und Reedkontakt an den Eingängen" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/podlaczenie-brama-styk-bezpotencjalowy.webp')} alt="SM-GATE-0202R – potentialfreier Kontakt R2 am Steuereingang des Tors" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip
+Stellen Sie den Ausgang im Programm als **kurzen Impuls** ein – so funktioniert der Taster am Torantrieb. Den Torzustand (offen / in Bewegung) lesen Sie am Eingang IN aus – siehe [Anschluss der Eingänge](./Podłączenie%20wejść.mdx).
+:::
+
+---
+## Weitere Anwendungen
+- **Türöffner der Pforte** – versorgt aus einem separaten Netzteil über den Kontakt R2 (NO),
+- **Beleuchtung der Einfahrt** – Phase 230 V über den Relaiskontakt (Anschluss durch eine Elektrofachkraft),
+- **R1 (NC)** – Stromkreise, die in Ruhe geschlossen sein sollen und von der Steuerung getrennt werden.
+
+:::warning
+230-V-Stromkreise darf ausschließlich eine Elektrofachkraft anschließen. Überschreiten Sie nicht die Gesamtleistung von 2500 W für beide Kanäle.
+:::

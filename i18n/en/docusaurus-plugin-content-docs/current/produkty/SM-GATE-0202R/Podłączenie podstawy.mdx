@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+sidebar_label: Basic connection
+title: Basic connection
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Connecting the controller
+Power supply, network and wiring of the SM-GATE-0202R – a controller for gates, wicket gates and small, independent control points.
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/wyglad.webp')} alt="SM-GATE-0202R" style={{ width: '100%', height: '420px', objectFit: 'contain', borderRadius: '8px' }} />
+
+The controller is mounted on a TH35 rail in the distribution board or in an enclosure next to the gate (4 DIN modules). You can look at all connectors up close in the [3D technical assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=0202R).
+
+---
+## 24 V AC or DC power supply
+
+The SM-GATE-0202R has a **bridge rectifier** on its power input – you can power it with **direct (DC) or alternating (AC) voltage**, in any polarity.
+The power connector has three terminals: **AC, AC, GND**.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} alt="SM-GATE-0202R power supply – 24 V DC from a power supply or 24 V AC from the gate" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+### Example A – 24 V DC power supply
+- power supply **plus (+)** → one of the **AC** terminals,
+- power supply **minus (−)** → **GND**.
+
+
+### Example B – 24 V AC directly from the gate control unit
+Many gate operators have a **24 V AC** output for powering accessories (photocells, receivers). You can power the controller from it without a separate power supply:
+- both 24 V AC wires from the gate control unit → terminals **AC** and **AC** (order does not matter),
+- the **GND** terminal stays **unconnected**.
+
+| Parameter | Value |
+|----------|---------|
+| Supply voltage | 24 V AC/DC (range 20–30 V AC/DC) |
+| Power consumption | 3.6 W (approx. 0.15 A at 24 V) |
+| Power supply | min. 3.6 W – one power supply can feed several controllers |
+| Cable | LgY 1 mm² |
+
+:::warning
+Check that the accessory output of the gate operator has enough power (min. 3.6 W) in addition to the photocells and other loads it already supplies.
+:::
+
+---
+## Network – LAN or Wi-Fi
+The controller needs access to the local network for configuration and communication with the system.
+
+### Option 1: LAN (recommended)
+- Wired Ethernet connection
+- Stable and reliable communication
+- Recommended solution for permanent installations
+
+### Option 2: Wi-Fi
+- Wireless connection to the local network
+- Convenient at a gate with no LAN cable run to it
+- Requires good Wi-Fi coverage – the enclosure at the gate is often metal, check the coverage on site
+
+---
+## Cable types, wiring and plug-in connectors
+
+The SMARTBOB controller has **plug-in connectors** on its inputs and outputs, which allow the device to be removed
+without disconnecting individual wires. Wire ends must be properly prepared before mounting,
+according to the required cross-sections and stripping lengths.
+
+### Recommended wire cross-sections and terminal tightening torque:
+| Socket type | Wire cross-section | Stripping length | Tightening torque |
+|------------|-------------------|----------------------|-----------------|
+| Relay socket | 0.4–2.5 mm² | 7–8 mm | 0.4 Nm |
+| Input socket | 0.4–2.5 mm² | 7–8 mm | 0.4 Nm |
+| Power socket | 0.4–2.5 mm² | 7–8 mm | 0.4 Nm |
+| Voltage measurement socket | 0.4–1.5 mm² | 5–6 mm | 0.2 Nm |
+| RS485 | 0.3–1 mm² | 5–6 mm | 0.2 Nm |
+| 1-WIRE / I2C | 0.3–1 mm² | 5–6 mm | 0.2 Nm |
+
+Mounting recommendations:
+- the plugs **must not be disconnected under voltage**,
+- all loose wires must be protected against accidental short circuit or damage,
+- a damaged plug or socket must be **replaced immediately**.
+
+Use cables suited to the installation conditions to connect the device.
+
+### Cable types and recommended distances:
+| Socket type | Recommended cable type | Recommended distance |
+|------------|--------------------------|----------------------|
+| Relay socket | YDY (NYM) + LgY (H07V-K) in the distribution board | No remarks, according to the design |
+| Input socket | YDY (NYM) + (LgY (H07V-K) or Cat5/6/7 twisted pair / alarm cable) | No remarks, according to the design |
+| Power socket | LgY | up to 5 m |
+| Voltage measurement socket | LgY / Cat5/6/7 twisted pair / alarm cable | up to 5 m |
+| RS485 | Cat5/6/7 twisted pair or bus cable | up to 50 m |
+| 1-WIRE | Cat5/6/7 twisted pair or alarm cable | up to 10 m |
+| I2C | Cat5/6/7 twisted pair or alarm cable | up to 2 m |
+
+Cabling recommendations:
+- separate signal cables from 230V cables,
+- avoid running signal cables parallel to power cables,
+- plan cable routes already at the installation design stage,
+- use separate trays or conduits for different signal types
+
+:::info
+Incorrect cabling may result in:
+- transmission interference,
+- incorrect readings,
+- unstable controller operation.
+:::

@@ -1,0 +1,57 @@
+---
+sidebar_position: 3
+sidebar_label: Raccordement des entrées
+title: Raccordement des entrées
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Entrées isolées IN 1 et IN 2
+Instructions de raccordement des boutons-poussoirs, contacts reed, fins de course et signaux de la motorisation du portail aux entrées du contrôleur SM-GATE-0202R.
+
+---
+## Fonctionnement des entrées
+Le SM-GATE-0202R dispose de **2 entrées entièrement isolées galvaniquement** (optocoupleurs) : **IN 1A / IN 1B** et **IN 2A / IN 2B**.
+Chaque entrée comporte deux bornes – l'entrée est active (= 1) lorsqu'une tension de **12–24 V AC ou DC** apparaît entre **A** et **B**.
+
+- Les entrées **n'ont pas de résistance de rappel (pull-up)** – vous devez fournir la tension vous-même (depuis une alimentation ou un autre appareil).
+- Grâce à l'isolation complète, vous pouvez appliquer sur l'entrée **un signal provenant directement de la motorisation du portail, d'une centrale d'alarme ou d'un autre système** – sans relier les masses au SmartBob.
+- Les entrées acceptent aussi bien une tension continue qu'alternative (par ex. 24 V AC du feu clignotant du portail).
+
+---
+## Exemple 1 – bouton-poussoir, contact reed, fin de course
+Reliez en permanence la borne **A** au **+24 V**, et placez le bouton-poussoir (ou le contact reed) entre le **0 V** de l'alimentation et la borne **B**.
+Un appui sur le bouton ferme le circuit – entrée = 1.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} alt="Entrées GATE – +24 V permanent sur A, moins via le bouton-poussoir sur B" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+L'inverse est également possible : moins permanent sur **B**, et plus via le contact sur **A**.
+
+---
+## Exemple 2 – signal provenant directement du portail ou d'un autre système
+Les entrées sont entièrement isolées, vous pouvez donc raccorder **directement une tension provenant de la motorisation du portail** – par ex. la sortie du feu clignotant ou une sortie 24 V AC « portail en mouvement » / « portail ouvert ».
+Raccordez les deux fils du signal aux bornes **A** et **B** de l'entrée choisie. Une sortie 12 V DC d'une centrale d'alarme se raccorde de la même manière.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} alt="Entrées GATE – signal de tension de la motorisation du portail ou d'une centrale d'alarme, sans relier les masses" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+Le signal de la motorisation du portail sur l'entrée IN permet d'afficher dans l'application si le portail est en mouvement ou ouvert – sans capteurs supplémentaires.
+:::
+
+---
+## Éléments que vous pouvez raccorder
+- boutons-poussoirs et boutons de sonnette (monostables),
+- contacts reed et fins de course du portail ou du portillon,
+- photocellules avec sortie relais ou sortie en tension,
+- sorties en tension 12–24 V AC/DC des motorisations de portail, centrales d'alarme et autres contrôleurs.
+
+| Paramètre | Valeur |
+|----------|---------|
+| Nombre d'entrées | 2 (IN 1, IN 2) |
+| Type | isolées galvaniquement (optocoupleur) |
+| Tension du signal | 12–24 V AC/DC |
+| Rappel (pull-up) | aucun – la tension est fournie de l'extérieur |

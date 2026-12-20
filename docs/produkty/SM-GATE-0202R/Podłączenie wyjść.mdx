@@ -1,0 +1,47 @@
+---
+sidebar_position: 4
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Podłączenie wyjść
+Instrukcja podłączenia napędu bramy, elektrozaczepu furtki i innych odbiorników do wyjść przekaźnikowych SM-GATE-0202R.
+
+---
+## Wyjścia przekaźnikowe R1 i R2
+
+SM-GATE-0202R ma **2 niezależne przekaźniki 10 A** ze stykami bezpotencjałowymi:
+- **R1** – zaciski **COM** i **NC** (styk normalnie zamknięty),
+- **R2** – zaciski **COM** i **NO** (styk normalnie otwarty).
+
+| Parametr | Wartość |
+|----------|---------|
+| Typ wyjścia | bezpotencjałowe (suchy styk) |
+| Maksymalne napięcie AC | 250 V AC |
+| Maksymalne napięcie DC | 30 V DC |
+| Maksymalny prąd | 10 A |
+| Moc | AC1 2500 W, AC3 1500 W, suma kanałów maks. 2500 W |
+
+---
+## Przykład – sterowanie napędem bramy (styk bezpotencjałowy)
+Większość napędów bram ma wejście sterujące **przycisku krokowego** (np. **COM / PB**, „krok po kroku”, „START”). Podłącz do niego styk **R2 (COM, NO)** – przekaźnik daje krótki impuls jak przycisk.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/brama-pl.webp?v=g1')} alt="Schemat podłączenia SM-GATE-0202R z napędem bramy: R2 → PB, klawisz i kontaktron na wejściach" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/podlaczenie-brama-styk-bezpotencjalowy.webp')} alt="SM-GATE-0202R – styk bezpotencjałowy R2 do wejścia sterującego bramy" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip
+Wyjście ustaw w programie jako **krótki impuls** – tak działa przycisk na napędzie bramy. Stan bramy (otwarta / w ruchu) odczytasz na wejściu IN – zobacz [Podłączenie wejść](./Podłączenie%20wejść.mdx).
+:::
+
+---
+## Inne zastosowania
+- **elektrozaczep furtki** – zasilany z osobnego zasilacza przez styk R2 (NO),
+- **oświetlenie podjazdu** – faza 230 V przez styk przekaźnika (podłącza elektryk z uprawnieniami),
+- **R1 (NC)** – obwody, które w spoczynku mają być zamknięte, a sterownik je rozłącza.
+
+:::warning
+Obwody 230 V podłącza wyłącznie elektryk z uprawnieniami. Nie przekraczaj łącznej mocy 2500 W na oba kanały.
+:::

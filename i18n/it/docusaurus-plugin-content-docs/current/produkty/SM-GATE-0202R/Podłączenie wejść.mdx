@@ -1,0 +1,57 @@
+---
+sidebar_position: 3
+sidebar_label: Collegamento degli ingressi
+title: Collegamento degli ingressi
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Ingressi isolati IN 1 e IN 2
+Istruzioni per il collegamento di pulsanti, contatti reed, finecorsa e segnali dell'automatismo del cancello agli ingressi del controller SM-GATE-0202R.
+
+---
+## Come funzionano gli ingressi
+L'SM-GATE-0202R dispone di **2 ingressi completamente isolati galvanicamente** (fotoaccoppiatori): **IN 1A / IN 1B** e **IN 2A / IN 2B**.
+Ogni ingresso ha due morsetti – l'ingresso è attivo (= 1) quando tra **A** e **B** è presente una tensione di **12–24 V AC o DC**.
+
+- Gli ingressi **non hanno pull-up** – la tensione deve essere fornita dall'esterno (da un alimentatore o da un altro dispositivo).
+- Grazie all'isolamento completo si può portare all'ingresso **un segnale direttamente dall'automatismo del cancello, dalla centrale d'allarme o da un altro sistema** – senza collegare le masse con lo SmartBob.
+- Gli ingressi accettano sia tensione continua sia alternata (ad es. 24 V AC dal lampeggiante del cancello).
+
+---
+## Esempio 1 – pulsante, contatto reed, finecorsa
+Collegare in modo permanente il morsetto **A** a **+24 V** e inserire il pulsante (o il contatto reed) tra lo **0 V** dell'alimentatore e il morsetto **B**.
+La pressione del pulsante chiude il circuito – ingresso = 1.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-klawisz-pl.webp?v=g1')} alt="Ingressi GATE – +24 V fisso su A, negativo tramite pulsante su B" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+È possibile anche il contrario: negativo fisso su **B** e positivo tramite il contatto su **A**.
+
+---
+## Esempio 2 – segnale direttamente dal cancello o da un altro sistema
+Gli ingressi sono completamente isolati, quindi si può collegare **direttamente la tensione dall'automatismo del cancello** – ad es. l'uscita del lampeggiante oppure l'uscita 24 V AC „cancello in movimento” / „cancello aperto”.
+Collegare entrambi i fili del segnale ai morsetti **A** e **B** dell'ingresso scelto. Allo stesso modo si collega l'uscita 12 V DC di una centrale d'allarme.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/wejscia-sygnal-brama-pl.webp?v=g1')} alt="Ingressi GATE – segnale in tensione dall'automatismo del cancello o dalla centrale d'allarme, senza collegare le masse" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+Il segnale dell'automatismo del cancello sull'ingresso IN permette di mostrare nell'app se il cancello è in movimento o aperto – senza sensori aggiuntivi.
+:::
+
+---
+## Elementi collegabili
+- pulsanti e pulsanti da campanello (monostabili),
+- contatti reed e finecorsa del cancello o del cancelletto,
+- fotocellule con uscita a relè o in tensione,
+- uscite in tensione 12–24 V AC/DC di automatismi per cancelli, centrali d'allarme e altri controller.
+
+| Parametro | Valore |
+|----------|---------|
+| Numero di ingressi | 2 (IN 1, IN 2) |
+| Tipo | isolati galvanicamente (fotoaccoppiatore) |
+| Tensione del segnale | 12–24 V AC/DC |
+| Pull-up | nessuno – la tensione viene fornita dall'esterno |

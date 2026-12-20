@@ -1,0 +1,107 @@
+---
+sidebar_position: 2
+sidebar_label: Collegamento di base
+title: Collegamento di base
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Collegamento del controller
+Alimentazione, rete e cavi del controller SM-GATE-0202R – il controller per cancelli, cancelletti pedonali e piccoli punti di comando indipendenti.
+
+<img src={useBaseUrl('/img/SM-GATE-0202R/render/wyglad.webp')} alt="SM-GATE-0202R" style={{ width: '100%', height: '420px', objectFit: 'contain', borderRadius: '8px' }} />
+
+Il controller si monta su guida TH35 nel quadro elettrico oppure in una cassetta vicino al cancello (4 moduli DIN). Tutti i connettori si possono osservare da vicino nell'[assistente tecnico 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=0202R).
+
+---
+## Alimentazione 24 V AC oppure DC
+
+L'SM-GATE-0202R ha sull'ingresso di alimentazione un **ponte raddrizzatore** – può essere alimentato con tensione **continua (DC) oppure alternata (AC)**, con qualsiasi polarità.
+Il connettore di alimentazione ha tre morsetti: **AC, AC, GND**.
+
+<a href={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} target="_blank">
+<img src={useBaseUrl('/img/SM-GATE-0202R/schemat/zasilanie-pl.webp?v=g1')} alt="Alimentazione SM-GATE-0202R – 24 V DC da alimentatore oppure 24 V AC dal cancello" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+### Esempio A – alimentatore 24 V DC
+- **positivo (+)** dell'alimentatore → uno dei morsetti **AC**,
+- **negativo (−)** dell'alimentatore → **GND**.
+
+
+### Esempio B – 24 V AC direttamente dalla centrale del cancello
+Molti automatismi per cancelli hanno un'uscita **24 V AC** per alimentare gli accessori (fotocellule, ricevitori). Da essa si può alimentare il controller senza un alimentatore separato:
+- entrambi i fili 24 V AC della centrale del cancello → morsetti **AC** e **AC** (l'ordine è indifferente),
+- il morsetto **GND** resta **libero**.
+
+| Parametro | Valore |
+|----------|---------|
+| Tensione di alimentazione | 24 V AC/DC (intervallo 20–30 V AC/DC) |
+| Potenza assorbita | 3,6 W (circa 0,15 A a 24 V) |
+| Alimentatore | min. 3,6 W – un alimentatore può alimentare più controller |
+| Cavo | LgY 1 mm² |
+
+:::warning
+Verificare che l'uscita accessori dell'automatismo del cancello abbia potenza sufficiente (min. 3,6 W) oltre alle fotocellule e agli altri carichi che già alimenta.
+:::
+
+---
+## Rete – LAN oppure Wi-Fi
+Il controller necessita dell'accesso alla rete locale per la configurazione e la comunicazione con il sistema.
+
+### Opzione 1: LAN (consigliata)
+- Collegamento Ethernet cablato
+- Comunicazione stabile e affidabile
+- Soluzione consigliata per installazioni permanenti
+
+### Opzione 2: Wi-Fi
+- Collegamento wireless alla rete locale
+- Comoda vicino a un cancello dove non arriva il cavo LAN
+- Richiede una buona copertura Wi-Fi – la cassetta vicino al cancello è spesso metallica, verificare la copertura sul posto
+
+---
+## Tipi di cavo, cablaggio e morsettiere estraibili
+
+Il controller SMARTBOB dispone di **morsettiere estraibili** su ingressi e uscite, che consentono di rimuovere il dispositivo
+senza scollegare i singoli conduttori. Le estremità dei conduttori devono essere preparate correttamente prima del montaggio,
+secondo le sezioni e le lunghezze di spelatura richieste.
+
+### Sezioni dei conduttori consigliate e coppia di serraggio dei morsetti:
+| Tipo di connettore | Sezione del conduttore | Lunghezza di spelatura | Coppia di serraggio |
+|------------|-------------------|----------------------|-----------------|
+| Connettore relè | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Connettore ingressi | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Connettore di alimentazione | 0,4–2,5 mm² | 7–8 mm | 0,4 Nm |
+| Connettore misura tensione | 0,4–1,5 mm² | 5–6 mm | 0,2 Nm |
+| RS485 | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+| 1-WIRE / I2C | 0,3–1 mm² | 5–6 mm | 0,2 Nm |
+
+Raccomandazioni di montaggio:
+- le spine **non devono essere scollegate sotto tensione**,
+- tutti i conduttori liberi devono essere protetti da cortocircuiti accidentali o danni,
+- una spina o un connettore danneggiati devono essere **sostituiti immediatamente**.
+
+Per collegare il dispositivo utilizzare cavi adatti alle condizioni di installazione.
+
+### Tipi di cavo e distanze consigliate:
+| Tipo di connettore | Tipo di cavo consigliato | Distanza consigliata |
+|------------|--------------------------|----------------------|
+| Connettore relè | YDY (NYM) + LgY (H07V-K) nel quadro elettrico | Nessuna limitazione, secondo il progetto |
+| Connettore ingressi | YDY (NYM) + (LgY (H07V-K) o doppino Cat5/6/7 / cavo per allarme) | Nessuna limitazione, secondo il progetto |
+| Connettore di alimentazione | LgY | fino a 5 m |
+| Connettore misura tensione | LgY / doppino Cat5/6/7 / cavo per allarme | fino a 5 m |
+| RS485 | Doppino Cat5/6/7 o cavo bus | fino a 50 m |
+| 1-WIRE | Doppino Cat5/6/7 o cavo per allarme | fino a 10 m |
+| I2C | Doppino Cat5/6/7 o cavo per allarme | fino a 2 m |
+
+Raccomandazioni per il cablaggio:
+- separare i cavi di segnale dai cavi 230V,
+- evitare di posare i cavi di segnale in parallelo ai cavi di potenza,
+- pianificare i percorsi dei cavi già in fase di progettazione dell'impianto,
+- utilizzare canaline o tubi separati per i diversi tipi di segnale
+
+:::info
+Un cablaggio errato può causare:
+- disturbi di trasmissione,
+- letture errate,
+- funzionamento instabile del controller.
+:::
