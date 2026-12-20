@@ -84,7 +84,7 @@
     "description": "The generated-index page description for category 'SUPLA' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.LOX": {
-    "message": "LOX",
+    "message": "WEBSOCKET+UDP (LOX)",
     "description": "The label for category 'LOX' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.LOX.link.generated-index.description": {
@@ -100,7 +100,7 @@
     "description": "The generated-index page description for category 'HOME ASSISTANT' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.AMP": {
-    "message": "AMP",
+    "message": "MQTT (AMP)",
     "description": "The label for category 'AMP' in sidebar 'tutorialSidebar'"
   },
   "sidebar.tutorialSidebar.category.AMP.link.generated-index.description": {
