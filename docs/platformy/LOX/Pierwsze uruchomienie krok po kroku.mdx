@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Pierwsze uruchomienie krok po kroku (UDP i WebSocket)
+
+Ta strona opisuje słownie ten sam proces co [samouczek SMARTBOBSOFT (UDP/WS/MQTT) w Asystencie 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws) – możesz czytać i równocześnie klikać w samouczku.
+Sterownik SMARTBOB z oprogramowaniem **SMARTBOBSOFT** pracuje jako moduł wejść i wyjść **centrali systemu automatyki** (np. LOX): stany wejść wysyła do centrali, a centrala steruje jego przekaźnikami.
+Przykład dotyczy **SM-LITE-1616R**, ale kroki są takie same dla każdego sterownika SMARTBOB z SMARTBOBSOFT.
+
+:::info Co będzie potrzebne
+- sterownik SMARTBOB z oprogramowaniem **SMARTBOBSOFT** i **zasilacz 24 V DC**,
+- **router** (DHCP) i kable **LAN** do sterownika i centrali,
+- **centrala systemu automatyki** w tej samej sieci,
+- **laptop** z przeglądarką i **konfiguratorem centrali**,
+- telefon z aplikacją centrali (opcjonalnie).
+:::
+
+:::note Konfigurator centrali to oprogramowanie zewnętrzne
+Konfigurator i aplikację centrali dostarcza **producent centrali** – nie są częścią SMARTBOB. Nazwy menu w tej instrukcji są ogólne; w Twoim konfiguratorze mogą brzmieć trochę inaczej.
+:::
+
+---
+
+## 1. Sterownik, zasilacz i centrala na stole
+
+Pierwszą konfigurację zrób na biurku. Podłącz zasilacz 24 V DC do sterownika: **+V → +24V**, **−V → GND**. Obok postaw router, centralę i laptop.
+
+:::warning
+Sterownik zasilaj **zawsze z zasilacza 24 V DC**. Stronę **230 V** (lampy, napędy) podłącza **elektryk z uprawnieniami**.
+:::
+
+## 2. Włącz zasilanie – adres IP
+
+Podłącz kabel LAN z routera do sterownika i włącz zasilacz. Na ekranie OLED na chwilę pojawi się **SMARTBOB**, a potem model, **SMARTBOBSOFT** i **adres IP** pobrany z routera.
+
+Brak sieci? Sterownik uruchamia własny punkt dostępowy Wi-Fi (nazwa z modelem i końcówką MAC, hasło **12345678**). Połącz się z nim, otwórz `http://192.168.4.1` i ustaw sieć.
+
+## 3. Panel WWW sterownika – stały adres IP
+
+Na laptopie wpisz w przeglądarce adres z OLED, np. `http://192.168.0.36` – otworzy się panel **SMARTBOBSOFT**.
+W zakładce **Sieć** zaznacz **Statyczny adres IP** (IP, brama, maska, DNS) i kliknij **Zapisz**.
+Centrala wysyła polecenia na konkretny adres – nie może się zmieniać. Możesz też zarezerwować adres w routerze.
+
+## 4. Aktualne oprogramowanie SMARTBOBSOFT
+
+W zakładce **Zarządzanie** sprawdzisz wersję oprogramowania. Nowe wersje dla każdego modelu są na GitHubie:
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Aktualizacja: plik pakietu dla **tego modelu** → **Wgraj pakiet** – konfiguracja zostaje.
+
+:::danger
+Nigdy nie wgrywaj pliku innego modelu – modele mają inne mapowanie wejść i wyjść. Sterownik z innym programem (np. ESPHome) wgrywasz raz kablem USB-C plikiem `…-full-….bin` od adresu `0x0`.
+:::
+
+## 5. Wybierz protokół: UDP albo WebSocket
+
+Na stronie **Sieć** w polu **Integracja** wybierz sposób łączenia z centralą i kliknij **Zapisz**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Samouczek – wybór protokołu UDP albo WebSocket w panelu SMARTBOBSOFT" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Szyfrowanie | nie | **tak** (TLS) |
+| Logowanie | brak | login + token |
+| Opóźnienie | **najmniejsze** | małe |
+| Sterownik wie, że centrala padła | nie | **tak** – ping co ok. 1 s |
+| Centrala wie, że sterownik padł | nie | **tak** – odpytywanie co 10 s |
+
+W domowej sieci lokalnej **UDP** jest najprostszy i najszybszy. **WebSocket** wybierz, gdy centrala wymaga szyfrowanych połączeń, sieć jest współdzielona albo awaria sterownika lub centrali musi być od razu widoczna (alarmy, ogrzewanie, bramy).
+
+## 6. Ustawienia połączenia i pliki XML
+
+### UDP
+W zakładce **UDP** wpisz **IP centrali**. Porty zostaw domyślne – centrala nasłuchuje na **8000**, sterownik na **7000** (pliki XML mają je już wpisane). Kliknij **Zapisz**, a potem **Pobierz XML wejść** i **Pobierz XML przekaźników**.
+
+### WebSocket
+W zakładce **WebSocket** wpisz:
+- **Host WSS** – nazwę centrali zgodną z jej certyfikatem, **nie** sam adres IP. Zwykle ma postać `192-168-0-20.NUMER-SERYJNY.domena-producenta`. Zobaczysz ją, wpisując w przeglądarce `http://<IP centrali>` – centrala przekieruje na swoją nazwę.
+- **Port** **443** i **login** użytkownika centrali.
+
+Kliknij **Pobierz token** – sterownik zaloguje się i zapisze token (hasło nie jest przechowywane). Trwa to kilka sekund; jeśli token nie pojawi się w ciągu pół minuty, kliknij ponownie. Potem **Zapisz** i pobierz **pliki XML** wejść i przekaźników.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Samouczek – zakładka WebSocket: host, port, login, token i pliki XML" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip Jak działa WebSocket w SMARTBOBSOFT
+- Zmiany wejść sterownik wysyła **od razu** przez WebSocket.
+- Centrala dodatkowo **co 10 s odpytuje** sterownik przez HTTP – to zapas, gdy połączenie chwilowo padnie, i sposób na wykrycie awarii sterownika.
+- Przekaźniki centrala przełącza poleceniami HTTP z **kluczem sterownika** – klucz jest już w pliku XML, nie zmieniaj go.
+- Sterownik potrzebuje **czasu z internetu (NTP)**, żeby sprawdzić certyfikat i token.
+:::
+
+## 7. Szablony w konfiguratorze centrali
+
+1. Otwórz projekt w **konfiguratorze centrali** i połącz się z centralą.
+2. W drzewie projektu zaznacz **Wejścia wirtualne** i użyj funkcji **importu szablonu urządzenia** → plik XML **wejść**.
+   Jeśli konfigurator ostrzeże, że adres w szablonie trzeba dopasować – zatwierdź, adres sterownika jest już w pliku.
+3. To samo dla **Wyjść wirtualnych** z plikiem XML **przekaźników**.
+
+W drzewie pojawią się wszystkie wejścia, czujniki i przekaźniki sterownika z nazwami `SM-<model>-<końcówka MAC>-IN1`, `…-R1` itd.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Samouczek – wejścia wirtualne sterownika po imporcie szablonu" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Jeden protokół naraz
+Importuj szablony **tylko jednego protokołu**. UDP i WebSocket używają tych samych nazw wejść – centrala nie rozróżni dwóch kopii. Zmieniasz protokół? Najpierw usuń stare urządzenie z projektu.
+:::
+
+## 8. Program: przycisk → lampa
+
+Przeciągnij na stronę programu wejście `…-IN1` i przekaźnik `…-R1`, wstaw blok **przełącznika** (każdy impuls na wejściu zmienia stan wyjścia) i połącz: IN1 → wejście impulsowe bloku, wyjście bloku → R1. To samo dla IN2 → R2. Na koniec **zapisz projekt w centrali**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Samouczek – program: wejście IN1, blok przełącznika, przekaźnik R1" style={{ width: '100%', borderRadius: '8px' }} />
+
+Centrala po zapisie może się na chwilę zrestartować – sterownik połączy się ponownie sam (do minuty).
+Całą logikę (sceny, czasy, rolety, centralne wyłączanie) robisz w centrali. Lokalne połączenie wejście → przekaźnik w sterowniku (zakładka **Input/Relay**) możesz zostawić jako zapas na wypadek awarii centrali.
+
+## 9. Test na stole: przyciski i lampy
+
+Podłącz przycisk do wejścia **IN 01** i naciśnij: sterownik wysyła stan wejścia do centrali, program w centrali przełącza przekaźnik **R1** – lampa się zapala. Z aplikacji centrali na telefonie sterujesz tymi samymi lampami.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Samouczek – test na stole: przyciski, lampy 230 V i aplikacja centrali" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Przyciski domyślnie zwierają wejście do **GND** (reakcja na minus – zakładka **Konfiguracja**).
+- **SM-GATE-0202R** ma wejścia **izolowane** – IN 1A / IN 2A na stałe do +24 V, przycisk między 0 V a IN 1B / IN 2B.
+
+## 10. Awaria: co widzi centrala, a co sterownik
+
+Tu najlepiej widać różnicę między protokołami. W samouczku możesz to sprawdzić przyciskami **Odłącz zasilanie sterownika** i **Odłącz centralę**.
+
+| Co się stało | UDP | WebSocket |
+|---|---|---|
+| Sterownik stracił zasilanie | centrala **nie wie** – wejścia pokazują ostatni stan, kliknięcie w aplikacji nic nie zmienia | po maks. **10 s** centrala oznacza sterownik jako **nie odpowiada** (czerwona kropka), możesz ustawić powiadomienie |
+| Centrala padła albo restartuje się | sterownik wysyła pakiety „w ciemno”, w LOGS **bez błędu** | sterownik w ciągu ok. **1 s** wykrywa brak odpowiedzi na ping, LOGS pokazują błąd i ponowne łączenie; po powrocie centrali łączy się sam |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Samouczek – WebSocket: centrala oznacza sterownik jako nie odpowiada" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Samouczek – WebSocket: LOGS sterownika po zerwaniu połączenia z centralą" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnostyka – zakładka LOGS
+
+Zakładka **LOGS** w panelu sterownika pokazuje liczniki **OK / ERROR**, ostatnią udaną i ostatnią błędną wymianę z centralą. Przy błędach przy LOGS pojawia się czerwony znacznik **ERROR**.
+
+| Objaw | Przyczyna i rozwiązanie |
+|---|---|
+| UDP: brak reakcji centrali | zły **IP centrali** albo porty inne niż w plikach XML, sterownik bez stałego IP, zapora w sieci |
+| WebSocket: brak połączenia | w **Host WSS** wpisany sam adres IP zamiast nazwy z certyfikatu, brak czasu NTP, wygasły token – kliknij **Pobierz token** ponownie |
+| `404` / `NACK` w LOGS | centrala nie ma wejścia o tej nazwie – szablon nie został zaimportowany albo projekt nie jest zapisany w centrali |
+| kilka błędów zaraz po zapisie projektu | centrala się restartuje – minie samo w ciągu minuty |
+
+## 12. Montaż w rozdzielnicy
+
+Gotowe – sterownik działa z centralą. Załóż pokrywę, odłącz zasilanie i zamontuj sterownik na **szynie TH35** w rozdzielnicy z zasilaczem 24 V DC i kablem LAN. Ustawienia zostają w sterowniku, a program w centrali.

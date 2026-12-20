@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Prima messa in servizio passo dopo passo (UDP e WebSocket)
+
+Questa pagina descrive a parole la stessa procedura del [tutorial SMARTBOBSOFT (UDP/WS/MQTT) nell’Assistente 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws&lang=it) – puoi leggere e contemporaneamente fare clic nel tutorial.
+Il controller SMARTBOB con il software **SMARTBOBSOFT** funziona come modulo di ingressi e uscite della **centrale del sistema di automazione** (ad es. LOX): invia gli stati degli ingressi alla centrale e la centrale comanda i suoi relè.
+L’esempio riguarda l’**SM-LITE-1616R**, ma i passi sono gli stessi per ogni controller SMARTBOB con SMARTBOBSOFT.
+
+:::info Cosa serve
+- un controller SMARTBOB con il software **SMARTBOBSOFT** e un **alimentatore 24 V DC**,
+- un **router** (DHCP) e cavi **LAN** per il controller e la centrale,
+- una **centrale del sistema di automazione** nella stessa rete,
+- un **portatile** con browser e il **configuratore della centrale**,
+- uno smartphone con l’app della centrale (opzionale).
+:::
+
+:::note Il configuratore della centrale è un software esterno
+Il configuratore e l’app della centrale sono forniti dal **produttore della centrale** – non fanno parte di SMARTBOB. I nomi dei menu in queste istruzioni sono generici; nel tuo configuratore possono essere leggermente diversi.
+:::
+
+---
+
+## 1. Controller, alimentatore e centrale sul tavolo
+
+Esegui la prima configurazione su una scrivania. Collega l’alimentatore 24 V DC al controller: **+V → +24V**, **−V → GND**. Accanto metti il router, la centrale e il portatile.
+
+:::warning
+Alimenta il controller **sempre con l’alimentatore 24 V DC**. Il lato **230 V** (lampade, motori) va collegato da un **elettricista abilitato**.
+:::
+
+## 2. Accensione – indirizzo IP
+
+Collega il cavo LAN dal router al controller e accendi l’alimentatore. Sul display OLED compare per un attimo **SMARTBOB**, poi il modello, **SMARTBOBSOFT** e l’**indirizzo IP** ottenuto dal router.
+
+Nessuna rete? Il controller avvia un proprio punto di accesso Wi-Fi (nome con il modello e la parte finale del MAC, password **12345678**). Collegati a esso, apri `http://192.168.4.1` e imposta la rete.
+
+## 3. Pannello web del controller – indirizzo IP fisso
+
+Sul portatile digita nel browser l’indirizzo mostrato sull’OLED, ad es. `http://192.168.0.36` – si apre il pannello **SMARTBOBSOFT**.
+Nella scheda **Sieć** (Rete) seleziona **Statyczny adres IP** (Indirizzo IP statico: IP, gateway, maschera, DNS) e fai clic su **Zapisz** (Salva).
+La centrale invia i comandi a un indirizzo preciso – non deve cambiare. Puoi anche riservare l’indirizzo nel router.
+
+## 4. Software SMARTBOBSOFT aggiornato
+
+Nella scheda **Zarządzanie** (Gestione) verifichi la versione del software. Le nuove versioni per ogni modello sono su GitHub:
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Aggiornamento: file del pacchetto per **questo modello** → **Wgraj pakiet** (Carica pacchetto) – la configurazione resta.
+
+:::danger
+Non caricare mai il file di un altro modello – i modelli hanno una mappatura diversa di ingressi e uscite. Su un controller con un altro programma (ad es. ESPHome) carichi una volta, via cavo USB-C, il file `…-full-….bin` dall’indirizzo `0x0`.
+:::
+
+## 5. Scegli il protocollo: UDP o WebSocket
+
+Nella pagina **Sieć** (Rete), nel campo **Integracja** (Integrazione), scegli il modo di collegamento con la centrale e fai clic su **Zapisz** (Salva).
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Tutorial – scelta del protocollo UDP o WebSocket nel pannello SMARTBOBSOFT" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Cifratura | no | **sì** (TLS) |
+| Accesso | nessuno | login + token |
+| Latenza | **minima** | bassa |
+| Il controller sa che la centrale è guasta | no | **sì** – ping ogni 1 s circa |
+| La centrale sa che il controller è guasto | no | **sì** – interrogazione ogni 10 s |
+
+In una rete locale domestica **UDP** è il più semplice e il più veloce. Scegli **WebSocket** quando la centrale richiede connessioni cifrate, la rete è condivisa oppure un guasto del controller o della centrale deve essere subito visibile (allarmi, riscaldamento, cancelli).
+
+## 6. Impostazioni di connessione e file XML
+
+### UDP
+Nella scheda **UDP** inserisci l’**IP della centrale**. Lascia le porte predefinite – la centrale ascolta sulla **8000**, il controller sulla **7000** (i file XML le contengono già). Fai clic su **Zapisz** (Salva), poi su **Pobierz XML wejść** (Scarica XML ingressi) e **Pobierz XML przekaźników** (Scarica XML relè).
+
+### WebSocket
+Nella scheda **WebSocket** inserisci:
+- **Host WSS** – il nome della centrale corrispondente al suo certificato, **non** il solo indirizzo IP. Di solito ha la forma `192-168-0-20.NUMER-SERYJNY.domena-producenta`. Lo vedi digitando nel browser `http://<IP centrali>` – la centrale reindirizza al proprio nome.
+- **Porta** **443** e **login** dell’utente della centrale.
+
+Fai clic su **Pobierz token** (Ottieni token) – il controller effettua l’accesso e salva il token (la password non viene memorizzata). Ci vogliono alcuni secondi; se il token non compare entro mezzo minuto, fai clic di nuovo. Poi **Zapisz** (Salva) e scarica i **file XML** degli ingressi e dei relè.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Tutorial – scheda WebSocket: host, porta, login, token e file XML" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip Come funziona WebSocket in SMARTBOBSOFT
+- Il controller invia le variazioni degli ingressi **subito** tramite WebSocket.
+- Inoltre la centrale **interroga** il controller via HTTP **ogni 10 s** – è una riserva per quando la connessione cade per un momento e un modo per rilevare un guasto del controller.
+- La centrale commuta i relè con comandi HTTP con la **chiave del controller** – la chiave è già nel file XML, non modificarla.
+- Il controller ha bisogno dell’**ora da internet (NTP)** per verificare il certificato e il token.
+:::
+
+## 7. Modelli nel configuratore della centrale
+
+1. Apri il progetto nel **configuratore della centrale** e collegati alla centrale.
+2. Nell’albero del progetto seleziona **Ingressi virtuali** e usa la funzione di **importazione del modello di dispositivo** → file XML degli **ingressi**.
+   Se il configuratore avvisa che l’indirizzo nel modello va adattato – conferma, l’indirizzo del controller è già nel file.
+3. Lo stesso per le **Uscite virtuali** con il file XML dei **relè**.
+
+Nell’albero compaiono tutti gli ingressi, i sensori e i relè del controller con i nomi `SM-<model>-<końcówka MAC>-IN1`, `…-R1` ecc.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Tutorial – ingressi virtuali del controller dopo l’importazione del modello" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Un protocollo alla volta
+Importa i modelli di **un solo protocollo**. UDP e WebSocket usano gli stessi nomi di ingressi – la centrale non distingue due copie. Cambi protocollo? Prima elimina il vecchio dispositivo dal progetto.
+:::
+
+## 8. Programma: pulsante → lampada
+
+Trascina nella pagina del programma l’ingresso `…-IN1` e il relè `…-R1`, inserisci un blocco **interruttore** (ogni impulso sull’ingresso cambia lo stato dell’uscita) e collega: IN1 → ingresso a impulsi del blocco, uscita del blocco → R1. Lo stesso per IN2 → R2. Infine **salva il progetto nella centrale**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Tutorial – programma: ingresso IN1, blocco interruttore, relè R1" style={{ width: '100%', borderRadius: '8px' }} />
+
+Dopo il salvataggio la centrale può riavviarsi per un momento – il controller si ricollega da solo (entro un minuto).
+Tutta la logica (scene, tempi, tapparelle, spegnimento centralizzato) la realizzi nella centrale. Il collegamento locale ingresso → relè nel controller (scheda **Input/Relay**) puoi lasciarlo come riserva in caso di guasto della centrale.
+
+## 9. Test sul tavolo: pulsanti e lampade
+
+Collega un pulsante all’ingresso **IN 01** e premilo: il controller invia lo stato dell’ingresso alla centrale, il programma nella centrale commuta il relè **R1** – la lampada si accende. Dall’app della centrale sullo smartphone comandi le stesse lampade.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Tutorial – test sul tavolo: pulsanti, lampade 230 V e app della centrale" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Per impostazione predefinita i pulsanti chiudono l’ingresso verso **GND** (reazione al negativo – scheda **Konfiguracja** (Configurazione)).
+- L’**SM-GATE-0202R** ha ingressi **isolati** – IN 1A / IN 2A fissi a +24 V, pulsante tra 0 V e IN 1B / IN 2B.
+
+## 10. Guasto: cosa vede la centrale e cosa il controller
+
+Qui si vede meglio la differenza tra i protocolli. Nel tutorial puoi verificarlo con i pulsanti **Scollega l’alimentazione del controller** e **Scollega la centrale**.
+
+| Cosa è successo | UDP | WebSocket |
+|---|---|---|
+| Il controller ha perso l’alimentazione | la centrale **non lo sa** – gli ingressi mostrano l’ultimo stato, un clic nell’app non cambia nulla | entro max **10 s** la centrale segna il controller come **non risponde** (punto rosso), puoi impostare una notifica |
+| La centrale è guasta o si sta riavviando | il controller invia pacchetti „alla cieca”, in LOGS **nessun errore** | entro circa **1 s** il controller rileva la mancata risposta al ping, LOGS mostrano l’errore e la riconnessione; al ritorno della centrale si ricollega da solo |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Tutorial – WebSocket: la centrale segna il controller come non risponde" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Tutorial – WebSocket: LOGS del controller dopo l’interruzione della connessione con la centrale" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnostica – scheda LOGS
+
+La scheda **LOGS** nel pannello del controller mostra i contatori **OK / ERROR**, l’ultimo scambio riuscito e l’ultimo fallito con la centrale. In caso di errori accanto a LOGS compare un indicatore rosso **ERROR**.
+
+| Sintomo | Causa e soluzione |
+|---|---|
+| UDP: la centrale non reagisce | **IP della centrale** errato o porte diverse da quelle nei file XML, controller senza IP fisso, firewall nella rete |
+| WebSocket: nessuna connessione | in **Host WSS** è inserito il solo indirizzo IP invece del nome dal certificato, manca l’ora NTP, token scaduto – fai di nuovo clic su **Pobierz token** (Ottieni token) |
+| `404` / `NACK` in LOGS | la centrale non ha un ingresso con quel nome – il modello non è stato importato o il progetto non è salvato nella centrale |
+| alcuni errori subito dopo il salvataggio del progetto | la centrale si sta riavviando – passa da solo entro un minuto |
+
+## 12. Montaggio nel quadro elettrico
+
+Fatto – il controller funziona con la centrale. Monta il coperchio, scollega l’alimentazione e installa il controller sulla **guida TH35** nel quadro elettrico con l’alimentatore 24 V DC e il cavo LAN. Le impostazioni restano nel controller e il programma nella centrale.

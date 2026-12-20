@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# First setup step by step (UDP and WebSocket)
+
+This page describes in words the same process as the [SMARTBOBSOFT (UDP/WS/MQTT) tutorial in the 3D Assistant](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws&lang=en) – you can read and click through the tutorial at the same time.
+A SMARTBOB controller running **SMARTBOBSOFT** firmware works as an input/output module of a **home automation system's central unit** (e.g. LOX): it sends input states to the central unit, and the central unit controls its relays.
+The example uses the **SM-LITE-1616R**, but the steps are the same for every SMARTBOB controller with SMARTBOBSOFT.
+
+:::info What you will need
+- a SMARTBOB controller with **SMARTBOBSOFT** firmware and a **24 V DC power supply**,
+- a **router** (DHCP) and **LAN** cables for the controller and the central unit,
+- a **home automation central unit** in the same network,
+- a **laptop** with a browser and the **central unit configurator**,
+- a phone with the central unit's app (optional).
+:::
+
+:::note The central unit configurator is third-party software
+The configurator and the app of the central unit are supplied by the **central unit's manufacturer** – they are not part of SMARTBOB. The menu names in this guide are generic; in your configurator they may be worded slightly differently.
+:::
+
+---
+
+## 1. Controller, power supply and central unit on the desk
+
+Do the first configuration on a desk. Connect the 24 V DC power supply to the controller: **+V → +24V**, **−V → GND**. Place the router, the central unit and the laptop next to it.
+
+:::warning
+**Always power the controller from the 24 V DC power supply**. The **230 V** side (lamps, drives) must be connected by a **qualified electrician**.
+:::
+
+## 2. Power on – IP address
+
+Connect a LAN cable from the router to the controller and switch on the power supply. The OLED display briefly shows **SMARTBOB**, then the model, **SMARTBOBSOFT** and the **IP address** obtained from the router.
+
+No network? The controller starts its own Wi-Fi access point (name with the model and the end of the MAC address, password **12345678**). Connect to it, open `http://192.168.4.1` and set up the network.
+
+## 3. Controller web panel – static IP address
+
+On the laptop enter the address from the OLED display in the browser, e.g. `http://192.168.0.36` – the **SMARTBOBSOFT** panel opens.
+In the **Sieć** (Network) tab check **Statyczny adres IP** (Static IP address – IP, gateway, mask, DNS) and click **Zapisz** (Save).
+The central unit sends commands to a specific address – it must not change. You can also reserve the address in the router.
+
+## 4. Up-to-date SMARTBOBSOFT firmware
+
+In the **Zarządzanie** (Management) tab you can check the firmware version. New versions for each model are on GitHub:
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Update: the package file for **this model** → **Wgraj pakiet** (Upload package) – the configuration is kept.
+
+:::danger
+Never upload a file for another model – models have different input and output mapping. A controller running other firmware (e.g. ESPHome) is flashed once over a USB-C cable with the `…-full-….bin` file at address `0x0`.
+:::
+
+## 5. Choose the protocol: UDP or WebSocket
+
+On the **Sieć** page, in the **Integracja** (Integration) field, choose how to connect to the central unit and click **Zapisz**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Tutorial – choosing the UDP or WebSocket protocol in the SMARTBOBSOFT panel" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Encryption | no | **yes** (TLS) |
+| Login | none | login + token |
+| Latency | **lowest** | low |
+| Controller knows the central unit is down | no | **yes** – ping approx. every 1 s |
+| Central unit knows the controller is down | no | **yes** – polling every 10 s |
+
+In a home local network **UDP** is the simplest and fastest. Choose **WebSocket** when the central unit requires encrypted connections, the network is shared, or a failure of the controller or the central unit must be visible immediately (alarms, heating, gates).
+
+## 6. Connection settings and XML files
+
+### UDP
+In the **UDP** tab enter the **central unit IP**. Keep the default ports – the central unit listens on **8000**, the controller on **7000** (the XML files already contain them). Click **Zapisz**, then **Pobierz XML wejść** (Download inputs XML) and **Pobierz XML przekaźników** (Download relays XML).
+
+### WebSocket
+In the **WebSocket** tab enter:
+- **Host WSS** – the central unit's name matching its certificate, **not** just the IP address. It usually has the form `192-168-0-20.NUMER-SERYJNY.domena-producenta`. You will see it by entering `http://<IP centrali>` in the browser – the central unit redirects to its name.
+- **Port** **443** and the central unit user's **login**.
+
+Click **Pobierz token** (Get token) – the controller logs in and stores the token (the password is not stored). This takes a few seconds; if the token does not appear within half a minute, click again. Then click **Zapisz** and download the **XML files** for inputs and relays.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Tutorial – WebSocket tab: host, port, login, token and XML files" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip How WebSocket works in SMARTBOBSOFT
+- The controller sends input changes **immediately** over WebSocket.
+- In addition, the central unit **polls** the controller over HTTP **every 10 s** – a fallback when the connection briefly drops, and a way to detect a controller failure.
+- The central unit switches relays with HTTP commands using the **controller key** – the key is already in the XML file, do not change it.
+- The controller needs **time from the internet (NTP)** to verify the certificate and the token.
+:::
+
+## 7. Templates in the central unit configurator
+
+1. Open the project in the **central unit configurator** and connect to the central unit.
+2. In the project tree select **Virtual inputs** and use the **import device template** function → the **inputs** XML file.
+   If the configurator warns that the address in the template needs to be adjusted – confirm, the controller's address is already in the file.
+3. Do the same for **Virtual outputs** with the **relays** XML file.
+
+All of the controller's inputs, sensors and relays appear in the tree, named `SM-<model>-<końcówka MAC>-IN1`, `…-R1` etc.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Tutorial – the controller's virtual inputs after importing the template" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning One protocol at a time
+Import templates for **only one protocol**. UDP and WebSocket use the same input names – the central unit cannot tell two copies apart. Changing the protocol? First remove the old device from the project.
+:::
+
+## 8. Program: button → lamp
+
+Drag the `…-IN1` input and the `…-R1` relay onto the program page, insert a **switch** block (each pulse on the input toggles the output state) and connect: IN1 → the block's pulse input, the block's output → R1. Do the same for IN2 → R2. Finally **save the project to the central unit**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Tutorial – program: IN1 input, switch block, R1 relay" style={{ width: '100%', borderRadius: '8px' }} />
+
+After saving, the central unit may restart briefly – the controller reconnects by itself (within a minute).
+You build all the logic (scenes, timers, roller blinds, central off) in the central unit. You can keep the local input → relay link in the controller (**Input/Relay** tab) as a fallback in case the central unit fails.
+
+## 9. Desk test: buttons and lamps
+
+Connect a button to input **IN 01** and press it: the controller sends the input state to the central unit, the program in the central unit toggles relay **R1** – the lamp turns on. With the central unit's app on the phone you control the same lamps.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Tutorial – desk test: buttons, 230 V lamps and the central unit's app" style={{ width: '100%', borderRadius: '8px' }} />
+
+- By default buttons short the input to **GND** (reaction to minus – **Konfiguracja** (Configuration) tab).
+- **SM-GATE-0202R** has **isolated** inputs – IN 1A / IN 2A permanently to +24 V, the button between 0 V and IN 1B / IN 2B.
+
+## 10. Failure: what the central unit sees and what the controller sees
+
+This is where the difference between the protocols is most visible. In the tutorial you can check it with the **Disconnect controller power** and **Disconnect central unit** buttons.
+
+| What happened | UDP | WebSocket |
+|---|---|---|
+| The controller lost power | the central unit **does not know** – inputs show the last state, clicking in the app changes nothing | within max. **10 s** the central unit marks the controller as **not responding** (red dot), you can set up a notification |
+| The central unit is down or restarting | the controller sends packets "blindly", **no error** in LOGS | within approx. **1 s** the controller detects the missing ping reply, LOGS show the error and reconnection attempts; when the central unit is back it reconnects by itself |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Tutorial – WebSocket: the central unit marks the controller as not responding" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Tutorial – WebSocket: controller LOGS after the connection to the central unit is lost" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnostics – LOGS tab
+
+The **LOGS** tab in the controller panel shows **OK / ERROR** counters, the last successful and the last failed exchange with the central unit. When errors occur, a red **ERROR** marker appears next to LOGS.
+
+| Symptom | Cause and solution |
+|---|---|
+| UDP: no reaction from the central unit | wrong **central unit IP** or ports different from those in the XML files, controller without a static IP, firewall in the network |
+| WebSocket: no connection | **Host WSS** contains just the IP address instead of the name from the certificate, no NTP time, expired token – click **Pobierz token** again |
+| `404` / `NACK` in LOGS | the central unit has no input with this name – the template was not imported or the project is not saved in the central unit |
+| a few errors right after saving the project | the central unit is restarting – it clears up by itself within a minute |
+
+## 12. Mounting in the distribution board
+
+Done – the controller works with the central unit. Put on the cover, disconnect the power and mount the controller on the **TH35 rail** in the distribution board with the 24 V DC power supply and a LAN cable. The settings stay in the controller, and the program in the central unit.

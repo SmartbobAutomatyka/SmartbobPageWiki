@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# První spuštění krok za krokem (UDP a WebSocket)
+
+Tato stránka popisuje slovy stejný postup jako [průvodce SMARTBOBSOFT (UDP/WS/MQTT) ve 3D asistentovi](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws&lang=cs) – můžete číst a současně klikat v průvodci.
+Řídicí jednotka SMARTBOB s firmwarem **SMARTBOBSOFT** pracuje jako modul vstupů a výstupů **ústředny systému automatizace** (např. LOX): stavy vstupů posílá ústředně a ústředna ovládá její relé.
+Příklad se týká **SM-LITE-1616R**, ale kroky jsou stejné pro každou řídicí jednotku SMARTBOB se SMARTBOBSOFT.
+
+:::info Co budete potřebovat
+- řídicí jednotku SMARTBOB s firmwarem **SMARTBOBSOFT** a **napájecí zdroj 24 V DC**,
+- **router** (DHCP) a kabely **LAN** k jednotce a ústředně,
+- **ústřednu systému automatizace** ve stejné síti,
+- **notebook** s prohlížečem a **konfigurátorem ústředny**,
+- telefon s aplikací ústředny (volitelně).
+:::
+
+:::note Konfigurátor ústředny je software třetí strany
+Konfigurátor a aplikaci ústředny dodává **výrobce ústředny** – nejsou součástí SMARTBOB. Názvy nabídek v tomto návodu jsou obecné; ve vašem konfigurátoru se mohou jmenovat trochu jinak.
+:::
+
+---
+
+## 1. Jednotka, zdroj a ústředna na stole
+
+První konfiguraci proveďte na stole. Připojte zdroj 24 V DC k jednotce: **+V → +24V**, **−V → GND**. Vedle postavte router, ústřednu a notebook.
+
+:::warning
+Jednotku napájejte **vždy ze zdroje 24 V DC**. Stranu **230 V** (svítidla, pohony) zapojuje **elektrikář s oprávněním**.
+:::
+
+## 2. Zapněte napájení – IP adresa
+
+Připojte kabel LAN z routeru do jednotky a zapněte zdroj. Na displeji OLED se na chvíli objeví **SMARTBOB**, poté model, **SMARTBOBSOFT** a **IP adresa** získaná z routeru.
+
+Není síť? Jednotka spustí vlastní přístupový bod Wi-Fi (název s modelem a koncovkou MAC, heslo **12345678**). Připojte se k němu, otevřete `http://192.168.4.1` a nastavte síť.
+
+## 3. Webový panel jednotky – pevná IP adresa
+
+Na notebooku zadejte do prohlížeče adresu z displeje OLED, např. `http://192.168.0.36` – otevře se panel **SMARTBOBSOFT**.
+Na záložce **Sieć** (Síť) zaškrtněte **Statyczny adres IP** (Statická IP adresa – IP, brána, maska, DNS) a klikněte na **Zapisz** (Uložit).
+Ústředna posílá příkazy na konkrétní adresu – ta se nesmí měnit. Adresu můžete také rezervovat v routeru.
+
+## 4. Aktuální firmware SMARTBOBSOFT
+
+Na záložce **Zarządzanie** (Správa) zjistíte verzi firmwaru. Nové verze pro každý model jsou na GitHubu:
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Aktualizace: soubor balíčku pro **tento model** → **Wgraj pakiet** (Nahrát balíček) – konfigurace zůstane zachována.
+
+:::danger
+Nikdy nenahrávejte soubor jiného modelu – modely mají jiné mapování vstupů a výstupů. Do jednotky s jiným firmwarem (např. ESPHome) nahrajete jednou kabelem USB-C soubor `…-full-….bin` od adresy `0x0`.
+:::
+
+## 5. Zvolte protokol: UDP, nebo WebSocket
+
+Na stránce **Sieć** (Síť) v poli **Integracja** (Integrace) zvolte způsob spojení s ústřednou a klikněte na **Zapisz** (Uložit).
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Průvodce – volba protokolu UDP, nebo WebSocket v panelu SMARTBOBSOFT" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Šifrování | ne | **ano** (TLS) |
+| Přihlášení | žádné | login + token |
+| Zpoždění | **nejmenší** | malé |
+| Jednotka ví, že ústředna vypadla | ne | **ano** – ping zhruba každou 1 s |
+| Ústředna ví, že jednotka vypadla | ne | **ano** – dotazování každých 10 s |
+
+V domácí lokální síti je **UDP** nejjednodušší a nejrychlejší. **WebSocket** zvolte, když ústředna vyžaduje šifrovaná spojení, síť je sdílená nebo musí být porucha jednotky či ústředny ihned vidět (alarmy, vytápění, brány).
+
+## 6. Nastavení spojení a soubory XML
+
+### UDP
+Na záložce **UDP** zadejte **IP ústředny**. Porty ponechte výchozí – ústředna naslouchá na **8000**, jednotka na **7000** (soubory XML je už mají vyplněné). Klikněte na **Zapisz** (Uložit) a pak na **Pobierz XML wejść** (Stáhnout XML vstupů) a **Pobierz XML przekaźników** (Stáhnout XML relé).
+
+### WebSocket
+Na záložce **WebSocket** zadejte:
+- **Host WSS** – název ústředny odpovídající jejímu certifikátu, **ne** samotnou IP adresu. Obvykle má tvar `192-168-0-20.NUMER-SERYJNY.domena-producenta`. Zjistíte ho tak, že do prohlížeče zadáte `http://<IP ústředny>` – ústředna přesměruje na svůj název.
+- **Port** **443** a **login** uživatele ústředny.
+
+Klikněte na **Pobierz token** (Získat token) – jednotka se přihlásí a uloží token (heslo se neukládá). Trvá to několik sekund; pokud se token neobjeví do půl minuty, klikněte znovu. Pak **Zapisz** (Uložit) a stáhněte **soubory XML** vstupů a relé.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Průvodce – záložka WebSocket: host, port, login, token a soubory XML" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip Jak funguje WebSocket ve SMARTBOBSOFT
+- Změny vstupů jednotka posílá **okamžitě** přes WebSocket.
+- Ústředna navíc **každých 10 s dotazuje** jednotku přes HTTP – to je záloha pro případ, že spojení na chvíli vypadne, a způsob, jak odhalit poruchu jednotky.
+- Relé ústředna přepíná příkazy HTTP s **klíčem jednotky** – klíč už je v souboru XML, neměňte ho.
+- Jednotka potřebuje **čas z internetu (NTP)**, aby mohla ověřit certifikát a token.
+:::
+
+## 7. Šablony v konfigurátoru ústředny
+
+1. Otevřete projekt v **konfigurátoru ústředny** a připojte se k ústředně.
+2. Ve stromu projektu označte **Virtuální vstupy** a použijte funkci **importu šablony zařízení** → soubor XML **vstupů**.
+   Pokud konfigurátor upozorní, že adresu v šabloně je třeba upravit – potvrďte, adresa jednotky už v souboru je.
+3. Totéž pro **Virtuální výstupy** se souborem XML **relé**.
+
+Ve stromu se objeví všechny vstupy, senzory a relé jednotky s názvy `SM-<model>-<końcówka MAC>-IN1`, `…-R1` atd.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Průvodce – virtuální vstupy jednotky po importu šablony" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Jen jeden protokol najednou
+Importujte šablony **jen jednoho protokolu**. UDP a WebSocket používají stejné názvy vstupů – ústředna dvě kopie nerozliší. Měníte protokol? Nejdřív odstraňte staré zařízení z projektu.
+:::
+
+## 8. Program: tlačítko → svítidlo
+
+Přetáhněte na stránku programu vstup `…-IN1` a relé `…-R1`, vložte blok **přepínače** (každý impulz na vstupu změní stav výstupu) a propojte: IN1 → impulzní vstup bloku, výstup bloku → R1. Totéž pro IN2 → R2. Nakonec **uložte projekt do ústředny**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Průvodce – program: vstup IN1, blok přepínače, relé R1" style={{ width: '100%', borderRadius: '8px' }} />
+
+Ústředna se po uložení může na chvíli restartovat – jednotka se znovu připojí sama (do minuty).
+Celou logiku (scény, časy, rolety, centrální vypnutí) děláte v ústředně. Lokální propojení vstup → relé v jednotce (záložka **Input/Relay**) můžete ponechat jako zálohu pro případ poruchy ústředny.
+
+## 9. Test na stole: tlačítka a svítidla
+
+Připojte tlačítko ke vstupu **IN 01** a stiskněte ho: jednotka pošle stav vstupu ústředně, program v ústředně přepne relé **R1** – svítidlo se rozsvítí. Z aplikace ústředny v telefonu ovládáte stejná svítidla.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Průvodce – test na stole: tlačítka, svítidla 230 V a aplikace ústředny" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Tlačítka ve výchozím stavu spínají vstup na **GND** (reakce na mínus – záložka **Konfiguracja** (Konfigurace)).
+- **SM-GATE-0202R** má **izolované** vstupy – IN 1A / IN 2A trvale na +24 V, tlačítko mezi 0 V a IN 1B / IN 2B.
+
+## 10. Porucha: co vidí ústředna a co jednotka
+
+Tady je rozdíl mezi protokoly vidět nejlépe. V průvodci si to můžete vyzkoušet tlačítky **Odpojit napájení jednotky** a **Odpojit ústřednu**.
+
+| Co se stalo | UDP | WebSocket |
+|---|---|---|
+| Jednotka ztratila napájení | ústředna **neví** – vstupy ukazují poslední stav, kliknutí v aplikaci nic nezmění | nejpozději po **10 s** ústředna označí jednotku jako **neodpovídá** (červená tečka), můžete nastavit upozornění |
+| Ústředna vypadla nebo se restartuje | jednotka posílá pakety „naslepo“, v LOGS **bez chyby** | jednotka zhruba do **1 s** zjistí chybějící odpověď na ping, LOGS ukazují chybu a opakované připojování; po návratu ústředny se připojí sama |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Průvodce – WebSocket: ústředna označí jednotku jako neodpovídá" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Průvodce – WebSocket: LOGS jednotky po přerušení spojení s ústřednou" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnostika – záložka LOGS
+
+Záložka **LOGS** v panelu jednotky ukazuje počítadla **OK / ERROR**, poslední úspěšnou a poslední chybnou výměnu dat s ústřednou. Při chybách se u LOGS objeví červená značka **ERROR**.
+
+| Příznak | Příčina a řešení |
+|---|---|
+| UDP: ústředna nereaguje | chybná **IP ústředny** nebo jiné porty než v souborech XML, jednotka bez pevné IP, firewall v síti |
+| WebSocket: žádné spojení | v **Host WSS** je zadaná samotná IP adresa místo názvu z certifikátu, chybí čas NTP, vypršel token – klikněte znovu na **Pobierz token** (Získat token) |
+| `404` / `NACK` v LOGS | ústředna nemá vstup s tímto názvem – šablona nebyla importována nebo projekt není uložen v ústředně |
+| několik chyb hned po uložení projektu | ústředna se restartuje – do minuty to samo přejde |
+
+## 12. Montáž do rozvaděče
+
+Hotovo – jednotka funguje s ústřednou. Nasaďte kryt, odpojte napájení a namontujte jednotku na **lištu TH35** v rozvaděči se zdrojem 24 V DC a kabelem LAN. Nastavení zůstává v jednotce a program v ústředně.

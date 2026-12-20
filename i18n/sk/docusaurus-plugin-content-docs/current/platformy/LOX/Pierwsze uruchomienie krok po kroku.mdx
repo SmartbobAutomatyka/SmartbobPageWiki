@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Prvé spustenie krok za krokom (UDP a WebSocket)
+
+Táto stránka opisuje slovami ten istý postup ako [sprievodca SMARTBOBSOFT (UDP/WS/MQTT) v 3D asistentovi](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws&lang=sk) – môžete čítať a súčasne klikať v sprievodcovi.
+Riadiaca jednotka SMARTBOB so softvérom **SMARTBOBSOFT** pracuje ako modul vstupov a výstupov **centrály systému automatizácie** (napr. LOX): stavy vstupov posiela centrále a centrála ovláda jej relé.
+Príklad sa týka **SM-LITE-1616R**, ale kroky sú rovnaké pre každú riadiacu jednotku SMARTBOB so SMARTBOBSOFT.
+
+:::info Čo budete potrebovať
+- riadiacu jednotku SMARTBOB so softvérom **SMARTBOBSOFT** a **zdroj 24 V DC**,
+- **router** (DHCP) a káble **LAN** k riadiacej jednotke a centrále,
+- **centrálu systému automatizácie** v tej istej sieti,
+- **notebook** s prehliadačom a **konfigurátorom centrály**,
+- telefón s aplikáciou centrály (voliteľne).
+:::
+
+:::note Konfigurátor centrály je externý softvér
+Konfigurátor a aplikáciu centrály dodáva **výrobca centrály** – nie sú súčasťou SMARTBOB. Názvy menu v tomto návode sú všeobecné; vo vašom konfigurátore sa môžu volať trochu inak.
+:::
+
+---
+
+## 1. Riadiaca jednotka, zdroj a centrála na stole
+
+Prvú konfiguráciu urobte na stole. Pripojte zdroj 24 V DC k riadiacej jednotke: **+V → +24V**, **−V → GND**. Vedľa postavte router, centrálu a notebook.
+
+:::warning
+Riadiacu jednotku napájajte **vždy zo zdroja 24 V DC**. Stranu **230 V** (svietidlá, pohony) zapája **elektrikár s oprávnením**.
+:::
+
+## 2. Zapnite napájanie – IP adresa
+
+Pripojte kábel LAN z routera do riadiacej jednotky a zapnite zdroj. Na displeji OLED sa na chvíľu zobrazí **SMARTBOB** a potom model, **SMARTBOBSOFT** a **IP adresa** získaná z routera.
+
+Žiadna sieť? Riadiaca jednotka spustí vlastný prístupový bod Wi-Fi (názov s modelom a koncovkou MAC, heslo **12345678**). Pripojte sa k nemu, otvorte `http://192.168.4.1` a nastavte sieť.
+
+## 3. Webový panel riadiacej jednotky – pevná IP adresa
+
+Na notebooku zadajte do prehliadača adresu z displeja OLED, napr. `http://192.168.0.36` – otvorí sa panel **SMARTBOBSOFT**.
+V záložke **Sieć** (Sieť) zaškrtnite **Statyczny adres IP** (Statická IP adresa – IP, brána, maska, DNS) a kliknite na **Zapisz** (Uložiť).
+Centrála posiela príkazy na konkrétnu adresu – nesmie sa meniť. Adresu môžete tiež rezervovať v routeri.
+
+## 4. Aktuálny softvér SMARTBOBSOFT
+
+V záložke **Zarządzanie** (Správa) skontrolujete verziu softvéru. Nové verzie pre každý model sú na GitHube:
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Aktualizácia: súbor balíka pre **tento model** → **Wgraj pakiet** (Nahrať balík) – konfigurácia zostáva.
+
+:::danger
+Nikdy nenahrávajte súbor iného modelu – modely majú iné mapovanie vstupov a výstupov. Riadiacu jednotku s iným programom (napr. ESPHome) nahráte raz káblom USB-C súborom `…-full-….bin` od adresy `0x0`.
+:::
+
+## 5. Zvoľte protokol: UDP alebo WebSocket
+
+Na stránke **Sieć** v poli **Integracja** (Integrácia) zvoľte spôsob pripojenia k centrále a kliknite na **Zapisz**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Sprievodca – výber protokolu UDP alebo WebSocket v paneli SMARTBOBSOFT" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Šifrovanie | nie | **áno** (TLS) |
+| Prihlásenie | žiadne | login + token |
+| Oneskorenie | **najmenšie** | malé |
+| Riadiaca jednotka vie, že centrála vypadla | nie | **áno** – ping približne každú 1 s |
+| Centrála vie, že riadiaca jednotka vypadla | nie | **áno** – dopytovanie každých 10 s |
+
+V domácej lokálnej sieti je **UDP** najjednoduchší a najrýchlejší. **WebSocket** zvoľte, keď centrála vyžaduje šifrované spojenia, sieť je zdieľaná alebo porucha riadiacej jednotky či centrály musí byť hneď viditeľná (alarmy, kúrenie, brány).
+
+## 6. Nastavenia spojenia a súbory XML
+
+### UDP
+V záložke **UDP** zadajte **IP centrály**. Porty ponechajte predvolené – centrála počúva na **8000**, riadiaca jednotka na **7000** (súbory XML ich už majú zadané). Kliknite na **Zapisz** a potom na **Pobierz XML wejść** (Stiahnuť XML vstupov) a **Pobierz XML przekaźników** (Stiahnuť XML relé).
+
+### WebSocket
+V záložke **WebSocket** zadajte:
+- **Host WSS** – názov centrály zhodný s jej certifikátom, **nie** samotnú IP adresu. Zvyčajne má tvar `192-168-0-20.NUMER-SERYJNY.domena-producenta`. Uvidíte ho, keď do prehliadača zadáte `http://<IP centrali>` – centrála presmeruje na svoj názov.
+- **Port** **443** a **login** používateľa centrály.
+
+Kliknite na **Pobierz token** (Získať token) – riadiaca jednotka sa prihlási a uloží token (heslo sa neukladá). Trvá to niekoľko sekúnd; ak sa token neobjaví do pol minúty, kliknite znova. Potom **Zapisz** a stiahnite **súbory XML** vstupov a relé.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Sprievodca – záložka WebSocket: host, port, login, token a súbory XML" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip Ako funguje WebSocket v SMARTBOBSOFT
+- Zmeny vstupov posiela riadiaca jednotka **okamžite** cez WebSocket.
+- Centrála navyše **každých 10 s dopytuje** riadiacu jednotku cez HTTP – je to záloha pre prípad, že spojenie na chvíľu vypadne, a spôsob, ako zistiť poruchu riadiacej jednotky.
+- Relé centrála prepína príkazmi HTTP s **kľúčom riadiacej jednotky** – kľúč je už v súbore XML, nemeňte ho.
+- Riadiaca jednotka potrebuje **čas z internetu (NTP)**, aby overila certifikát a token.
+:::
+
+## 7. Šablóny v konfigurátore centrály
+
+1. Otvorte projekt v **konfigurátore centrály** a pripojte sa k centrále.
+2. V strome projektu označte **Virtuálne vstupy** a použite funkciu **importu šablóny zariadenia** → súbor XML **vstupov**.
+   Ak konfigurátor upozorní, že adresu v šablóne treba prispôsobiť – potvrďte, adresa riadiacej jednotky už je v súbore.
+3. To isté pre **Virtuálne výstupy** so súborom XML **relé**.
+
+V strome sa objavia všetky vstupy, senzory a relé riadiacej jednotky s názvami `SM-<model>-<końcówka MAC>-IN1`, `…-R1` atď.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Sprievodca – virtuálne vstupy riadiacej jednotky po importe šablóny" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Jeden protokol naraz
+Importujte šablóny **len jedného protokolu**. UDP a WebSocket používajú rovnaké názvy vstupov – centrála nerozlíši dve kópie. Meníte protokol? Najprv odstráňte staré zariadenie z projektu.
+:::
+
+## 8. Program: tlačidlo → svietidlo
+
+Pretiahnite na stránku programu vstup `…-IN1` a relé `…-R1`, vložte blok **prepínača** (každý impulz na vstupe zmení stav výstupu) a prepojte: IN1 → impulzný vstup bloku, výstup bloku → R1. To isté pre IN2 → R2. Nakoniec **uložte projekt do centrály**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Sprievodca – program: vstup IN1, blok prepínača, relé R1" style={{ width: '100%', borderRadius: '8px' }} />
+
+Centrála sa po uložení môže na chvíľu reštartovať – riadiaca jednotka sa znova pripojí sama (do minúty).
+Celú logiku (scény, časy, rolety, centrálne vypínanie) robíte v centrále. Lokálne prepojenie vstup → relé v riadiacej jednotke (záložka **Input/Relay**) môžete ponechať ako zálohu pre prípad poruchy centrály.
+
+## 9. Test na stole: tlačidlá a svietidlá
+
+Pripojte tlačidlo na vstup **IN 01** a stlačte ho: riadiaca jednotka pošle stav vstupu centrále, program v centrále prepne relé **R1** – svietidlo sa rozsvieti. Z aplikácie centrály v telefóne ovládate tie isté svietidlá.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Sprievodca – test na stole: tlačidlá, svietidlá 230 V a aplikácia centrály" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Tlačidlá štandardne spájajú vstup s **GND** (reakcia na mínus – záložka **Konfiguracja** (Konfigurácia)).
+- **SM-GATE-0202R** má **izolované** vstupy – IN 1A / IN 2A natrvalo na +24 V, tlačidlo medzi 0 V a IN 1B / IN 2B.
+
+## 10. Porucha: čo vidí centrála a čo riadiaca jednotka
+
+Tu najlepšie vidno rozdiel medzi protokolmi. V sprievodcovi si to môžete overiť tlačidlami **Odpojiť napájanie riadiacej jednotky** a **Odpojiť centrálu**.
+
+| Čo sa stalo | UDP | WebSocket |
+|---|---|---|
+| Riadiaca jednotka stratila napájanie | centrála **nevie** – vstupy ukazujú posledný stav, kliknutie v aplikácii nič nezmení | najneskôr po **10 s** centrála označí riadiacu jednotku ako **neodpovedá** (červená bodka), môžete nastaviť upozornenie |
+| Centrála vypadla alebo sa reštartuje | riadiaca jednotka posiela pakety „naslepo“, v LOGS **bez chyby** | riadiaca jednotka približne do **1 s** zistí chýbajúcu odpoveď na ping, LOGS ukazujú chybu a opätovné pripájanie; po návrate centrály sa pripojí sama |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Sprievodca – WebSocket: centrála označí riadiacu jednotku ako neodpovedá" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Sprievodca – WebSocket: LOGS riadiacej jednotky po prerušení spojenia s centrálou" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnostika – záložka LOGS
+
+Záložka **LOGS** v paneli riadiacej jednotky ukazuje počítadlá **OK / ERROR**, poslednú úspešnú a poslednú chybnú výmenu s centrálou. Pri chybách sa pri LOGS objaví červená značka **ERROR**.
+
+| Príznak | Príčina a riešenie |
+|---|---|
+| UDP: centrála nereaguje | zlá **IP centrály** alebo iné porty než v súboroch XML, riadiaca jednotka bez pevnej IP, firewall v sieti |
+| WebSocket: žiadne spojenie | v **Host WSS** je zadaná samotná IP adresa namiesto názvu z certifikátu, chýba čas NTP, token vypršal – kliknite znova na **Pobierz token** |
+| `404` / `NACK` v LOGS | centrála nemá vstup s týmto názvom – šablóna nebola importovaná alebo projekt nie je uložený v centrále |
+| niekoľko chýb hneď po uložení projektu | centrála sa reštartuje – prejde to samo do minúty |
+
+## 12. Montáž do rozvádzača
+
+Hotovo – riadiaca jednotka funguje s centrálou. Nasaďte kryt, odpojte napájanie a namontujte riadiacu jednotku na **lištu TH35** v rozvádzači so zdrojom 24 V DC a káblom LAN. Nastavenia zostávajú v riadiacej jednotke a program v centrále.

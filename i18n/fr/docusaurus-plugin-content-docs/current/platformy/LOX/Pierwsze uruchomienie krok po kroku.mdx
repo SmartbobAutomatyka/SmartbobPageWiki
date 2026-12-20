@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Première mise en service pas à pas (UDP et WebSocket)
+
+Cette page décrit par écrit la même procédure que le [tutoriel SMARTBOBSOFT (UDP/WS/MQTT) dans l’Assistant 3D](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws&lang=fr) – vous pouvez lire et cliquer dans le tutoriel en même temps.
+Le contrôleur SMARTBOB équipé du logiciel **SMARTBOBSOFT** fonctionne comme module d’entrées et de sorties de la **centrale du système domotique** (p. ex. LOX) : il envoie les états des entrées à la centrale, et la centrale commande ses relais.
+L’exemple porte sur le **SM-LITE-1616R**, mais les étapes sont les mêmes pour tous les contrôleurs SMARTBOB équipés de SMARTBOBSOFT.
+
+:::info Ce dont vous aurez besoin
+- un contrôleur SMARTBOB avec le logiciel **SMARTBOBSOFT** et une **alimentation 24 V DC**,
+- un **routeur** (DHCP) et des câbles **LAN** pour le contrôleur et la centrale,
+- une **centrale du système domotique** dans le même réseau,
+- un **ordinateur portable** avec navigateur et le **configurateur de la centrale**,
+- un téléphone avec l’application de la centrale (optionnel).
+:::
+
+:::note Le configurateur de la centrale est un logiciel tiers
+Le configurateur et l’application de la centrale sont fournis par le **fabricant de la centrale** – ils ne font pas partie de SMARTBOB. Les noms de menus dans ce guide sont génériques ; dans votre configurateur, ils peuvent être légèrement différents.
+:::
+
+---
+
+## 1. Contrôleur, alimentation et centrale sur la table
+
+Faites la première configuration sur un bureau. Raccordez l’alimentation 24 V DC au contrôleur : **+V → +24V**, **−V → GND**. Placez à côté le routeur, la centrale et l’ordinateur portable.
+
+:::warning
+Alimentez le contrôleur **toujours avec l’alimentation 24 V DC**. Le côté **230 V** (lampes, moteurs) doit être raccordé par un **électricien qualifié**.
+:::
+
+## 2. Mise sous tension – adresse IP
+
+Reliez le câble LAN du routeur au contrôleur et mettez l’alimentation sous tension. L’écran OLED affiche brièvement **SMARTBOB**, puis le modèle, **SMARTBOBSOFT** et l’**adresse IP** obtenue du routeur.
+
+Pas de réseau ? Le contrôleur démarre son propre point d’accès Wi-Fi (nom avec le modèle et la fin de l’adresse MAC, mot de passe **12345678**). Connectez-vous-y, ouvrez `http://192.168.4.1` et configurez le réseau.
+
+## 3. Panneau web du contrôleur – adresse IP fixe
+
+Sur l’ordinateur portable, saisissez dans le navigateur l’adresse affichée sur l’écran OLED, p. ex. `http://192.168.0.36` – le panneau **SMARTBOBSOFT** s’ouvre.
+Dans l’onglet **Sieć** (Réseau), cochez **Statyczny adres IP** (Adresse IP statique : IP, passerelle, masque, DNS) et cliquez sur **Zapisz** (Enregistrer).
+La centrale envoie les commandes à une adresse précise – celle-ci ne doit pas changer. Vous pouvez aussi réserver l’adresse dans le routeur.
+
+## 4. Logiciel SMARTBOBSOFT à jour
+
+Dans l’onglet **Zarządzanie** (Gestion), vous pouvez vérifier la version du logiciel. Les nouvelles versions pour chaque modèle se trouvent sur GitHub :
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Mise à jour : fichier de paquet pour **ce modèle** → **Wgraj pakiet** (Charger le paquet) – la configuration est conservée.
+
+:::danger
+Ne chargez jamais le fichier d’un autre modèle – les modèles ont un mappage différent des entrées et des sorties. Un contrôleur doté d’un autre programme (p. ex. ESPHome) se flashe une seule fois par câble USB-C avec le fichier `…-full-….bin` à partir de l’adresse `0x0`.
+:::
+
+## 5. Choisissez le protocole : UDP ou WebSocket
+
+Sur la page **Sieć**, dans le champ **Integracja** (Intégration), choisissez le mode de connexion à la centrale et cliquez sur **Zapisz**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Tutoriel – choix du protocole UDP ou WebSocket dans le panneau SMARTBOBSOFT" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Chiffrement | non | **oui** (TLS) |
+| Authentification | aucune | identifiant + jeton |
+| Latence | **la plus faible** | faible |
+| Le contrôleur sait que la centrale est en panne | non | **oui** – ping env. toutes les 1 s |
+| La centrale sait que le contrôleur est en panne | non | **oui** – interrogation toutes les 10 s |
+
+Dans un réseau domestique local, **UDP** est le plus simple et le plus rapide. Choisissez **WebSocket** si la centrale exige des connexions chiffrées, si le réseau est partagé ou si une panne du contrôleur ou de la centrale doit être visible immédiatement (alarmes, chauffage, portails).
+
+## 6. Paramètres de connexion et fichiers XML
+
+### UDP
+Dans l’onglet **UDP**, saisissez l’**IP de la centrale**. Laissez les ports par défaut – la centrale écoute sur le **8000**, le contrôleur sur le **7000** (ils sont déjà inscrits dans les fichiers XML). Cliquez sur **Zapisz**, puis sur **Pobierz XML wejść** (Télécharger le XML des entrées) et **Pobierz XML przekaźników** (Télécharger le XML des relais).
+
+### WebSocket
+Dans l’onglet **WebSocket**, saisissez :
+- **Host WSS** – le nom de la centrale correspondant à son certificat, **pas** la seule adresse IP. Il a généralement la forme `192-168-0-20.NUMER-SERYJNY.domena-producenta`. Vous le verrez en saisissant `http://<IP centrali>` dans le navigateur – la centrale redirige vers son nom.
+- le **port** **443** et l’**identifiant** de l’utilisateur de la centrale.
+
+Cliquez sur **Pobierz token** (Obtenir le jeton) – le contrôleur se connecte et enregistre le jeton (le mot de passe n’est pas conservé). Cela prend quelques secondes ; si le jeton n’apparaît pas dans la demi-minute, cliquez à nouveau. Ensuite **Zapisz** et téléchargez les **fichiers XML** des entrées et des relais.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Tutoriel – onglet WebSocket : hôte, port, identifiant, jeton et fichiers XML" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip Fonctionnement de WebSocket dans SMARTBOBSOFT
+- Le contrôleur envoie les changements des entrées **immédiatement** via WebSocket.
+- En complément, la centrale **interroge** le contrôleur par HTTP **toutes les 10 s** – c’est une sécurité en cas de coupure momentanée de la connexion et un moyen de détecter une panne du contrôleur.
+- La centrale commute les relais par des commandes HTTP avec la **clé du contrôleur** – la clé figure déjà dans le fichier XML, ne la modifiez pas.
+- Le contrôleur a besoin de l’**heure d’internet (NTP)** pour vérifier le certificat et le jeton.
+:::
+
+## 7. Modèles dans le configurateur de la centrale
+
+1. Ouvrez le projet dans le **configurateur de la centrale** et connectez-vous à la centrale.
+2. Dans l’arborescence du projet, sélectionnez **Entrées virtuelles** et utilisez la fonction d’**import de modèle d’appareil** → fichier XML des **entrées**.
+   Si le configurateur avertit que l’adresse du modèle doit être adaptée – confirmez, l’adresse du contrôleur figure déjà dans le fichier.
+3. Faites de même pour les **Sorties virtuelles** avec le fichier XML des **relais**.
+
+L’arborescence affiche alors toutes les entrées, capteurs et relais du contrôleur, nommés `SM-<model>-<końcówka MAC>-IN1`, `…-R1`, etc.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Tutoriel – entrées virtuelles du contrôleur après l’import du modèle" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Un seul protocole à la fois
+Importez les modèles d’**un seul protocole**. UDP et WebSocket utilisent les mêmes noms d’entrées – la centrale ne peut pas distinguer deux copies. Vous changez de protocole ? Supprimez d’abord l’ancien appareil du projet.
+:::
+
+## 8. Programme : bouton → lampe
+
+Faites glisser sur la page du programme l’entrée `…-IN1` et le relais `…-R1`, insérez un bloc **télérupteur** (chaque impulsion sur l’entrée inverse l’état de la sortie) et reliez : IN1 → entrée d’impulsion du bloc, sortie du bloc → R1. Faites de même pour IN2 → R2. Pour finir, **enregistrez le projet dans la centrale**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Tutoriel – programme : entrée IN1, bloc télérupteur, relais R1" style={{ width: '100%', borderRadius: '8px' }} />
+
+Après l’enregistrement, la centrale peut redémarrer brièvement – le contrôleur se reconnecte tout seul (jusqu’à une minute).
+Toute la logique (scènes, temporisations, volets roulants, extinction centrale) se fait dans la centrale. La liaison locale entrée → relais dans le contrôleur (onglet **Input/Relay**) peut être conservée comme secours en cas de panne de la centrale.
+
+## 9. Test sur table : boutons et lampes
+
+Raccordez un bouton à l’entrée **IN 01** et appuyez : le contrôleur envoie l’état de l’entrée à la centrale, le programme de la centrale commute le relais **R1** – la lampe s’allume. Avec l’application de la centrale sur le téléphone, vous commandez les mêmes lampes.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Tutoriel – test sur table : boutons, lampes 230 V et application de la centrale" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Par défaut, les boutons relient l’entrée à **GND** (réaction au moins – onglet **Konfiguracja** (Configuration)).
+- Le **SM-GATE-0202R** possède des entrées **isolées** – IN 1A / IN 2A en permanence au +24 V, bouton entre 0 V et IN 1B / IN 2B.
+
+## 10. Panne : ce que voit la centrale et ce que voit le contrôleur
+
+C’est ici que la différence entre les protocoles est la plus visible. Dans le tutoriel, vous pouvez le vérifier avec les boutons **Couper l’alimentation du contrôleur** et **Déconnecter la centrale**.
+
+| Événement | UDP | WebSocket |
+|---|---|---|
+| Le contrôleur a perdu son alimentation | la centrale **ne le sait pas** – les entrées affichent le dernier état, un clic dans l’application ne change rien | après **10 s** au maximum, la centrale marque le contrôleur comme **ne répond pas** (point rouge), vous pouvez configurer une notification |
+| La centrale est en panne ou redémarre | le contrôleur envoie les paquets « à l’aveugle », **sans erreur** dans LOGS | en env. **1 s**, le contrôleur détecte l’absence de réponse au ping, LOGS affiche l’erreur et la reconnexion ; au retour de la centrale, il se reconnecte tout seul |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Tutoriel – WebSocket : la centrale marque le contrôleur comme ne répondant pas" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Tutoriel – WebSocket : LOGS du contrôleur après la rupture de la connexion avec la centrale" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnostic – onglet LOGS
+
+L’onglet **LOGS** du panneau du contrôleur affiche les compteurs **OK / ERROR**, le dernier échange réussi et le dernier échange en erreur avec la centrale. En cas d’erreurs, un marqueur rouge **ERROR** apparaît à côté de LOGS.
+
+| Symptôme | Cause et solution |
+|---|---|
+| UDP : la centrale ne réagit pas | mauvaise **IP de la centrale** ou ports différents de ceux des fichiers XML, contrôleur sans IP fixe, pare-feu dans le réseau |
+| WebSocket : pas de connexion | dans **Host WSS**, adresse IP seule au lieu du nom du certificat, pas d’heure NTP, jeton expiré – cliquez à nouveau sur **Pobierz token** |
+| `404` / `NACK` dans LOGS | la centrale n’a pas d’entrée portant ce nom – le modèle n’a pas été importé ou le projet n’est pas enregistré dans la centrale |
+| quelques erreurs juste après l’enregistrement du projet | la centrale redémarre – cela passe tout seul en une minute |
+
+## 12. Montage dans le tableau électrique
+
+C’est terminé – le contrôleur fonctionne avec la centrale. Posez le couvercle, coupez l’alimentation et montez le contrôleur sur le **rail TH35** du tableau électrique, avec l’alimentation 24 V DC et le câble LAN. Les paramètres restent dans le contrôleur, et le programme dans la centrale.

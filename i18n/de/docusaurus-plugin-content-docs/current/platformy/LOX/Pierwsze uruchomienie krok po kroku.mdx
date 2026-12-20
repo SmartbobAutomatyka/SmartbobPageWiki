@@ -1,0 +1,153 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Erstinbetriebnahme Schritt für Schritt (UDP und WebSocket)
+
+Diese Seite beschreibt in Worten denselben Ablauf wie das [SMARTBOBSOFT-Tutorial (UDP/WS/MQTT) im 3D-Assistenten](https://smartbobautomatyka.github.io/SmartBob3D/#dev=1616R&scn=ws&lang=de) – Sie können lesen und gleichzeitig im Tutorial klicken.
+Ein SMARTBOB-Controller mit der Firmware **SMARTBOBSOFT** arbeitet als Ein-/Ausgangsmodul einer **Zentrale eines Automatisierungssystems** (z. B. LOX): Er sendet die Zustände der Eingänge an die Zentrale, und die Zentrale steuert seine Relais.
+Das Beispiel bezieht sich auf den **SM-LITE-1616R**, die Schritte sind aber für jeden SMARTBOB-Controller mit SMARTBOBSOFT gleich.
+
+:::info Was Sie benötigen
+- einen SMARTBOB-Controller mit der Firmware **SMARTBOBSOFT** und ein **24-V-DC-Netzteil**,
+- einen **Router** (DHCP) und **LAN**-Kabel für Controller und Zentrale,
+- eine **Zentrale eines Automatisierungssystems** im selben Netz,
+- einen **Laptop** mit Browser und der **Konfigurationssoftware der Zentrale**,
+- ein Telefon mit der App der Zentrale (optional).
+:::
+
+:::note Die Konfigurationssoftware der Zentrale ist externe Software
+Konfigurationssoftware und App der Zentrale stammen vom **Hersteller der Zentrale** – sie sind nicht Teil von SMARTBOB. Die Menünamen in dieser Anleitung sind allgemein gehalten; in Ihrer Konfigurationssoftware können sie etwas anders lauten.
+:::
+
+---
+
+## 1. Controller, Netzteil und Zentrale auf dem Tisch
+
+Die erste Konfiguration machen Sie am Schreibtisch. Schließen Sie das 24-V-DC-Netzteil an den Controller an: **+V → +24V**, **−V → GND**. Stellen Sie Router, Zentrale und Laptop daneben.
+
+:::warning
+Versorgen Sie den Controller **immer über das 24-V-DC-Netzteil**. Die **230-V**-Seite (Lampen, Antriebe) schließt eine **Elektrofachkraft** an.
+:::
+
+## 2. Einschalten – IP-Adresse
+
+Verbinden Sie ein LAN-Kabel vom Router mit dem Controller und schalten Sie das Netzteil ein. Auf dem OLED-Display erscheint kurz **SMARTBOB**, dann Modell, **SMARTBOBSOFT** und die vom Router bezogene **IP-Adresse**.
+
+Kein Netzwerk? Der Controller startet einen eigenen WLAN-Zugangspunkt (Name mit Modell und MAC-Endung, Passwort **12345678**). Verbinden Sie sich damit, öffnen Sie `http://192.168.4.1` und richten Sie das Netzwerk ein.
+
+## 3. Weboberfläche des Controllers – feste IP-Adresse
+
+Geben Sie auf dem Laptop im Browser die Adresse vom OLED-Display ein, z. B. `http://192.168.0.36` – die Weboberfläche **SMARTBOBSOFT** öffnet sich.
+Aktivieren Sie im Reiter **Sieć** (Netzwerk) die Option **Statyczny adres IP** (Statische IP-Adresse; IP, Gateway, Maske, DNS) und klicken Sie auf **Zapisz** (Speichern).
+Die Zentrale sendet Befehle an eine bestimmte Adresse – diese darf sich nicht ändern. Sie können die Adresse auch im Router reservieren.
+
+## 4. Aktuelle SMARTBOBSOFT-Firmware
+
+Im Reiter **Zarządzanie** (Verwaltung) sehen Sie die Firmware-Version. Neue Versionen für jedes Modell finden Sie auf GitHub:
+[SMARTBOBSOFT](https://github.com/SmartbobAutomatyka/SmartbobAutomatyka-GIT/tree/main/SMARTBOBSOFT).
+Update: Paketdatei für **dieses Modell** → **Wgraj pakiet** (Paket hochladen) – die Konfiguration bleibt erhalten.
+
+:::danger
+Spielen Sie niemals die Datei eines anderen Modells auf – die Modelle haben eine andere Zuordnung der Ein- und Ausgänge. Einen Controller mit anderer Firmware (z. B. ESPHome) flashen Sie einmalig per USB-C-Kabel mit der Datei `…-full-….bin` ab Adresse `0x0`.
+:::
+
+## 5. Protokoll wählen: UDP oder WebSocket
+
+Wählen Sie auf der Seite **Sieć** im Feld **Integracja** (Integration) die Art der Verbindung zur Zentrale und klicken Sie auf **Zapisz**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-protokol.webp')} alt="Tutorial – Auswahl des Protokolls UDP oder WebSocket in der SMARTBOBSOFT-Oberfläche" style={{ width: '100%', borderRadius: '8px' }} />
+
+| | UDP | WebSocket (WSS) |
+|---|---|---|
+| Verschlüsselung | nein | **ja** (TLS) |
+| Anmeldung | keine | Login + Token |
+| Latenz | **am geringsten** | gering |
+| Controller erkennt Ausfall der Zentrale | nein | **ja** – Ping etwa jede 1 s |
+| Zentrale erkennt Ausfall des Controllers | nein | **ja** – Abfrage alle 10 s |
+
+Im lokalen Heimnetz ist **UDP** am einfachsten und schnellsten. Wählen Sie **WebSocket**, wenn die Zentrale verschlüsselte Verbindungen verlangt, das Netz gemeinsam genutzt wird oder ein Ausfall von Controller oder Zentrale sofort sichtbar sein muss (Alarme, Heizung, Tore).
+
+## 6. Verbindungseinstellungen und XML-Dateien
+
+### UDP
+Tragen Sie im Reiter **UDP** die **IP der Zentrale** ein. Lassen Sie die Ports auf den Standardwerten – die Zentrale lauscht auf **8000**, der Controller auf **7000** (in den XML-Dateien bereits eingetragen). Klicken Sie auf **Zapisz** und dann auf **Pobierz XML wejść** (XML der Eingänge herunterladen) und **Pobierz XML przekaźników** (XML der Relais herunterladen).
+
+### WebSocket
+Tragen Sie im Reiter **WebSocket** ein:
+- **Host WSS** – den Namen der Zentrale gemäß ihrem Zertifikat, **nicht** nur die IP-Adresse. Er hat meist die Form `192-168-0-20.NUMER-SERYJNY.domena-producenta`. Sie sehen ihn, wenn Sie im Browser `http://<IP centrali>` eingeben – die Zentrale leitet auf ihren Namen weiter.
+- **Port** **443** und den **Login** eines Benutzers der Zentrale.
+
+Klicken Sie auf **Pobierz token** (Token abrufen) – der Controller meldet sich an und speichert den Token (das Passwort wird nicht gespeichert). Das dauert einige Sekunden; erscheint der Token nicht innerhalb einer halben Minute, klicken Sie erneut. Dann **Zapisz** und laden Sie die **XML-Dateien** für Eingänge und Relais herunter.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-panel.webp')} alt="Tutorial – Reiter WebSocket: Host, Port, Login, Token und XML-Dateien" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::tip So funktioniert WebSocket in SMARTBOBSOFT
+- Änderungen an den Eingängen sendet der Controller **sofort** über WebSocket.
+- Die Zentrale **fragt** den Controller zusätzlich **alle 10 s** per HTTP ab – als Reserve, falls die Verbindung kurz abbricht, und um einen Ausfall des Controllers zu erkennen.
+- Die Relais schaltet die Zentrale mit HTTP-Befehlen mit dem **Schlüssel des Controllers** – der Schlüssel steht bereits in der XML-Datei, ändern Sie ihn nicht.
+- Der Controller benötigt die **Uhrzeit aus dem Internet (NTP)**, um Zertifikat und Token zu prüfen.
+:::
+
+## 7. Vorlagen in der Konfigurationssoftware der Zentrale
+
+1. Öffnen Sie das Projekt in der **Konfigurationssoftware der Zentrale** und verbinden Sie sich mit der Zentrale.
+2. Markieren Sie im Projektbaum **Virtuelle Eingänge** und verwenden Sie die Funktion **Gerätevorlage importieren** → XML-Datei der **Eingänge**.
+   Warnt die Konfigurationssoftware, dass die Adresse in der Vorlage angepasst werden muss – bestätigen Sie, die Adresse des Controllers steht bereits in der Datei.
+3. Dasselbe für **Virtuelle Ausgänge** mit der XML-Datei der **Relais**.
+
+Im Baum erscheinen alle Eingänge, Sensoren und Relais des Controllers mit den Namen `SM-<model>-<końcówka MAC>-IN1`, `…-R1` usw.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-konfigurator.webp')} alt="Tutorial – virtuelle Eingänge des Controllers nach dem Import der Vorlage" style={{ width: '100%', borderRadius: '8px' }} />
+
+:::warning Nur ein Protokoll gleichzeitig
+Importieren Sie Vorlagen **nur für ein Protokoll**. UDP und WebSocket verwenden dieselben Eingangsnamen – die Zentrale kann zwei Kopien nicht unterscheiden. Sie wechseln das Protokoll? Entfernen Sie zuerst das alte Gerät aus dem Projekt.
+:::
+
+## 8. Programm: Taster → Lampe
+
+Ziehen Sie den Eingang `…-IN1` und das Relais `…-R1` auf die Programmseite, fügen Sie einen **Stromstoßschalter**-Baustein ein (jeder Impuls am Eingang ändert den Zustand des Ausgangs) und verbinden Sie: IN1 → Impulseingang des Bausteins, Ausgang des Bausteins → R1. Dasselbe für IN2 → R2. Zum Schluss **speichern Sie das Projekt in der Zentrale**.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-program.webp')} alt="Tutorial – Programm: Eingang IN1, Stromstoßschalter-Baustein, Relais R1" style={{ width: '100%', borderRadius: '8px' }} />
+
+Nach dem Speichern kann die Zentrale kurz neu starten – der Controller verbindet sich selbstständig wieder (bis zu einer Minute).
+Die gesamte Logik (Szenen, Zeiten, Rollläden, Zentral-Aus) erstellen Sie in der Zentrale. Die lokale Verknüpfung Eingang → Relais im Controller (Reiter **Input/Relay**) können Sie als Reserve für einen Ausfall der Zentrale beibehalten.
+
+## 9. Test auf dem Tisch: Taster und Lampen
+
+Schließen Sie einen Taster an den Eingang **IN 01** an und drücken Sie ihn: Der Controller sendet den Eingangszustand an die Zentrale, das Programm in der Zentrale schaltet das Relais **R1** – die Lampe geht an. Mit der App der Zentrale auf dem Telefon steuern Sie dieselben Lampen.
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-test-stol.webp')} alt="Tutorial – Test auf dem Tisch: Taster, 230-V-Lampen und App der Zentrale" style={{ width: '100%', borderRadius: '8px' }} />
+
+- Taster schließen den Eingang standardmäßig gegen **GND** (Reaktion auf Minus – Reiter **Konfiguracja** (Konfiguration)).
+- **SM-GATE-0202R** hat **galvanisch getrennte** Eingänge – IN 1A / IN 2A dauerhaft an +24 V, der Taster zwischen 0 V und IN 1B / IN 2B.
+
+## 10. Ausfall: was die Zentrale und was der Controller sieht
+
+Hier zeigt sich der Unterschied zwischen den Protokollen am deutlichsten. Im Tutorial können Sie das mit den Schaltflächen **Versorgung des Controllers trennen** und **Zentrale trennen** prüfen.
+
+| Was ist passiert | UDP | WebSocket |
+|---|---|---|
+| Controller ohne Versorgung | die Zentrale **weiß es nicht** – die Eingänge zeigen den letzten Zustand, ein Klick in der App ändert nichts | nach max. **10 s** markiert die Zentrale den Controller als **antwortet nicht** (roter Punkt), Sie können eine Benachrichtigung einrichten |
+| Zentrale ausgefallen oder startet neu | der Controller sendet Pakete „ins Blaue“, in LOGS **ohne Fehler** | der Controller erkennt innerhalb von ca. **1 s** die fehlende Antwort auf den Ping, LOGS zeigen den Fehler und die erneute Verbindung; nach Rückkehr der Zentrale verbindet er sich selbst |
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-sterownik.webp')} alt="Tutorial – WebSocket: die Zentrale markiert den Controller als antwortet nicht" style={{ width: '100%', borderRadius: '8px' }} />
+
+<img src={useBaseUrl('/img/asystent-3d/ws/ws-awaria-centrala.webp')} alt="Tutorial – WebSocket: LOGS des Controllers nach Abbruch der Verbindung zur Zentrale" style={{ width: '100%', borderRadius: '8px' }} />
+
+## 11. Diagnose – Reiter LOGS
+
+Der Reiter **LOGS** in der Weboberfläche des Controllers zeigt die Zähler **OK / ERROR** sowie den letzten erfolgreichen und den letzten fehlerhaften Austausch mit der Zentrale. Bei Fehlern erscheint neben LOGS eine rote Markierung **ERROR**.
+
+| Symptom | Ursache und Lösung |
+|---|---|
+| UDP: keine Reaktion der Zentrale | falsche **IP der Zentrale** oder andere Ports als in den XML-Dateien, Controller ohne feste IP, Firewall im Netz |
+| WebSocket: keine Verbindung | in **Host WSS** nur die IP-Adresse statt des Namens aus dem Zertifikat eingetragen, keine NTP-Zeit, abgelaufener Token – klicken Sie erneut auf **Pobierz token** |
+| `404` / `NACK` in LOGS | die Zentrale hat keinen Eingang mit diesem Namen – die Vorlage wurde nicht importiert oder das Projekt ist nicht in der Zentrale gespeichert |
+| einige Fehler direkt nach dem Speichern des Projekts | die Zentrale startet neu – das vergeht innerhalb einer Minute von selbst |
+
+## 12. Montage im Verteiler
+
+Fertig – der Controller arbeitet mit der Zentrale. Setzen Sie die Abdeckung auf, trennen Sie die Versorgung und montieren Sie den Controller auf der **Hutschiene TH35** im Verteiler mit 24-V-DC-Netzteil und LAN-Kabel. Die Einstellungen bleiben im Controller, das Programm in der Zentrale.
