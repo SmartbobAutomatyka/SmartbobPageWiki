@@ -110,5 +110,9 @@
   "sidebar.tutorialSidebar.category.Instrukcje i linki": {
     "message": "Manuals and links",
     "description": "The label for category 'Instrukcje i linki' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Dla projektantów rozdzielnic": {
+    "message": "For switchboard designers",
+    "description": "The label for category 'Dla projektantów rozdzielnic' in sidebar 'tutorialSidebar'"
   }
 }

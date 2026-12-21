@@ -110,5 +110,9 @@
   "sidebar.tutorialSidebar.category.Instrukcje i linki": {
     "message": "Návody a odkazy",
     "description": "The label for category 'Instrukcje i linki' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Dla projektantów rozdzielnic": {
+    "message": "Pre projektantov rozvádzačov",
+    "description": "The label for category 'Dla projektantów rozdzielnic' in sidebar 'tutorialSidebar'"
   }
 }
