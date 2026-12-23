@@ -1,0 +1,48 @@
+---
+sidebar_position: 2
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Podłączenie modułu magistralnego SM-COM-06I
+Moduł montujesz w puszce instalacyjnej Ø60 – przy klawiszach i czujnikach. Do sterownika w rozdzielnicy prowadzisz jeden przewód 4-żyłowy: zasilanie 24 V DC i magistralę CAN.
+
+---
+## Zasilanie 24 V DC
+Zacisk KNX **czerwono-czarny**: czerwony **+24 V**, czarny **GND**. Zasilaj moduł z tego samego zasilacza 24 V DC co sterownik.
+
+<a href={useBaseUrl('/img/SM-COM-06I/schemat/com06i-zasilanie-pl.webp?v=1')} target="_blank">
+<img src={useBaseUrl('/img/SM-COM-06I/schemat/com06i-zasilanie-pl.webp?v=1')} alt="SM-COM-06I – zasilanie 24 V DC" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+---
+## Wejścia I1–I6
+Gniazdo **JST 7-pin**: GND i wejścia I1–I6 (izolowane transoptorami). Styk klawisza, kontaktronu albo wyjście czujki zwiera wejście z pinem **GND** gniazda – wtedy wejście = 1.
+
+<a href={useBaseUrl('/img/SM-COM-06I/schemat/com06i-wejscia-pl.webp?v=1')} target="_blank">
+<img src={useBaseUrl('/img/SM-COM-06I/schemat/com06i-wejscia-pl.webp?v=1')} alt="SM-COM-06I – klawisze, kontaktron i czujka na wejściach I1–I6" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::warning
+Nie podawaj na wejścia napięcia z zewnątrz (24 V ani 230 V) – tylko styk do GND gniazda.
+:::
+
+---
+## Piny uniwersalne – I2C albo 2 dodatkowe wejścia
+Gniazdo **JST 4-pin**: GND, **SD / I1**, **SC / I2**, **3,3 V**. Podłączysz czujnik I2C (np. SHT30 – temperatura i wilgotność) albo użyjesz pinów jako 2 dodatkowych wejść.
+
+<a href={useBaseUrl('/img/SM-COM-06I/schemat/com06i-i2c-pl.webp?v=1')} target="_blank">
+<img src={useBaseUrl('/img/SM-COM-06I/schemat/com06i-i2c-pl.webp?v=1')} alt="SM-COM-06I – czujnik I2C SHT30 na pinach uniwersalnych" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+---
+## Magistrala CAN
+Zacisk KNX **szaro-żółty**: **CAN L** (szary) i **CAN H** (żółty). Moduły łączysz szeregowo z puszki do puszki, bez odgałęzień gwiazdy. Na obu końcach magistrali terminator 120 Ω.
+
+<a href={useBaseUrl('/img/SM-COM-06I/schemat/com06i-can-pl.webp?v=1')} target="_blank">
+<img src={useBaseUrl('/img/SM-COM-06I/schemat/com06i-can-pl.webp?v=1')} alt="SM-COM-06I – magistrala CAN: sterownik i moduły w puszkach" style={{ width: '100%', borderRadius: '8px', border: '1px solid #e3e5e8', cursor: 'pointer' }} /></a>
+
+
+:::tip
+Najlepiej skrętka: para CAN H / CAN L skręcona razem, druga para +24 V / GND.
+:::

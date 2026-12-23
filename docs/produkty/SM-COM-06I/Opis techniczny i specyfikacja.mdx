@@ -1,0 +1,92 @@
+---
+sidebar_position: 1
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+## Moduł magistralny SM-COM-06I
+
+SM-COM-06I to moduł magistralny CAN do puszki instalacyjnej Ø60, z procesorem STM32: odczytuje 6 wejść (klawisze, czujniki, kontaktrony) i przesyła ich stan do sterownika SMARTBOB po magistrali CAN. Nie ma wyjść – odbiornikami steruje sterownik w rozdzielnicy.
+
+{/* asystent3d-box */}
+:::tip[Najszybciej poznasz SM-COM-06I w Asystencie 3D]
+Obróć moduł w 3D, zajrzyj do środka i najedź na złącza – zobaczysz opisy i schematy podłączeń.
+
+👉 <a href="https://smartbobautomatyka.github.io/SmartBob3D/#dev=COM06I" target="_blank">**Otwórz SM-COM-06I w Asystencie 3D**</a>
+:::
+
+---
+## Wygląd modułu
+
+<img src={useBaseUrl('/img/SM-COM-06I/render/wyglad.webp?v=mxzsyws8')} alt="SM-COM-06I" style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '8px' }} />
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-COM-06I/render/wymiary-pl.svg?v=mxzsyws8')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+---
+## Kluczowe cechy
+
+- 6 wejść I1–I6 izolowanych transoptorami (gniazdo JST 7-pin)
+- 2 piny uniwersalne: I2C (SDA / SCL) albo czujniki (gniazdo JST 4-pin)
+- Magistrala CAN (TJA1044) – połączenie ze sterownikiem i kolejnymi modułami
+- Zasilanie 24 V DC i CAN na zaciskach push-in typu KNX
+- Montaż w puszce instalacyjnej Ø60
+
+---
+## Peryferia
+
+<div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '12px', alignItems: 'end' }}>
+  <figure style={{ margin: 0, textAlign: 'center' }}><img src={useBaseUrl('/img/SM-COM-06I/render/peryferia-pl.svg?v=mxzsyws8')} alt="" style={{ width: '100%', height: '500px', objectFit: 'contain' }} /><figcaption style={{ fontSize: '.85em', opacity: .75 }}></figcaption></figure>
+</div>
+
+1. **Wejścia I1–I6** – Gniazdo JST 7-pin: GND i 6 wejść izolowanych transoptorami.
+2. **Piny uniwersalne** – Gniazdo JST 4-pin: GND, SD/I1, SC/I2, 3,3 V – I2C albo czujniki.
+3. **Zasilanie 24 V DC** – Zacisk KNX czerwono-czarny: +24 V i GND.
+4. **Magistrala CAN** – Zacisk KNX szaro-żółty: CAN L i CAN H.
+5. **Dioda LED statusu** – Stan modułu i komunikacji.
+
+---
+## Specyfikacja Techniczna
+
+| Parametr | Wartość |
+|---|---|
+| Mikrokontroler | STM32F042 |
+| Wejścia cyfrowe | 6 (izolowane transoptorami) |
+| Piny uniwersalne | 2 (I2C lub czujniki) |
+| Wyjścia | brak |
+| Komunikacja | CAN (TJA1044) |
+| Zasilanie | 24 V DC |
+| Montaż | Puszka instalacyjna Ø60 |
+
+---
+## Komunikacja
+
+| Interfejs | Opis |
+|---|---|
+| CAN | Połączenie ze sterownikiem SMARTBOB i kolejnymi modułami (CAN H / CAN L) |
+| I2C | Piny uniwersalne SD / SC – czujniki I2C |
+
+---
+## Oprogramowanie
+
+Moduł ma własny program na procesorze STM32 (wgrany fabrycznie) i nie jest samodzielnym sterownikiem – nie łączy się z SUPLA, Home Assistant ani siecią LAN / Wi-Fi.
+
+Pracuje jako rozszerzenie sterownika SMARTBOB z magistralą CAN: wejścia I1–I6 i piny uniwersalne pojawiają się w konfiguracji sterownika, a dalej na platformie, z której korzysta sterownik.
+
+Programowanie serwisowe: punkty SWD na płytce (GND / SCL / SWD / 3,3 V).
+
+---
+## Bezpieczeństwo użytkowania
+
+Przed montażem upewnij się, że przewody nie są pod napięciem. Montaż powinna wykonywać wyłącznie osoba z uprawnieniami, zgodnie z obowiązującymi normami. Nie używaj sterownika bez obudowy ani z uszkodzoną obudową. Nie przekraczaj parametrów pracy. Niektóre platformy wymagają zewnętrznego serwera, chmury lub dodatkowego oprogramowania.
+
+---
+## Deklaracja zgodności UE (CE)
+
+Moduł spełnia wymagania dyrektyw UE. <a href="https://drive.google.com/drive/u/1/folders/14wF7Mvl9EYGiVtJTSkJ30Z57h0zurGWA" target="_blank">Pobierz deklarację zgodności UE (PDF)</a>
+
+---
+## Co dalej?
+
+Szczegóły podłączenia i konfiguracji znajdziesz na kolejnych stronach dokumentacji: [Podłączenie modułu](./Podłączenie) · [Instrukcje i linki](/Instrukcje%20i%20linki/Linki%20i%20pliki).
